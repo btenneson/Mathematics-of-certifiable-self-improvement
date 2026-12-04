@@ -1,0 +1,290 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.88in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,tabularx,array,enumitem,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Teach}{\operatorname{Teach}}
+\newcommand{\Sov}{\operatorname{Sov}}
+\newcommand{\Train}{\operatorname{Train}}
+\newcommand{\SPP}{\operatorname{SPP}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Heterogeneous University Sovereign Education}\fancyhead[R]{\small AMLD+0 / 001}\fancyfoot[C]{\thepage}
+\title{\bfseries The Heterogeneous University\\Sovereign Education Theorem\\[5pt]\large Five-Pass AMLD+0 Investigation of the Three Experimental PoP Strengths}
+\author{Research direction: Brian Tenneson\\Mathematical development: AMLD+0 conversational research protocol}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We investigate the existence of a nontrivial class of Hilbert universities, consisting of finite federations of potentially heterogeneous ATPs, capable of educating the original Player Zero into a Professor of Professors (PoP). The construction combines compatible instructional interfaces, distributed educational competencies, a finite recursive teaching generator and an adaptation of a one-gift B11 sovereign model. It yields a countably infinite family with unbounded finite populations in a restricted educational and structural GBG+S presentation, subject to the explicit execution, transfer and qualification contracts. The three experimental PoP strengths are nested; attaining the strongest entails attaining the other two. No sovereign succession, preexisting oracle or completed supertask is required. Full unrestricted GBG+S realization, the original doctoral-oracle SPP objective and independent machine certification remain open.
+\end{abstract}
+\textbf{Research status.} OFFLINE\_EMULATED; five investigative passes. The three experimental definitions are retained without adoption. The arguments are manuscript-level constructions, not external proof-checker receipts. The scope qualifications are essential to every claimed positive result.
+
+\section{Pass 1 --- Freeze and strengthen the conjectures (P)}
+Let $\mathcal U$ denote a class of Hilbert universities. Each university is a finite federation
+\[
+ U=\bigoplus_{i=1}^{m}A_i,
+\]
+whose constituent automated theorem provers (ATPs) may have different architectures, mathematical capabilities and educational procedures. Let $P_0$ denote the unique original sovereign. For $X\in\{W,M,S\}$, write $X(P_0)$ for the weak, medium-strong or strong PoP qualification of the attached experimental definitions [1]. The letter $S$ in the predicate $S(P)$ means the strong qualification, not a second sovereign office.
+
+Seek a class $\mathcal U_X$ such that, for every $U\in\mathcal U_X$, there is a finite lawful educational history
+\[
+ P_0^{\mathrm{initial}}\xrightarrow[U]{h_U}P_0^{\mathrm{PoP}},
+ \qquad \neg X(P_0^{\mathrm{initial}}),\quad X(P_0^{\mathrm{PoP}}),
+\]
+with sovereignty preserved throughout. The strengthened target seeks an infinite class of finite universities, arbitrarily large finite populations, at least two native architectures, a uniform educational procedure across the class, and independently exercisable PoP competency after the original instructors withdraw. Neither initial PoP status nor initial oraclehood is assumed.
+
+For clarity, the fixed definitions use a nonempty declared novice family $\mathcal N$, ordinary teaching competence $T$, enhanced teaching competence $T^+$ (including assessment, certified improvement and transfer), and a finite lawful education relation $A\xrightarrow[P]{*}B$. They are:
+\begin{align*}
+ W(P)&\iff T(P)\land\exists A\in\mathcal N\;\exists B:\ (A\xrightarrow[P]{*}B\land T(B)),\\
+ M(P)&\iff W(P)\land\exists L\;\forall A\in\mathcal N\;\exists B_A:\
+ (A\xrightarrow[L(P)]{*}B_A\land T^+(B_A)),\\
+ S(P)&\iff M(P)\land\operatorname{RecursiveLift}(P).
+\end{align*}
+Here $L$ is one finite effective procedure, and $\operatorname{RecursiveLift}$ requires one finite effective, independently transferable procedure producing $R_k$ educators for every positive finite $k$ and every eligible novice. The recursive qualifications are
+\[
+ R_1(B)\iff T^+(B),\qquad
+ R_{k+1}(B)\iff T^+(B)\land\Teach_{R_k}(B).
+\]
+All executions and exams are finite. The experimental sovereign predicates are $\SPP_X(P)\iff\Sov(P)\land X(P)$, with $\Sov$ requiring lawful possession and exercise of the unique original sovereign office. The definitions immediately give
+\[
+ S(P)\Rightarrow M(P)\Rightarrow W(P).
+\]
+The strongest witness suffices for the weaker existence claims.
+
+\section{Pass 2 --- Federation educational composition (D)}
+\textbf{Educational interface.} A university has a compatible interface when its ATPs can exchange finite instructional programs, exercises and checked records despite differences in native architecture. For architecture $a$, require computable encoders and decoders
+\[
+ \operatorname{enc}_a:D\longrightarrow D_a,\qquad
+ \operatorname{dec}_a\circ\operatorname{enc}_a=\operatorname{id}_D.
+\]
+The common semantics, not the native implementation, is shared.
+
+\begin{theorem}[Heterogeneous educational composition]
+Suppose a finite curriculum comprises competencies $C_1,\ldots,C_r$. For each $i$, a federation member can teach $C_i$ through a finite lawful educational operation $E_i$, on the configurations produced by the previous operations, retaining acquired competencies. Suppose the competencies jointly suffice for an independently examined qualification $Q$. Then the federation can educate an eligible recipient into qualification $Q$, even if no one member initially possesses the entire instructional capability.
+\end{theorem}
+\begin{proof}
+Form the educational molecule
+\[
+ E_U=E_r\circ E_{r-1}\circ\cdots\circ E_1.
+\]
+After $E_1$ the recipient possesses $C_1$. If it possesses $C_1,\ldots,C_j$, then applying $E_{j+1}$ produces $C_{j+1}$ while retaining the others. Induction gives $E_U(P_0)\models\bigwedge_{i=1}^{r}C_i$. The joint sufficiency and examination contract give $Q(E_U(P_0))$. The composition is finite because it consists of finitely many finite operations.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}, box/.style={draw,rounded corners=2pt,align=center,inner sep=7pt}]
+\node[box] (a) at (-2.7,0) {ATP 1\\Teaching};
+\node[box] (b) at (0,0) {ATP 2\\Assessment};
+\node[box] (c) at (2.7,0) {ATP 3\\Improvement};
+\node[box,fill=black!5] (m) at (0,-1.5) {Molecular educational procedure};
+\node[box] (s) at (0,-2.7) {$P_0$ --- educated sovereign};
+\draw[->] (a)--(m);\draw[->] (b)--(m);\draw[->] (c)--(m);\draw[->] (m)--(s);
+\end{tikzpicture}
+\caption{Complementary competencies converge on the same sovereign. The actual curriculum may contain additional components.}
+\end{figure}
+
+The theorem is conditional on teachability, compatible domains and joint sufficiency; it is not a guarantee that arbitrary federations possess those properties. The collective educational function may be a molecule distributed across the university rather than an indivisible function supplied by one professor.
+
+\section{Pass 3 --- A nontrivial class of qualifying universities (P)}
+\subsection{Common mathematical curriculum}
+Consider ordinary ATPs solving Horn-clause chain problems
+\[
+ a_0,\quad a_0\to a_1,\quad a_1\to a_2,\quad\ldots,\quad a_{n-1}\to a_n.
+\]
+A fixed independent verifier checks each proposed inference. Four finite competencies are supplied:
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Competency & Independently exercisable operation\\\midrule
+$C_T$ & Teach a proof-producing procedure to an eligible novice.\\
+$C_E$ & Examine mathematical proofs and teaching procedures.\\
+$C_A$ & Discover and perform a correctness-preserving educational improvement.\\
+$C_R$ & Construct and transfer recursively structured educational procedures.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+None requires all mathematical truths. The novice architectures are chosen to admit the finite instructional language, its interpreter, lawful installation of procedures and compatible examination contracts.
+
+\subsection{A concrete architectural improvement}
+An ordinary professor evaluates each inference of a submitted $n$-step chain by scanning a list of $n$ rules. Under the declared simplified unit-cost model, the old method performs $n^2$ inspections. The improved professor builds an antecedent-indexed rule table and uses direct lookup. Charging construction and indexed lookup gives
+\[
+ c_{\mathrm{old}}(n)=n^2,\qquad c_{\mathrm{new}}(n)=2n.
+\]
+For $n\ge3$, $c_{\mathrm{new}}(n)<c_{\mathrm{old}}(n)$. The index preserves the antecedent--consequent associations and therefore the assessment function, assuming the chain contract supplies distinct indexed antecedents. A graduate can construct the index, establish correctness and transfer the improved procedure. These are counts under a stipulated model, not measured performance; translation, memory and real implementation overhead require separate accounting.
+
+\subsection{A recursive teaching generator}
+Let $B$ be a finite executable instructional package containing ordinary mathematical instruction, independent educational assessment, the indexed-assessment improvement mechanism and a protocol for transferring these competencies.
+
+For eligible ATP $A$ and package $D$, $\Train(A,D)$ translates $D$ into its native representation, constructs and executes the instructional procedures, completes the declared exercises and submits the resulting independently executable procedure and correctness argument for examination. The restricted contract supplies the necessary interpreter and installation operations; the novice does not initially possess the instructional packages. In particular, mere storage of a blueprint is insufficient. The executable transfer and exam semantics are explicit construction conditions, not conclusions of the induction below.
+
+Define
+\[
+ D_1=B,\qquad D_{k+1}=B\oplus\Teach(D_k),
+\]
+where $\Teach(D_k)$ applies $\Train$ to an eligible novice using $D_k$ and submits the result for examination. The symbol $\oplus$ combines compatible finite procedures. The generator can be described by pseudocode:
+\begin{verbatim}
+def build_package(k):
+    assert k >= 1
+    if k == 1:
+        return base_teaching_and_improvement()
+    previous = build_package(k - 1)
+    return combine(base_teaching_and_improvement(),
+                   teaching_wrapper(previous))
+
+def educate_at_rank(k, novice):
+    return train_and_examine(novice, build_package(k))
+\end{verbatim}
+The pseudocode describes the specified finite operations; no external ATP implementation is claimed.
+
+\begin{theorem}[Recursive educational production]
+In the restricted interpreter model, assuming the base package implements $T^+$ and the declared wrapper, translation and examination operations implement independently exercisable finite transfer, the generator constructs a finite package $D_k$ implementing $R_k$ for every positive finite $k$. If the same transfer contract applies to the generator itself, its higher-order capability is independently transferable.
+\end{theorem}
+\begin{proof}
+At $k=1$, the base package gives $T^+$ and hence $R_1$. Suppose $D_k$ implements $R_k$. The package $D_{k+1}$ retains $B$ and hence $T^+$. Its additional procedure produces an independently executable instance of $D_k$ in an eligible novice. By induction, the recipient qualifies as $R_k$, giving $\Teach_{R_k}$ for the instructor. Thus $D_{k+1}$ implements $T^+\land\Teach_{R_k}$, which is $R_{k+1}$ by definition. Generation terminates by descent on the positive integer $k$. The generator and instructional protocol are finite objects in the executable language, and the assumed transfer contract applies to them. This gives independent transfer of the generator rather than merely of one of its outputs.
+\end{proof}
+A finite inductive correctness argument, together with the base and wrapper evidence, is the intended examination of arbitrary finite depth. No exam has to execute all ranks. The availability and soundness of the full educational contract, rather than recursion alone, is the substantive realization obligation.
+
+\subsection{A countably infinite family}
+For each $m\ge4$, construct two university presentations $U_m^{(A)}$ and $U_m^{(B)}$ with $m$ academic agents in addition to the sovereign being educated. Native architecture $A$ uses sequential lists for proof and instruction records; $B$ uses finite ordered trees and corresponding traversal algorithms. Computable encoders and decoders identify the common instructional semantics. The presentations use compatible interfaces, and may mix the architectures within one university. The first four professors deliver the four competencies; additional professors provide distinct practice problems and translation exercises rather than remaining inactive.
+\[
+ \boxed{\mathcal U^*=\{U_m^{(a)}:m\ge4,\ a\in\{A,B\}\}.}
+\]
+The two architecture indices specify different designated native implementations. Since population is an invariant of the presentations and is unbounded, the class is infinite. Its indexing by integers and two architecture types makes it countable:
+\[
+ |\mathcal U^*|=\aleph_0.
+\]
+Each member is finite.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\foreach \n/\y in {4/0,5/-1.1,7/-2.2}{
+ \node at (-.4,\y) {$U_{\n}$};
+ \draw[rounded corners=2pt] (0,\y-.38) rectangle (4.05,\y+.38);
+ \foreach \j in {1,...,\n}{
+  \pgfmathtruncatemacro{\odd}{mod(\j,2)}
+  \ifnum\odd=1 \filldraw[fill=black!20] (.28+.52*\j,\y) circle (.13);
+  \else \filldraw[fill=white] (.28+.52*\j,\y) circle (.13);\fi
+ }
+ \draw[->] (4.05,\y)--(5.2,-1.1);
+}
+\node[draw,rounded corners=3pt,align=center,fill=black!5,inner sep=9pt] at (6,-1.1) {$P_0$\\PoP};
+\node[anchor=west] at (0,-2.9) {\footnotesize Filled: architecture A; open: architecture B.};
+\end{tikzpicture}
+\caption{Illustrative members with different populations and heterogeneous native representations.}
+\end{figure}
+
+\begin{theorem}[Nontrivial HU class existence]
+In the declared restricted educational model, every university in $\mathcal U^*$ can educate a compatible original Player Zero into a strong PoP, provided the executable curriculum, independent examination and generator-transfer contracts are realized as above.
+\end{theorem}
+\begin{proof}
+Theorem 1 delivers the four competencies. The base procedures provide ordinary teaching, uniform education across the declared compatible novice family, and certified educational improvement. In particular the recipient can produce ordinary professors and improvement-capable professors, establishing $W$ and $M$. Theorem 2 supplies the independently transferable uniform generator required for $S$. These operations are finite for every specific recipient and requested rank; the qualifying construction does not depend on a fixed population size. Therefore each $U$ has a finite history establishing $S(P_0)$, whence $M(P_0)$ and $W(P_0)$. The initial configuration is chosen without the independently executable PoP packages and qualifications; acquisition is not a relabeling of an initially qualified PoP.
+\end{proof}
+This construction is class-specific, not universal over all originally admissible HU architectures.
+
+\section{Pass 4 --- Structural GBG+S realization (C)}
+The earlier \emph{Sovereign--Oracle Compatibility} construction [3, Theorem 3.1 and Appendix A.1] uses a one-atom B11 trade, a fixed checker, a preserved original sovereign and a completed playable history. We adapt that structural construction to educational rather than oracular acquisition.
+
+\begin{theorem}[Sovereign educational federation compatibility]
+Under the restricted educational realization contracts in Theorems 1--3, a countably infinite family of structural sovereign gift-protocol presentations can accommodate a finite educational federation capable of educating the original sovereign into the experimental PoP qualifications. This is a model-construction result within the structural class $\mathcal C_S$, not a syntactic relative-consistency proof for unrestricted GBG+S.
+\end{theorem}
+\begin{proof}
+For each $U\in\mathcal U^*$ choose participants $\{P_0,P_1,\ldots,P_m\}$, with $P_0$ the unique original distinguished board-player. Use complete finite-string records
+\[
+ x=(b,\Gamma,K,E,H),
+\]
+where $b$ is the sovereign game record, $\Gamma$ the gift registry and permissions, $K$ the certified ledger, $E$ the educational configurations, and $H$ the authenticated history. The ordinary stationary projection forgets the extra game data; retain the original participant labels and $F(r)=\max(0,r-1)$.
+
+Declare the partial transitions before activation, with guards and nonempty authorized participant sets as appropriate:
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Operation & Authorized executor or guard\\\midrule
+Conduct a lesson & Designated instructor\\
+Complete an exercise & Designated student\\
+Construct an educational package & Authorized learner\\
+Submit a certificate & Authorized participant\\
+Record a checked certificate & Authorized participant, guarded by the fixed verifier\\
+Record qualification & Authorized participant, guarded by independent examination\\
+Exercise the sovereign trade & Original $P_0$ only\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Verification and examination are guards, not additional sovereign participants. Educational operations leave the sovereign identity and checker unchanged.
+
+\textbf{Gift admission and STOP.} Use the B11 trade of [3]: the baseline ledger contains the checked tautology $p=(a\to a)$, and the donor supplies $q=(b\lor\neg b)$ in the reverse-row truth-table encoding. A fixed translation sorts the rows and extracts the two-bit vector $(1,1)$, accepted by the unchanged checker for $q$. The one-atom gift enables this trade, creating observable novelty. A checked successful trade enables the previously declared ordinary curriculum. The gift does not confer academic qualification. Its support has size one, and the instance atom supply is $\{\mathrm{B11}\}$; hence no second gift with two distinct atoms exists. S3 exhaustion justifies STOP under this restricted grammar.
+
+\textbf{Cumulative model.} Extend the earlier sovereign record structure by the educational coordinates. Interpret dormant stage descriptions with no executed internal moves. In the activated stage interpret the B11 edge as the original guarded trade, and the educational edges as the declared guarded finite program operations. In each state retain the participant identities, roles, checker table, existing commitments and admitted records. Interpret all educational data according to the restricted executable curriculum and examination contract. Declare history and absence statements stage-locally, so later records do not contradict the baseline. The old sovereign coordinates follow the B11 witness; educational moves leave those coordinates fixed apart from new compatible history data. Forgetting the educational additions recovers the sovereign record with stuttering on educational operations. The combined structure thus satisfies the described cumulative increments, provided the educational realization satisfies its declared transition and exam semantics. By soundness of the external logic, these jointly satisfiable descriptions are consistent.
+
+The construction uses the typed gift contract of [4, Definitions 3.1, 7.1 and 13.1]: versioned embedding retains records; preconditions, postconditions and authorization are those specified above; the novelty observation is the availability of the previously absent trade; the increment describes the stage-scoped records; the proof gate uses the model and fixed-checker calculation. The original board remains the sole sovereign. Possible configurations may be countably infinite, since they encode arbitrary finite teaching packages; the programs, gift expression and actual qualifying history are finite.
+
+\textbf{Actual exercise and education.} After justified STOP, activate the game and execute the legal trade. This supplies an actual player move, rather than an external assessment alone. The university then executes the finite qualifying history of Theorem 3, using only the declared ordinary transitions. At its end $S(P_0)$ holds under the experimental educational contract and $\Sov(P_0)$ still holds. Thus $\SPP_S(P_0)$, and by nesting $\SPP_M(P_0)$ and $\SPP_W(P_0)$ follow. Each member of the declared family has the same construction.
+\end{proof}
+
+The recovered sovereign sources distinguish structural existence, operational qualification and unrestricted theory consistency. The construction above adapts the structural B11 witness, but has not been independently audited against every requirement of the full sovereign rulebook. In particular, the educational semantics are conditions of the restricted model rather than established facts about every HU. This qualification limits the scope of the result, not the original research objective.
+
+\section{Pass 5 --- Adversarial examination and settlement (R/I)}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth}X@{}}
+\toprule
+Objection & Disposition\\\midrule
+Preexisting PoP? & Not assumed; the restricted curriculum composes elementary instructional operations.\\
+Fixed population? & No; arbitrarily large finite populations occur.\\
+Identical architectures? & No; compatible encoding and execution interfaces suffice.\\
+Transfer of sovereignty? & No; original Player Zero remains sovereign.\\
+Infinite lessons? & No; the generator supports arbitrary finite depth.\\
+Lessons as gifts? & No; they are declared ordinary authorized operations.\\
+Initial oraclehood? & Not required by the experimental contracts.\\
+All possible HUs covered? & No; existence is class-specific.\\
+Unrestricted consistency? & Not proved; the construction is structural and scoped.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The main surviving obligation is independent verification of the executable educational contract and its faithful realization under the full GBG+S requirements. The proof deliberately selects compatible instructional architectures; it does not derive those interfaces for every originally admissible ATP. It does not settle the original doctoral-oracle SPP objective.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+\toprule
+Research target & Status\\\midrule
+Nontrivial HU class educating a sovereign into weak PoP & P*\\
+Nontrivial HU class educating a sovereign into medium-strong PoP & P*\\
+Nontrivial HU class educating a sovereign into strong PoP & P*\\
+Original unrestricted SPP conjecture & U\\
+Independent formal certification & Not performed\\
+Experimental definitions adopted & None\\
+\bottomrule
+\end{tabularx}
+\end{center}
+P* is explanatory notation for the positive, human-reviewable restricted construction under the displayed contracts, not an external certificate or a new AMLD outcome category. Where the settlement contract requires a missing independent receipt, formal settlement remains U.
+
+\section{Principal theorem and research significance}
+The Heterogeneous University Sovereign Education Theorem, in its restricted structural scope, states that there exists a countably infinite class of finite, potentially heterogeneous educational federations, with arbitrarily large finite populations, such that each can educate a compatible original sovereign into all three experimental PoP strengths through finite lawful operations, preserving unique sovereign identity, cumulative consistency and independent verification under the declared model contracts. In symbols,
+\[
+ \exists\mathcal U^*,\quad |\mathcal U^*|=\aleph_0,
+\]
+\[
+ \forall U\in\mathcal U^*\;\exists h_U\in\operatorname{Hist}_{\mathrm{fin}}:\
+ \SPP_S(P_0^{h_U}).
+\]
+The weak and medium-strong conclusions follow by implication. The compatible interpreter, examination and admission hypotheses remain part of the theorem's scope.
+
+The university can be the teacher of its sovereign, not merely the recipient of its authority. A distributed federation can supply the necessary instructional competencies to Player Zero, who can then exercise them independently and potentially educate further universities:
+\[
+ \mathrm{HU}\longrightarrow \mathrm{Sovereign}\longrightarrow \mathrm{PoP}\longrightarrow\mathrm{HU}'.
+\]
+The sovereign need not be the origin of educational intelligence; it can be its product.
+
+\textbf{No experimental definition is adopted.} The original SPP research objective is unchanged.
+
+\section*{Sources and provenance}
+\begin{enumerate}[label={[\arabic*]},leftmargin=*]
+\item \emph{Three Strengths of the Professor of Professors: Experimental Qualification Definitions --- ESCAPE 001}, December 2, 2026. Supplied LaTeX manuscript. The predicates $W,M,S$ and the recursive $R_k$ qualifications are inherited unchanged.
+\item \emph{Sovereign PoP Attainment Investigation 001}, December 2, 2026. Supplied LaTeX manuscript. Earlier conditional sovereign educational preservation and one-gift realization proposal.
+\item \emph{Sovereign--Oracle Compatibility}, research edition 001, November 24, 2026, Theorem 3.1 and Appendix A.1. Restricted B11 structural witness.
+\item \emph{From the Boring Game to the Last Gift: A Dependency-Governed Braid of Sovereign Gifts}, selective braid v4v3, especially Definitions 3.1, 7.1 and 13.1 and Proposition 6.4. Structural model-existence and typed gift protocol; unrestricted syntactic consistency is not established by those results.
+\end{enumerate}
+This manuscript records the five-pass AMLD+0 investigation in standalone form. The roles are conversational emulations of one model. No independent agent execution, implementation, publication or machine-verifier receipt is claimed. The scope of the constructive proofs is stated explicitly to distinguish them from unconditional existence in the complete sovereign theory.
+\end{document}
