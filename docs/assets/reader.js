@@ -46,7 +46,10 @@ async function main(){
  if(!article){fail('No available PDF matches this catalog entry. Return to All papers.');original.hidden=download.hidden=true;return}
  const url=new URL(article.link,location.href);
  const libraryBase=new URL('library/',location.href);
- if(url.origin!==location.origin||!url.pathname.startsWith(libraryBase.pathname)||!url.pathname.toLowerCase().endsWith('.pdf')){
+ const slotBase=new URL('slot1/',location.href);
+ const slotRel=url.pathname.startsWith(slotBase.pathname)?url.pathname.slice(slotBase.pathname.length):'';
+ const slotPDF=article.slot===1 && /^[a-f0-9]{24}\/[A-Za-z0-9_-]+\.pdf$/i.test(slotRel);
+ if(url.origin!==location.origin||(!url.pathname.startsWith(libraryBase.pathname)&&!slotPDF)||!url.pathname.toLowerCase().endsWith('.pdf')){
   fail('The catalog PDF address failed the same-origin library safety check.');original.hidden=download.hidden=true;return
  }
  $('paper-title').textContent=article.title;
