@@ -48,7 +48,13 @@ async function main(){
  const libraryBase=new URL('library/',location.href);
  const slotBase=new URL('slot1/',location.href);
  const slotRel=url.pathname.startsWith(slotBase.pathname)?url.pathname.slice(slotBase.pathname.length):'';
- const slotPDF=article.slot===1 && /^[a-f0-9]{24}\/[A-Za-z0-9_-]+\.pdf$/i.test(slotRel);
+ // Slot 1 uses 24- or 25-hex directories and may contain spaces or parentheses.
+ // Decode only the filename segment; never permit encoded separators or traversal.
+ const slotParts=slotRel.split('/');
+ let slotPDF=false;
+ if(article.slot===1 && slotParts.length===2 && /^[a-f0-9]{24,25}$/i.test(slotParts[0])){
+  try{slotPDF=/^[A-Za-z0-9][A-Za-z0-9_. ()-]*\.pdf$/i.test(decodeURIComponent(slotParts[1]));}catch{}
+ }
  if(url.origin!==location.origin||(!url.pathname.startsWith(libraryBase.pathname)&&!slotPDF)||!url.pathname.toLowerCase().endsWith('.pdf')){
   fail('The catalog PDF address failed the same-origin library safety check.');original.hidden=download.hidden=true;return
  }
