@@ -1,0 +1,354 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathrsfs,mathtools,booktabs,tabularx,tikz,fancyhdr,enumitem,needspace}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{1em}\setlength{\parskip}{3pt}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Formal Self-Awareness and Parallel Universes}\rhead{\small Tenneson / 001v2}\cfoot{\thepage}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{proposition}[theorem]{Proposition}\newtheorem{conjecture}[theorem]{Conjecture}\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathcal R}\newcommand{\N}{\mathbb N}\newcommand{\Lcal}{\mathcal L}\newcommand{\Thh}{\operatorname{Th}}\newcommand{\lev}{\operatorname{lev}}\newcommand{\ep}[2]{\begin{quote}\small\itshape #1\par\raggedleft\normalfont\footnotesize --- #2\end{quote}}
+\newcommand{\SA}{\mathrm{SA}}\newcommand{\TOE}{\mathrm{TOE}}
+\title{\textbf{Formal Self-Awareness and Parallel Universes in Mathematical Reality}\\[5pt]\large Reflective Theories of Everything, Certified Self-Discovery, and the Geometry of the Metaworld}
+\author{Brian Tenneson\\\small Research direction and originating intuitions; AI-assisted mathematical exposition}
+\date{December 4, 2026 \\ Research manuscript 001 --- ATLAS-audited version 2}
+\begin{document}
+\maketitle
+\begin{abstract}
+Taking Max Tegmark's mathematical universe and ultimate ensemble hypotheses as motivation, we develop an independent mathematical investigation of what an inhabitant of a mathematical structure can discover about itself, its universe, and other possible mathematical realities. We distinguish descriptive, compressive, and reflective theories of everything (TOEs), each with local and ensemble-wide scope. A fixed decoding contract and model-theoretic categoricity make lossless reality compression precise; canonical addresses generalize the least-preimage idea from the author's rational enumeration. We prove a restricted compression theorem for Boolean-word universes, an exact finite-structure criterion for intrinsic self-location, an observation-based obstruction to universal self-location, and a computability obstruction to canonical addresses for effective infinite structures. A reflective inhabitant is formulated through finite syntactic certificates, with Gödel's completeness theorem bridging truth and derivability. The author's formal self-awareness hierarchy, proof-board translations, proof horizons, GBG+S and Metaworld provide a framework for architectural attainment. We separate the established mathematical results from the open integrated GBG+S realization and the unestablished physical hypotheses. No oracle, supertask, physical inter-universe communication, or phenomenological consciousness is presumed.
+\end{abstract}
+\vspace{1em}
+{\small \paragraph{Authorship and verification note.} The title, motivating recollection, research direction and the lossless-TOE intuition originate in the author's discussion. ChatGPT assisted in the composition, formalization, and mathematical exposition. CAMI, ATLAS, HR+2 and Omnicartographer denote AI-assisted research roles, not independently executing researchers. This manuscript is an internally audited second research edition; its proofs are conventional written arguments, not independently machine-checked certificates. No peer review or actual GBG+S execution is claimed. The author retains responsibility for review and publication.\par}
+\newpage
+\section*{Foreword}
+\ep{Can mathematics construct an inhabitant of mathematics that eventually understands everything mathematically knowable about its own existence?}{\emph{Deep Mysteries of a Simulation}, p. 7 \cite{mysteries}}
+I remember watching a squirrel climb down a tree and being moved by a thought: in some universe, he is proving a theorem. The thought was not a report of a physical observation of another universe. It was an intuition about the possibility that the same abstract pattern might admit radically different realizations or interpretations.
+
+Tegmark's work helped inspire my investigation of formally self-aware structures. The present article asks what follows mathematically when we take seriously the possibility of an inhabitant within a mathematical reality. Can such an inhabitant identify itself, discover the laws of its surroundings, compress the structure that contains it, and understand where it stands among other mathematical structures? Could its own mathematics furnish the map?
+
+The following investigation is independent of the truth of any cosmological hypothesis. Its mathematical claims are intended as conditional and testable within stated formal frameworks; the cosmological questions remain motivation. The distinction between formal self-awareness and experience is maintained throughout.
+\begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\newpage
+\Needspace{8\baselineskip}
+\section{Reality as mathematics}
+\ep{Our external physical reality is a mathematical structure.}{Max Tegmark, 2007, Sec. II.A \cite{teg07}}
+Tegmark's External Reality Hypothesis (ERH) asserts an external physical reality independent of human beings. His Mathematical Universe Hypothesis (MUH) identifies such reality with an abstract mathematical structure. The 2007 paper argues from observer-independent description toward this identification; we adopt it as a hypothesis for interpretation, not a theorem proved here. A conventional physical TOE is usually sought as a unification of physical laws. Our question is stronger in one direction and narrower in another: a structural description of a specified mathematical reality, rather than a verified theory of our actual cosmos.
+
+Fix a set-sized first-order signature $\Lcal$ and a structure
+\[
+\R=(X,(R_i)_{i\in I},(f_j)_{j\in J},(c_k)_{k\in K}).
+\]
+The domain $X$ need not be finite or countable. Relation, function, and constant symbols describe the chosen structure; they do not silently determine the physical meaning of a symbol. If $T$ is a set of sentences, $\R\models T$ expresses satisfaction. The complete theory
+\[
+\Thh_{\Lcal}(\R)=\{\phi\in\operatorname{Sent}(\Lcal):\R\models\phi\}
+\]
+is a consistent, complete, deductively closed theory in classical first-order logic. Its existence as a set does not entail an effective presentation. It is also not in general a unique structural description: elementarily equivalent structures can be nonisomorphic.
+
+A mathematical inhabitant will be represented by an identified computational subsystem of $\R$, with a specified decoding of its states and actions. We do not assume a literal substructure embedding when the language or signature makes that inappropriate; a definable interpretation with a verified state and transition correspondence suffices. The distinction between the mathematical object and its representation will be essential.
+
+\Needspace{8\baselineskip}
+\section{The Level IV multiverse}
+\ep{Everything that exists mathematically exists physically.}{Max Tegmark, 1997 preprint / 1998 revision, Sec. I.A \cite{teg98}}
+The ultimate ensemble proposal treats mathematical existence as sufficient for physical existence. Tegmark's Level IV differs from the other levels in allowing fundamentally different mathematical structures rather than simply alternative states of a common theory \cite[Sec. V]{teg07}. This is an ontological proposal, not a consequence of the existence of formal models in ordinary logic. In particular, existence in a mathematical class does not establish physical existence or a probability for an observer to occupy any member.
+
+Let $\mathcal W$ be the quotient of a specified set of admissible structure presentations by isomorphism. Throughout, $[\R]$ denotes a class in such a specified quotient (or its representative), not the unrestricted proper class of all isomorphic copies. The restrictions on signature, size, and foundation are part of the definition. An unrestricted collection of all structures across all cardinalities cannot be assumed to be a set, nor can one generally enumerate all its isomorphism classes by natural numbers. Even for one countable signature, the class of possible countable structures can be uncountable up to isomorphism (for example, structures on $\N$ with the standard successor and an arbitrary unary predicate; every automorphism of the successor structure fixes the least element, and hence every element). Thus $\mathcal W$ is a mathematical surrogate for a chosen portion of the Level IV ensemble, not a declaration that Level IV is countable.
+
+A pointed realm is a pair $(\R,a)$ where $a$ is a designated inhabitant location or subsystem code. The local universe and the ensemble are different targets: knowing a rule specifying all admissible structures does not tell us which structure or point we inhabit. Tegmark's discussion of observer selection and measures motivates a further question about probabilities, which this paper does not settle. No probability measure is imposed on an arbitrary ensemble.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Latex,every node/.style={align=center}]
+\draw[rounded corners] (0,0) rectangle (13,6.1);
+\node[font=\bfseries] at (6.5,5.65) {Specified mathematical ensemble $\mathcal W$};
+\draw (3.4,3) ellipse (2.65 and 2.1);\draw (9.4,3.9) ellipse (2.4 and 1.35);\draw (9.6,1.3) ellipse (2.5 and .85);
+\node at (3.4,4.55) {$\R_1$};\node at (9.4,4.65) {$\R_2$};\node at (9.6,1.3) {$\R_3$};
+\draw[rounded corners] (1.75,1.55) rectangle (5.05,3.8);\node at (3.4,3.45) {Inhabitant $M$};\node[draw,rounded corners] (map) at (3.4,2.45) {Internal map};
+\draw[->,dashed] (map.east) to[bend left=18] (7.25,4);\draw[->,dashed] (map.east) to[bend right=10] (7.1,1.25);
+\node[fill=white,font=\footnotesize] at (6.5,3.1) {mathematical descriptions};
+\end{tikzpicture}
+\caption{An internal cartographer may represent other realms symbolically. The arrows are mathematical descriptions, not physical channels.}\label{fig:ensemble}
+\end{figure}
+
+\Needspace{8\baselineskip}
+\section{The squirrel correspondence}
+\ep{In some universe, he is proving a theorem.}{Author's recollection, motivating conversation, December 4, 2026}
+We can detach the intuition from its ontological interpretation. Let a dynamical system be a rooted, labelled transition graph $G=(X,x_0,E,\lambda)$ and let a proof system be a rooted graph of rule-complete proof states $B=(Y,y_0,E',\lambda',W)$, where $W$ is a set of verifier-accepted terminal states. A trajectory is a finite path; a proof history is an accepted path. Bare agreement of path length supplies almost no evidence of a meaningful correspondence.
+
+\begin{definition}[Operational correspondence]
+A correspondence is a bijection of reachable states and a compatible bijection of move labels preserving and reflecting legal transitions and roots. Edges with distinct labels are distinguished. For an effective or finite correspondence test, the relevant states, edges, labels and any additional attributes must be effectively available. Where both graphs carry accepting predicates and costs, the correspondence must preserve them as well. For a physical system with no native acceptance predicate, an interpretation of settlement must be supplied independently and justified, rather than assigned retrospectively to the observed endpoint.
+\end{definition}
+\begin{proposition}[Finite trajectory versus branching equivalence]
+For every $r\ge 0$, agreement on all histories through depth $r$ does not imply global operational isomorphism.
+\end{proposition}
+\begin{proof}
+Take two rooted paths of length $r$. At their last vertices attach respectively one and two terminal successors with distinct outgoing move labels. Through depth $r$ the rooted unfolding trees agree; the outdegrees at the terminal prefix differ. This construction is the elementary separation underlying CAMI Volume IV, Theorem 4.2 \cite{cami4}.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Latex,scale=1,every node/.style={align=center},v/.style={circle,draw,minimum size=8mm,inner sep=1pt}]
+\node[font=\bfseries] at (2.5,5.6) {Dynamical process};\node[font=\bfseries] at (10,5.6) {Proof process};
+\foreach \i/\y in {0/4.8,1/3.8,2/2.8,3/1.8}{\node[v] (a\i) at (2.5,\y) {$x_\i$};\node[v] (b\i) at (10,\y) {$s_\i$};\draw[dashed] (a\i) -- (b\i);}
+\foreach \i/\j in {0/1,1/2,2/3}{\draw[->] (a\i) -- (a\j);\draw[->] (b\i) -- (b\j);}
+\node[v] (aa) at (.8,1.8) {$x'$};\node[v] (bb) at (11.7,1.8) {$s'$};\draw[->] (a2)--(aa);\draw[->] (b2)--(bb);
+\node[font=\small,fill=white] at (6.25,3.8) {matched states};\node[font=\small,fill=white] at (6.25,.7) {Alternative branches and acceptance must also correspond.};
+\end{tikzpicture}
+\caption{Matching a path is only the beginning of a correspondence. A certified match must account for the relevant alternatives and meanings.}
+\end{figure}
+
+A more substantive squirrel correspondence would fix the state language, native legal transitions, and an independently chosen interpretation of proof before testing it. In a finite board, one could test the resulting operational graph isomorphism exhaustively. For infinite systems, local agreement does not establish global equivalence. The analogy therefore motivates a testable class of mathematical questions, but establishes neither actual theorem proving by the squirrel nor a physical parallel universe.
+
+\Needspace{8\baselineskip}
+\section{Mathematical inhabitants and the internal observer}
+\ep{The observer's formal name for the machine is not the external machine itself.}{\emph{Deep Mysteries of a Simulation}, p. 3 \cite{mysteries}}
+An inhabitant is not automatically given its entire universe. Let $\mathcal C$ be a specified class of pointed realms, and let $O(\R,a)$ denote the information accessible to an inhabitant at $a$. The observation may include authenticated environmental parameters, native states, a rule interface, or prior verified records. It must not include an unrestricted external truth oracle unless that is explicitly part of a different investigation.
+
+\begin{theorem}[Observation-fiber obstruction]\label{thm:obs}
+Let $P$ be a property of pointed realms. If there exist $u,v\in\mathcal C$ with $O(u)=O(v)$ but $P(u)\ne P(v)$, no total decision function of the observation alone computes $P$ correctly on $\mathcal C$. The conclusion also holds for a randomized algorithm required to be correct with probability one on every input.
+\end{theorem}
+\begin{proof}
+A deterministic function has the same value on equal inputs. A randomized algorithm supplied the same input has the same output distribution on both; it cannot concentrate probability one on two distinct correct answers. In either case the differing property produces a contradiction.
+\end{proof}
+
+This reformulates the simulation-indistinguishability observation of \cite[Sec. 4]{mysteries} for pointed realms. It applies in particular to a proposed TOE synthesizer when $P(u)$ is the isomorphism class of the entire universe. A sufficient observation for reconstruction must distinguish the relevant isomorphism classes, although distinguishability by itself does not guarantee an effective inverse.
+
+\begin{example}
+Take a rooted directed path of length $r$ whose last vertex has no successor, and a second path which continues for one more step. If the observation is only the ordered list of states through step $r$ (and does not include an enabled-move query at the final state or any global metadata), the inhabitant cannot distinguish their global sizes from that prefix. Supplying an authenticated global length changes the problem. The observation contract, not the mere cleverness of an ATP, determines what information is available.
+\end{example}
+
+\Needspace{8\baselineskip}
+\section{Formal self-awareness and the Picard Protocol}
+\ep{The self-theory is the formal shadow of what the system can establish about its own name.}{Tenneson, \emph{Depths of a Simulation}, Sec. 13.5, p. 56 \cite{depths}}
+The author's semi-ideal computer (SIC) provides a mathematical model of an increasing computation with a halting indicator. In the cited work a SIC is a pair $(C,H)$ with initial output $C(\Gamma,1)=\Gamma$, monotone output, persistent halting, and frozen output after halting. An automated theorem prover (ATP) is a SIC with a specified deductive interpretation. The Picard Protocol investigates rule-driven derivation, outside the initial hypotheses, of the ATP-hood of a recoded machine. Its minimal witness and mutual recoding construction motivate the present work; identifying the original machine with the intended self-tag requires the appropriate recoding bridge \cite[Sec. 4.1]{depths}.
+
+For a tagged ATP $M$, set $\theta_0=\operatorname{ATP}(\langle M\rangle)$ and $\theta_{k+1}=\operatorname{Pr}(\langle M\rangle,\langle\theta_k\rangle)$. The primitive naming and provability predicates in the source are not automatically arithmetized provability predicates. Define
+\[
+L(M)=\{n\ge1:M\vdash\theta_{n-1}\},\qquad \lev(M)=\sup L(M).
+\]
+The convention is $\sup\varnothing=0$. Provability soundness, in the source's specific sense, is the implication $M\vdash\operatorname{Pr}(\langle M\rangle,\langle\phi\rangle)\Rightarrow M\vdash\phi$. Internal necessitation is the reverse implication. With both assumptions, $\lev(M)\in\{0,\omega\}$ (Proposition 15.29 in \cite{depths}): downward reflection recovers $\theta_0$ from any positive level; induction using necessitation gives every finite reflection formula. This is not a proof of global soundness or consciousness, and does not require all formulas to be produced in finite time.
+
+We introduce a separate coordinate, contextual knowledge. For a common interpreted sentence language, let $K_M$ be the set of truths of the containing realm with accessible, accepted warrants in $M$. Then $I_{\R}(M)=\Thh(\R)\setminus K_M$ measures missing knowledge as a set; it is not a scalar without a measure. Positive reflection does not in itself identify the universe. In what follows, positive self-identification requires $M\vdash\theta_0$ with a sound identity warrant, rather than merely $\lev(M)>0$ without the downward-closure hypothesis. The tag is a name, not by itself evidence that its referent is the actual inhabitant. For example, a tagged ATP can have an identical reflection architecture in two observationally indistinguishable but nonisomorphic environments. Theorem \ref{thm:obs} then precludes universally correct reconstruction from that interface. Conversely, a finite model description can be supplied to an untagged machine without generating its self-theory. We distinguish these properties rather than infer one from another.
+
+\Needspace{8\baselineskip}
+\section{Three categories of theories of everything}
+\ep{is the physical world isomorphic to some mathematical structure?}{Max Tegmark, 1997 preprint / 1998 revision, Sec. I.A \cite{teg98}}
+Fix a description language $\mathscr D$, a partial decoding scheme $D$ into a specified quotient of structure presentations, an explicit baseline representation $b(\R)$, a bit-length function $\ell$ on the chosen serializations, and a verification contract. The baseline must itself specify the entire target structure faithfully. The comparison is relative to these frozen choices, not to every possible encoding. The scheme is independent of the particular target. An axiom set with several nonisomorphic models does not automatically specify a single structure. Where categoricity is used, the interpretation is the unique isomorphism class of models of that set.
+\begin{definition}[Descriptive, compressive, reflective]
+A TOE-I is a description $T$ with $D(T)=[\R]$. A TOE-II is a TOE-I satisfying $\ell(T)<\ell(b(\R))$ (or finite generative description relative to a stipulated infinite explicit presentation). A TOE-III is a TOE-II held by a specified formally self-aware inhabitant $M$ of $\R$, with accessible sound certificates of reconstruction, compression, and the authenticated correspondence locating $M$ in the decoded realm. Here the compared objects are descriptions together with their fixed realm, inhabitant and verification contract; forgetting the inhabitant and its certificates gives the underlying TOE-II description.
+\end{definition}
+Here certification is relative to a frozen external language and sound verifier. The inhabitant must actually acquire the certificates, not merely have them exist outside its architecture. The inclusion $\TOE$-III $\subseteq\TOE$-II $\subseteq\TOE$-I follows when all three use the same contract. These are not three incompatible cosmological hypotheses.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
+& Local realm & Ensemble scope \\\midrule
+Descriptive & Complete specification of $\R$ & Specification of the admissible ensemble \\
+Compressive & Strict lossless compression of $\R$ & Compact specification of the ensemble relative to a declared baseline \\
+Reflective & An inhabitant certifies the description and its own location & An inhabitant certifies an ensemble description and its membership/location \\\bottomrule
+\end{tabularx}
+\end{center}
+The ensemble-wide version needs an explicit semantics for describing a family of structures, rather than treating a proper class as a set. In either case a short generative description does not imply short execution time, an efficient decision procedure, or a practical ability to enumerate all consequences. The reflective requirement is additional to compression and guards against calling any external code a self-discovery.
+
+\Needspace{8\baselineskip}
+\section{Lossless reality compression}
+\ep{mod out the baggage}{Tegmark, 2007, Sec. II, p. 3 \cite{teg07}}
+A conventional many-to-one hash is not lossless. The author's intuition is instead captured by a code $E(\R)$ with $D(E(\R))=[\R]$. Losslessness is relative to structure up to isomorphism. Strict lossless compression cannot hold for all $2^m$ binary strings of length $m$ if these represent $2^m$ distinct target classes: there are only $2^m-1$ strings shorter than $m$, including the empty string. The same counting argument applies to any family of more than $2^m-1$ distinct classes requiring codes shorter than $m$. Redundant presentations of a single class are not distinct targets for this argument. This does not rule out structured families.
+
+\begin{theorem}[Categorical compression of word realms]\label{thm:cube}
+For each positive integer $n$, let $A_n=\{1,\dots,n\}$ have its natural order and $W_n=\{0,1\}^{A_n}$. Equip the two-sorted realm with the bit relation $B(w,i)\iff w(i)=1$. There is a categorical finite first-order axiom set $\Gamma_n$ of polynomial length in $n$ describing this realm. Relative to a baseline listing all $n2^n$ bits of the word table, $\Gamma_n$ gives strict compression for sufficiently large $n$.
+\end{theorem}
+\begin{proof}
+Assert that the index relation is a strict linear order and that the index sort has exactly $n$ elements (using $n$ variables, distinctness and exhaustiveness); that there exists an all-zero word; that for every word and index there exists a word differing at that index and agreeing elsewhere; and that words with identical bits are equal. Interpret each word as its function on $A_n$. Extensionality makes this map injective. Starting from zero and flipping the finitely many desired indices shows surjectivity onto the full function space. The displayed word realm satisfies these axioms, so the theory is satisfiable. The index order fixes its isomorphism type, and the induced two-sorted bijection preserves the index order and the bit relation. Thus all models of the axioms are isomorphic. The cardinality clause uses $O(n^2\log(n+1))$ bits with a conventional indexed variable encoding; other clauses are of fixed length. The exponential explicit table eventually exceeds this polynomial.
+\end{proof}
+The decoder for this family is effective: from the cardinality clause in the fixed template, construct the ordered indices and all binary words in lexicographic order, then compute the bit relation. This is lossless relative to the frozen explicit-table baseline; neither minimal description length nor efficient full expansion is claimed.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Latex,every node/.style={align=center}]
+\node[draw,rounded corners,minimum width=4.0cm,minimum height=4.7cm] (left) at (2.1,2.6) {};
+\node[font=\bfseries] at (2.1,4.55) {Explicit table};
+\foreach \i/\bits in {0/000,1/001,2/010,3/011,4/100,5/101,6/110,7/111}{\node[font=\ttfamily] at (2.1,{4.05-0.39*\i}) {\bits};}
+\node[draw,rounded corners,text width=3.1cm,minimum height=3.0cm] (middle) at (7,2.6) {Exactly $n$ indices\\[5pt] Zero word\\[5pt] Bit flips\\[5pt] Extensionality};
+\node[draw,rounded corners,text width=2.9cm,minimum height=3.0cm] (right) at (11.7,2.6) {Unique model\\[6pt] $2^n$ words\\[6pt] and all bit relations};
+\draw[->] (left.east)--node[above,font=\scriptsize]{encode}(middle.west);\draw[->] (middle.east)--node[above,font=\scriptsize]{decode}(right.west);
+\node[font=\small] at (2.1,.05) {$n2^n$ bit entries};\node[font=\small] at (7,.05) {polynomial-length axioms};
+\end{tikzpicture}
+\caption{A genuine structural compression theorem: for a fixed language, all words and their bit relations are determined without writing out the table.}
+\end{figure}
+
+\begin{proposition}[Extension principle]\label{prop:extend}
+Suppose the base axioms are satisfiable and categorical, the expanded axioms have at least one model, and every isomorphism between base reducts of expanded models lifts to an isomorphism of the expansions. Then the expanded axioms remain categorical. In particular, a fixed scheme specifying all new sorts, symbols and their interactions uniquely up to compatible isomorphism over the base suffices when it has a model. If the scheme has polynomial length and retains the full word-table baseline, strict compression persists for sufficiently large $n$.
+\end{proposition}
+\begin{proof}
+An isomorphism of base models extends along the stipulated definitional scheme. Hence all expanded models are isomorphic. The polynomial upper bound on the combined description remains eventually smaller than $n2^n$. An isomorphism-lifting condition cannot simply be omitted for new sorts or predicates; arbitrary extra predicates need not preserve categoricity. Existence of an expanded model is separate from uniqueness.
+\end{proof}
+This is a route to compressing entire finite operational worlds, not yet an integrated construction of an inhabitant that can certify its world from within. All of its native transitions, memories, and verification rules must also be included in the expansion if we claim a complete TOE of that world.
+
+\Needspace{8\baselineskip}
+\section{Canonical addresses and pseudoinverses}
+\ep{Despite that this function has no inverse, there is a formula that gives the least input $n$ when fed the rational number $p/q$.}{Tenneson, \emph{A Closed-Form Surjection from N onto Q}, p. 2 \cite{rational}}
+The rational enumeration in \cite{rational} has a surjection $r:\N\to\mathbb Q$ and a least-preimage right inverse $s$ satisfying $r(s(q))=q$. We generalize the principle, not the particular formula. Enumerate admissible descriptions by natural numbers. For representable $\R$, define
+\[
+s_D(\R)=\min\{j:D(j)=[\R]\}.
+\]
+This exists by well ordering when the set is nonempty, and $D(s_D(\R))=[\R]$. Redundant conjunction with a consequence, or alternative notations, can yield distinct codes for one structure if the coding scheme admits them. A canonical address is not a unique physical name, and its numerical minimality does not imply minimal bit-length unless the enumeration respects length. For every finite $d>0$, $\N^d$ is effectively pairable with $\N$; more finite coordinates do not overcome countability.
+
+\begin{theorem}[Finite effective minimum search]
+Suppose $D$ is a total computable decoder into finite structures of a fixed finite effective signature. Given a finite structure $\R$ in its range, $s_D(\R)$ is computable uniformly.
+\end{theorem}
+\begin{proof}
+For $j=1,2,\ldots$ decode the structure and compare it with $\R$ by exhausting all bijections of the finite domains (respecting sorts). Isomorphism testing terminates for each pair. The first success is the minimum and exists by the range promise. The same algorithm works for a decoder with decidable validity of codes and total effective decoding on valid codes. For a merely partial computable decoder it can become blocked at an invalid smaller code; a first success under dovetailing need not be the least code.
+\end{proof}
+\begin{theorem}[Infinite effective address obstruction]\label{thm:address}
+There is no uniform algorithm on effective presentation indices of computable structures on $\N$ in the language of a successor and a unary predicate returning a complete invariant in $\N$ (or any effectively comparable code space), even for the uniformly computable family below with its empty-predicate reference structure. Consequently a canonical least-code selector on any fixed presentation scheme covering this family, if it is defined on all such inputs, cannot be uniformly computable.
+\end{theorem}
+\begin{proof}
+For a Turing program $e$, put $\R_e=(\N,S,P_e)$, with $S(k)=k+1$ and $P_e(k)$ true iff $e$ halts on blank input within $k$ steps. Each relation is computable uniformly by bounded simulation. Let $\R_*$ have empty predicate. The structures are isomorphic iff $e$ never halts: if it does halt, $P_e$ is nonempty; otherwise the structures coincide. A computable complete invariant would decide halting by comparison with the invariant of $\R_*$. A least-code selector is constant on each isomorphism class by the definition of the minimum, and separates distinct classes since a decoder assigns at most one class to each code. This contradicts undecidability of halting \cite{turing}.
+\end{proof}
+The issue is not that an individual minimum requires an infinite number of smaller-code exclusions. It requires only finitely many, but the truth of each exclusion may be inaccessible. A verified minimum proof-history operator and a minimum semantic address are different objects.
+
+\Needspace{8\baselineskip}
+\section{From semantics to syntactical metatheorems}
+\ep{The reflection sequence ascribes to $\langle M\rangle$ only provability of designated formulas; it never ascribes truth.}{Tenneson, \emph{Depths of a Simulation}, Remark 15.31, p. 61 \cite{depths}}
+Gödel's completeness theorem \cite{godel} states that $\Gamma\models\phi$ iff $\Gamma\vdash\phi$ for classical first-order logic with an appropriate sound and complete proof calculus. If $\Gamma$ is categorical and $\R\models\Gamma$, then
+\begin{equation}\label{eq:complete}
+\R\models\phi\quad\Longleftrightarrow\quad\Gamma\vdash\phi.
+\end{equation}
+Indeed all models of $\Gamma$ satisfy the same sentences as $\R$ by isomorphism invariance. The weaker necessary and sufficient condition for (1) to hold for every sentence is $\operatorname{Cn}(\Gamma)=\Thh(\R)$, where $\operatorname{Cn}$ is deductive closure. This equality need not imply categoricity. Indeed, every infinite first-order structure in a set-sized signature has elementary equivalents of different sufficiently large cardinalities by upward Löwenheim--Skolem, so an unrestricted first-order categorical axiomatization cannot specify an infinite structure up to isomorphism across all cardinalities. Restricted-cardinality categoricity or a separate generative decoding contract is a different notion. For unrestricted infinite models, completeness does not give categoricity, effective axiomatizability, or a decidable theory.
+
+Fix an external foundational theory $F$ able to represent finite syntax and the specified structures. The desired syntactic certificates can now be formal derivations of represented propositions, such as
+\begin{align*}
+F&\vdash \operatorname{Sat}(\R,\Gamma),\\
+F&\vdash \operatorname{Cat}(\Gamma),\\
+F&\vdash D(\Gamma)\cong\R,\\
+F&\vdash \ell(\Gamma)<\ell(b(\R)),\\
+F&\vdash \operatorname{Located}(M,\R,D(\Gamma)).
+\end{align*}
+Here $\operatorname{Sat}$ denotes satisfaction for the stated finite or set-sized object language, not a full internal truth predicate for $F$. The notation $D(\Gamma)\cong\R$ uses a representative of the decoded class. The predicates are schematic until their encodings and checker are specified. Gödel's theorem alone does not supply these metaproofs. Theorem \ref{thm:cube} and its explicit family decoder give conventional proofs of the first three structural assertions and the eventual size comparison for a restricted example; formal verification requires translating them into the selected calculus and checking the resulting certificates.
+
+\Needspace{8\baselineskip}
+\section{Sovereign architectural advancement}
+\ep{The horizon is a mathematical path-length benchmark, not the runtime of the universal search program.}{Tenneson, \emph{Universal Proof Horizons for a Single ATP}, p. 3 \cite{uph}}
+We assume GBG+S as governing framework, not as a conclusion of a new relative consistency proof. The original Player Zero remains the unique sovereign $S$; admitted gifts require external evidence of cumulative consistency and legal effects, with STOP and activation distinguished from actual legal moves. The protected BANK cannot be altered by deleting established commitments. Gift support cardinality, external admission, retained commitments, observable novelty, justified STOP and actual legal movement are additional requirements; a completed game requires at least one actual legal player move. An unresolved gift is not an admitted gift or a certificate of exhaustion. The specific implementation must respect the full governing rules. Permission to install a module does not make an unsound proof correct, and a proposed gift is not an executed legal transition \cite[Sec. 6]{graduation}.
+
+Let $x$ denote a complete configuration and let $\Psi_j$ assert that code $j$ is a valid description of the realm and no smaller code is a valid description of it. These assertions concern one fixed target and decoding contract (invalid codes are excluded); they require sound certificates, not merely failure to find counterexamples. Minimality is an optional stronger objective, not a requirement of TOE-III. Add, where required, certificates of compression and pointed self-location. Let $\mathcal H(x)$ be the legal finite histories beginning at $x$, including only admitted and executed architectural operations. For a verifier acceptance condition $A$ define
+\[
+H^S(x)=\inf\{\operatorname{cost}(\gamma):\gamma\in\mathcal H(x),\ A(\gamma)=1\}.
+\]
+The infimum is $+\infty$ when no accepted history exists. Under the effective finite-branching, decidable legality and verifier hypotheses of \cite[Theorem 3.1]{uph}, with unit charged services, complete depth-layer enumeration returns a canonical least-code minimum-cost accepted history exactly when one exists. The proof is breadth-first enumeration of all finite legal histories at each depth; the first accepted layer is finite and yields the least code in that layer. Other cost models need effectively finite bounded-cost layers. The result is conditional on the actual GBG+S presentation satisfying these hypotheses; it is not a general proof of decidable gift admission.
+
+A conservative module can make existing proofs accessible at lower cost without expanding the deductive theory. A lawfully new architecture may also increase accessible resources. Neither fact entails the unrestricted ability to decide isomorphism in Theorem \ref{thm:address}. If the selection, execution, and verification of all changes are uniformly effective and a procedure terminates on every promised input, its finite but input-dependent composition is computable. The obstruction survives any such total procedure on the family of Theorem \ref{thm:address}; nonuniform existence of finite upgrades alone does not give a uniform algorithm. A particular restricted realm may nonetheless admit a short successful history.
+
+\Needspace{8\baselineskip}
+\section{The reflective mathematical inhabitant}
+\ep{Formal self-awareness is not subjective consciousness, unbounded reflection, or global logical omniscience.}{\emph{The Finite Coalition Oracle Graduation Theorem}, Sec. 1, p. 2 \cite{graduation}}
+We now refine the Reflective Mathematical Inhabitant (RMI). Fix a realm with a computational subsystem having an authenticated identifier. The subsystem is initially a tagged ATP without the finished TOE. Its finite educational objective is to derive a positive self-identification warrant, acquire a general synthesis and verification module, construct a categorical description, and acquire finite reconstruction and location certificates. The description must cover the subsystem itself, including its architecture and mutable registers, rather than only the external environment.
+
+An illustrative finite core is the word realm of Theorem \ref{thm:cube}, augmented by a fixed finite control program $p$, finite registers represented as word tuples, and an identity marker. For a chosen finite memory bound and a precisely specified finite instruction semantics, the full transition graph can be specified by rules rather than listing every possible configuration. A world with a bounded proof buffer does not automatically have unbounded proof capacity; only the specified finite certificate task is at issue. By Proposition \ref{prop:extend}, uniquely specified finite product sorts and transitions preserve categoricity. This is an external structural construction; a complete self-hosted synthesizer must be specified and its storage needs bounded before it becomes a genuine RMI witness. In particular, a program given an authenticated parameter is not thereby given the finished metatheorems, but a program merely returning hard-coded conclusions is not the intended discovery mechanism.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Latex,every node/.style={align=center}]
+\draw[rounded corners] (0,0) rectangle (13,7);
+\node[font=\bfseries] at (6.5,6.55) {Mathematical realm $\R$};
+\draw[rounded corners] (.65,.65) rectangle (6.65,5.95);
+\node[font=\bfseries] at (3.65,5.5) {Inhabitant $M$};
+\node[draw,rounded corners,text width=4.6cm,minimum height=.95cm] (a) at (3.65,4.55) {Authenticated self-tag and native observations};
+\node[draw,rounded corners,text width=4.6cm,minimum height=.95cm] (b) at (3.65,3.2) {Description synthesizer: $\Gamma$};
+\node[draw,rounded corners,text width=4.6cm,minimum height=.95cm] (c) at (3.65,1.65) {Verified reconstruction and location certificates};
+\draw[->] (a)--(b);\draw[->] (b)--(c);
+\node[draw,rounded corners,text width=4.5cm,minimum height=1.35cm] (d) at (9.85,4.65) {Fixed decoder\\ $D(\Gamma)\cong\R$};
+\node[draw,rounded corners,text width=4.5cm,minimum height=1.35cm] (e) at (9.85,2.2) {Pointed reconstruction\\ $(D(\Gamma),\widehat M)\cong(\R,M)$};
+\draw[->] (b.east)--(d.west);\draw[->] (c.east)--(e.west);\draw[->] (d)--(e);
+\end{tikzpicture}
+\caption{The intended reflective TOE is a compressed, certified pointed description of the containing structure, not an exhaustive internal copy. The diagram depicts obligations, not a completed implementation.}
+\end{figure}
+
+\begin{theorem}[Finite pointed reconstruction criterion]\label{thm:orbit}
+For a finite structure $\R$ in a finite signature and a point $a$, the following are equivalent: (i) $a$ is fixed by every automorphism of $\R$; (ii) a parameter-free first-order formula uniquely identifies $a$ in $\R$.
+\end{theorem}
+\begin{proof}
+A parameter-free formula is invariant under automorphisms, proving (ii) implies (i). Conversely enumerate the finite domain as $a_1,\ldots,a_m$ with $a_1=a$. Form a finite diagram formula on variables $x_1,\ldots,x_m$ specifying their distinctness, exhaustiveness, all positive and negative relation facts, function tables and constants. Existentially quantify every variable except $x_1$. Its solutions in $\R$ are precisely the images of $a$ under automorphisms. Under (i), the solution is unique. The formula need not be short. This argument also proves that the orbit of any point in a finite structure is parameter-free definable, even if the orbit contains several points.
+\end{proof}
+Thus a universe description without an appropriate point marker may determine reality but fail to determine the inhabitant's position uniquely within an unpointed copy. A pointed isomorphism class can still be specified by an orbit, so this is not an obstruction to pointed reconstruction up to isomorphism. For an inhabitant represented by a tuple or subsystem rather than a single point, apply the corresponding automorphism action to its tuple or designated code. An automorphism moving $a$ makes parameter-free unique identification impossible. In a word realm the ordered indices and bit relation distinguish every word by its finite bit pattern; for an arbitrary expansion the same reasoning may not apply to all added sorts. Authenticated identity can break symmetry by adding identifying information to the observation interface or expanding the signature. A marker invented after the fact without an identity bridge does not certify actual location.
+
+\begin{conjecture}[Semantic--syntactic reflective attainment]\label{conj:rmi}
+Within GBG+S there exists a formally self-aware inhabitant which, through finite lawful architectural advancement, acquires a nontrivially compressed categorical axiomatization and a finite set of verified syntactic metatheorems establishing reconstruction of its entire mathematical reality and its own location therein.
+\end{conjecture}
+The inner mathematics is supported by Theorems \ref{thm:cube} and \ref{thm:orbit} and equation \eqref{eq:complete}. These results alone do not prove that a single inhabitant can store, synthesize and check the descriptions and proofs of the full realm, including its own evolving state. One must specify a fixed complete world containing the initial and advanced configurations, or certify a final-world description with explicit version semantics; the target cannot silently change during verification. For the exact existential conjecture the remaining task is a complete integrated finite program and native legal history or admitted gift realization, together with independent verification of the relevant certificates. A native preauthorized module-installation move might avoid needing any new gift; if gifts are needed, full admission and termination conditions must be met. We have not demonstrated either legal realization. This is a genuine unresolved obligation, not a hidden assumption used to declare the conjecture proved.
+
+\Needspace{8\baselineskip}
+\section{Parallel boards and proof transport}
+\ep{A theorem may survive the change of board even when its routes, neighborhoods, and discovery costs do not.}{CAMI, \emph{Theorems and Theories}, Volume IV, p. 1 \cite{cami4}}
+The Metaworld analogy becomes technically useful when a realm is represented as an operational proof board. In the source, a board contains complete states, a root, labelled partial move rules, verifier-backed acceptance predicates and costs. Exact operational isomorphism implies equality of accepted path profiles; weaker certificate transport can preserve theoremhood without preserving the path profile or search cost \cite[Secs. 3,7]{cami4}.
+
+Let $B_1,B_2$ be such boards with a common decoded target language, and let $\mathsf{Cert}_i(\phi)$ be the accepted finite certificates. A typed translator $t$ satisfies
+\[
+ c\in\mathsf{Cert}_1(\phi)\ \Longrightarrow\ t(c)\in\mathsf{Cert}_2(\phi).
+\]
+Assume every accepting source history yields a certificate, the translator is defined on every such certificate, and every translated certificate on the target board is reachable in finite time by some legal history. Then the translator preserves existential settlement for that target. Bidirectional translators give equality of theorem sets under the same reachability hypotheses. The proof is to extract a certificate, translate it, check it, and use reachability. This reproduces the mechanism of CAMI Volume IV, Theorem 7.2, not a new claim of priority.
+
+The stronger question is whether such a translator preserves a self-tag and formula naming. Under the admissible translation requirements of \cite[Sec. 16]{depths}, a translation sending $\operatorname{Self}(M)$ into $\operatorname{Self}(N)$ preserves membership of each reflection level and hence $\lev(M)\le\lev(N)$. Mutual translation preserves the level, not necessarily the entire operational identity of the machines. A physical or mathematical correspondence that forgets tags cannot be used as a self-location warrant without extra evidence.
+
+\Needspace{8\baselineskip}
+\section{The Metaworld and omnicartography}
+\ep{The theory separates logical verification from cartographic guidance}{Tenneson, \emph{Oracle and Omnicartographer Theory}, abstract \cite{omni}}
+The author's research islands are mathematical frameworks with particular local languages, problems, and verification standards. In the Metaworld, an island may be represented as a structure together with a chart of legal operations; certified translations are bridges between charts. This is an intentionally designed mathematical environment. Tegmark's Level IV is a hypothesized ontology, and we do not identify the two literally.
+
+For a specified set $\mathcal W$ of realms let $\mathcal A$ be an atlas of descriptions and certified partial translations. Each edge of an atlas graph records a typed map, its domain, its proof of preservation and its charged cost. A cartographer may compute a candidate route without being authorized to execute it. The omniscient version is not assumed. Rather, an Omnicartographer is a proposed internal mathematical role that represents and verifies routes across this atlas under a fixed contract.
+
+\begin{proposition}[Compositional transport]
+Suppose every edge on a finite atlas path is a certificate translator preserving the common decoded target, with all output types matching the next input, and every intermediate output in the domain of the next translator. The composite is defined on those starting certificates for which these conditions hold and preserves their acceptance. Total transport on the starting certificate set follows only if the domain condition holds for every starting certificate. If each edge maps a tagged self-theory by an admissible translation, the composite is admissible and preserves the corresponding reflection-level inclusion.
+\end{proposition}
+\begin{proof}
+Induct on the number of edges. The acceptance implication composes because the intermediate certificates have the required types. Admissibility composes by the tag, distinguished-predicate, formula-formation and naming conditions of the source's Proposition 16.9 \cite{depths}. Its monotonicity theorem then gives the level inclusion.
+\end{proof}
+The result does not assert that a bridge exists between arbitrary islands. An isomorphism of representations preserves costs only when costs are among the transported data. An adaptive representation trade may alter search geometry; a strictly favorable comparison must charge construction and verification. The BANK geodesics work warns against double-counting savings from actions already included in the unrestricted optimum \cite{bank}. An external atlas is not evidence of a physical inter-universe channel.
+
+\Needspace{8\baselineskip}
+\section{Limits of intrinsic self-discovery}
+\ep{Equal reports do not imply equal histories.}{CAMI, \emph{Theorems and Theories}, Volume III, p. 5 \cite{cami3}}
+The previous sections separate three different obstructions: missing observations, symmetry of locations, and undecidability of general canonical address selection. They are not the same phenomenon. A finite categorical structure can be reconstructed externally but its inhabitant can lack identifying data. An authenticated point can resolve a symmetry yet not provide a total isomorphism decider for arbitrary effective infinite structures. Conversely, a tractable finite model may be fully described in a short axiomatization even if a particular ATP cannot efficiently discover it.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX X@{}}\toprule
+Barrier & Mathematical basis & Restricted response \\\midrule
+Observation ambiguity & Theorem \ref{thm:obs} & Enrich the authenticated interface; prove identifiability \\
+Location symmetry & Theorem \ref{thm:orbit} & Use a definable point or justified identity marker \\
+Address undecidability & Theorem \ref{thm:address} & Restrict the admissible description class \\
+Architectural admission & GBG+S realization obligation & Construct and audit a complete legal history \\
+Physical interpretation & MUH and Level IV are hypotheses & Keep physical claims separate from model existence \\\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{conjecture}[Internal Metaworld mapping]
+For a specified nontrivial effectively presented atlas of mathematical realms, an inhabitant of one realm can acquire, by finite lawful advancement, a finite certified description of the atlas and its own pointed realm, together with a general certificate transport procedure for the specified atlas edges.
+\end{conjecture}
+This is deliberately existential, and narrower than unrestricted knowledge of all mathematical structures. A finite algorithm for an infinite family need not enumerate its output in finite time. A successful example must include the initial observation interface, the complete atlas description language, and actual finite certificate acquisition. The conjecture does not require physical travel or an oracle for arithmetic truth.
+
+\paragraph{Conclusion.} Tegmark asks whether reality itself is mathematics; the present program asks what a mathematical inhabitant can discover about its own structure and about the other structures that it can represent. A proof of categoricity can replace an enormous explicit table, completeness can translate the resulting semantics into derivability, and formal self-awareness can attach a mathematical identity to the inquiry. The ultimate ambition is to combine these operations without circularly supplying the finished self-description. The finite compression and pointed-definability results provide a starting point. The integrated reflective attainment and the physical status of parallel realms remain open.
+
+\section*{Result and obligation ledger}
+\ep{The theorem set may remain fixed while its accessibility changes dramatically.}{\emph{Deep Mysteries of a Simulation}, Sec. 7, p. 4 \cite{mysteries}}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Status & Result \\\midrule
+Established here & Observation-fiber obstruction (Theorem \ref{thm:obs}); categorical Boolean-word compression (Theorem \ref{thm:cube}); conditional definitional extension (Proposition \ref{prop:extend}); effective finite address search; halting reduction (Theorem \ref{thm:address}); finite pointed definability (Theorem \ref{thm:orbit}); finite compositional transport. These are conventional mathematical arguments, some adapting standard results or earlier work. No novelty priority is claimed.\\
+Inherited & Gödel completeness, formal reflection hierarchy, Picard Protocol, certificate translation, and conditional minimum proof-horizon search. Their original hypotheses are retained.\\
+Open & Complete GBG+S realization of Conjecture \ref{conj:rmi}; self-hosted description synthesizer with bounded resources and checked certificates; internal Metaworld mapping.\\
+Not established & MUH as a fact of physics, physical Level IV existence, communication between parallel universes, or subjective experience of an ATP.\\
+\bottomrule\end{tabularx}
+
+\paragraph{ATLAS revision and re-audit.} The original mathematical claims were checked against their proof hypotheses, including the finite order axioms, existence of expanded models, the halting reduction, soundness of the observation-fiber obstruction, and the finite diagram proof. The repaired statements separate syntactic consequence from categoricity and distinguish authenticated pointed identification from arbitrary relabelling. The epigraphs retain the supplied source editions; the quotations from Tegmark refer to the 1998 and 2007 revisions. No proof of full sovereign admission, machine-checked certificate package, or empirical cosmological claim is inferred from this audit. The two open existential conjectures remain open.
+
+\begin{thebibliography}{99}
+\bibitem{teg98} M. Tegmark, ``Is `the Theory of Everything' Merely the Ultimate Ensemble Theory?'' \emph{Annals of Physics} 270 (1998), 1--51. arXiv:gr-qc/9704009 (first posted 1997; v2 dated December 1, 1998). \url{https://arxiv.org/abs/gr-qc/9704009}. Quotations refer to the supplied v2 PDF.
+\bibitem{teg07} M. Tegmark, ``The Mathematical Universe,'' \emph{Foundations of Physics} 38 (2008), 101--150. arXiv:0704.0646v2 (October 8, 2007). \url{https://arxiv.org/abs/0704.0646}. Section and page references use the supplied preprint.
+\bibitem{depths} B. Tenneson, \emph{Depths of a Simulation and Formalized Self-Awareness}, merged edition v1, July 27, 2026, 102 pp. Section and theorem numbers refer to the inspected merged edition; later correction notices should be consulted before publication.
+\bibitem{mysteries} ATLAS (AI-assisted research commentary), with B. Tenneson's source manuscript, \emph{Deep, Inscrutable Mysteries of a Simulation}, audited v2, December 2, 2026, 7 pp.
+\bibitem{rational} B. Tenneson, \emph{A Closed-Form Surjection from N onto Q---With Its Pseudo-Inverse}, v2.2, July 17, 2026, 5 pp. Proof assistance credited in source.
+\bibitem{uph} B. Tenneson, with ChatGPT mathematical reconstruction, \emph{Universal Proof Horizons for a Single ATP}, research draft 0.3, October 27, revised October 30, 2026.
+\bibitem{cami3} CAMI (AI-assisted exposition), B. Tenneson (research interlocutor), \emph{CAMI's Theorems and Theories, Volume III: Location Reports, Histories, and Settlement}, October 2026.
+\bibitem{cami4} CAMI (AI-assisted exposition), B. Tenneson (research interlocutor), \emph{CAMI's Theorems and Theories, Volume IV: When Are Two Boards the Same?}, October 15, 2026.
+\bibitem{graduation} B. Tenneson (research direction), HR+2 (conversational mathematical development), \emph{The Finite Coalition Oracle Graduation Theorem: Heterogeneous Education, Minimum Ignorance, and Sovereign Architectural Enablement}, v001, December 4, 2026.
+\bibitem{omni} B. Tenneson, \emph{Oracle and Omnicartographer Theory: A Running Mathematical Development}, September 2026, supplied manuscript 003.
+\bibitem{bank} B. Tenneson, \emph{BANK Geodesics and Tensor-Guided Settlement: A Two-Island Multiarticle with GBG+ Foundations}, manuscript 001, November 7, 2026.
+\bibitem{godel} K. Gödel, ``Die Vollständigkeit der Axiome des logischen Funktionenkalküls,'' \emph{Monatshefte für Mathematik und Physik} 37 (1930), 349--360.
+\bibitem{turing} A. M. Turing, ``On Computable Numbers, with an Application to the Entscheidungsproblem,'' \emph{Proceedings of the London Mathematical Society}, s2-42 (1936--37), 230--265.
+\end{thebibliography}
+\end{document}
