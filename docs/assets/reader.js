@@ -52,7 +52,7 @@ async function main(){
  // Decode only the filename segment; never permit encoded separators or traversal.
  const slotParts=slotRel.split('/');
  let slotPDF=false;
- if(article.slot===1 && slotParts.length===2 && /^[a-f0-9]{24,25}$/i.test(slotParts[0])){
+ if((article.slot===1 || article.storage_slot===1) && slotParts.length===2 && /^[a-f0-9]{24,25}$/i.test(slotParts[0])){
   try{slotPDF=/^[A-Za-z0-9][A-Za-z0-9_. ()-]*\.pdf$/i.test(decodeURIComponent(slotParts[1]));}catch{}
  }
  if(url.origin!==location.origin||(!url.pathname.startsWith(libraryBase.pathname)&&!slotPDF)||!url.pathname.toLowerCase().endsWith('.pdf')){
