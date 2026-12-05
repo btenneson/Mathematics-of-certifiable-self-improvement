@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tikz,hyperref,fancyhdr}
+\usetikzlibrary{arrows.meta,positioning}
+\hypersetup{hidelinks}
+\pagestyle{fancy}\fancyhf{}\lhead{The Cartographic Professor}\rhead{001v2 --- Atlas-reviewed}\cfoot{\thepage}
+\setlength{\headheight}{15pt}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{proposition}[theorem]{Proposition}\newtheorem{definition}[theorem]{Definition}\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\R}{\mathbb R}\newcommand{\PC}{\operatorname{PC}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The Cartographic Professor\par}\vspace{6pt}
+{\large Mathematical Education, Geodesic Navigation,\\and the Emergence of Destinations\par}\vspace{10pt}
+Brian Tenneson --- Research Director\\Mathematical development assisted by ChatGPT\\4 December 2026 \quad Manuscript 001v2\\Internal mathematical review: Atlas (ChatGPT research role)
+\end{center}
+\hrule
+\textbf{Status.} Atlas-reviewed research manuscript. The results have manuscript-level proofs under stated hypotheses; no independent proof-kernel certification is claimed. The finite diagnostic is a deterministic check, not an external certification of the paper. No oracle, autonomous runtime, empirical learning advantage, or general GBG+S realization is asserted.
+\begin{abstract}
+The Omnicartographer seeks sufficient information about a proof terrain to certify a next geodesic move, when such certification is available. The Professor measures active verified mathematical capital and distance to settlement. Their shared geometry permits a unified interface in which map refinement supplies rigorous partial-credit bounds and a learner supplied with sound geometric evidence can apply a transferable navigation rule. We extend this interface to expeditions without a predetermined mathematical destination. We separate goal discovery from goal settlement, prove an obstruction to identifying a hidden goal under indistinguishable observations, and give a finite example of rubric-relative goal selection and transferable navigation. We then formulate a stronger educational conjecture in which a learner discovers worthwhile research questions without receiving their solutions or a predetermined destination. Mathematical dreaming supplies candidate targets and reusable instruments; formal awareness regulates evidential claims. The resulting architecture is proposed as a research layer of the Foggy Multiarticle Metaworld, not a replacement for its proof-locomotion or verifier rules.
+\end{abstract}
+\section{The problem before the problem}
+A Pioneer following a shortest route ordinarily has a destination. In the Omnicartography manuscript \cite{omni}, a settlement region is fixed and the guide estimates the cost of the next legal step plus the remaining distance. In the Professor manuscript \cite{prof}, the same horizon, when the contracts coincide, becomes a repairability coordinate. Both are meaningful even when the exact shortest path is unavailable. But an expedition in FOG \cite{fog} can begin without any assigned destination. A mathematical guide must then answer a different question: how can one educate a traveler who does not yet know what problem to solve?
+
+There are three logically distinct tasks: map the legal terrain; learn to recognize and justify worthwhile inquiries; settle an inquiry once selected. It is possible to succeed at one and fail at another. In particular a proof of a theorem is not evidence that it was the objectively intended destination, and selecting a problem is not evidence of subjective agency.
+\begin{center}
+\begin{tikzpicture}[>=Latex, node distance=11mm, every node/.style={align=center,font=\small}, b/.style={draw,rounded corners,minimum height=11mm,text width=49mm}]
+\node[b] (map) {Omnicartographer\\legal graph, horizon bounds};
+\node[b,right=8mm of map] (prof) {Professor\\capital, repairability, teaching};
+\node[b,below=of map,xshift=28mm,text width=85mm] (joint) {Cartographic Professor\\conditional guidance + transferable methods};
+\node[b,below=of joint,text width=85mm,dashed] (goal) {Foggy Metaworld\\candidate destinations, not an assigned goal};
+\draw[->] (map)--(joint);\draw[->] (prof)--(joint);\draw[->] (joint)--(goal);
+\end{tikzpicture}
+\end{center}
+\section{A common geometric contract}
+Freeze a directed graph $G=(V,E,w)$ of complete legal proof-search states, finite nonnegative edge costs, a calculus, a checker, available receipts, authorization and a graph version. For a specified target $t$, let $\Sigma_t$ be its accepted settlement region, and let $H_t(x)$ be the infimum of finite legal path costs from $x$ to $\Sigma_t$; use $+\infty$ when no such path exists, and allow a zero-length path at a terminal state. All comparisons below are relative to the same frozen target, graph and tariff. A legal transition is not necessarily an accepted proof of the target. At a nonterminal state with finite horizon, the Bellman identity is $H_t(x)=\inf_{x\to y}(w(x,y)+H_t(y))$. Under shortest-path attainment and at a nonterminal state of finite horizon, equality for a legal successor with finite horizon identifies a geodesic first step. These are inherited from \cite[Sec.~2]{omni}; zero-cost cycles require care when turning local optimality into termination.
+
+For a target-dependent active-capital grade $q_t(x)\in[0,1]$, a scale $h_t>0$ and $\alpha_t\in[0,1]$, the Professor uses
+\[
+R_t(x)=e^{-H_t(x)/h_t},\qquad \PC_t(x)=\alpha_tq_t(x)+(1-\alpha_t)R_t(x).
+\]
+The score assesses evidence and repairability, never fractional truth. Set $e^{-\infty/h_t}=0$. The capital ledger and its scalar grading map are distinct; a verified ledger does not make a heuristic scalarization a theorem. A unit repairability value alone does not certify settlement (zero-cost paths or a zero infimum are possible). Theorem 4.1 of \cite{prof} identifies the Professor horizon with the Compass horizon only under identical state, transition, cost and terminal contracts. This paper imposes that same condition on the cartographic interface.
+\begin{proposition}[One map, two coordinates]
+If $0\le L_t(x)\le H_t(x)\le U_t(x)\le +\infty$ and $0\le q^-\le q_t(x)\le q^+\le1$, then
+\[
+\alpha_tq^-+(1-\alpha_t)e^{-U_t(x)/h_t}\le \PC_t(x)\le
+\alpha_tq^++(1-\alpha_t)e^{-L_t(x)/h_t}.
+\]
+For a legal edge of cost $c$ from a nonterminal state between finite-horizon states, define slack $s=c+H_t(y)-H_t(x)$. Then $R_t(y)=R_t(x)e^{(c-s)/h_t}$.
+\end{proposition}
+\begin{proof}The exponential decreases in its horizon argument; multiplying by nonnegative weights and adding the bounds proves the interval. Substitution of $H_t(y)=H_t(x)-c+s$ gives the transport identity.\end{proof}
+These are the interval and transport mechanisms already present in \cite[Secs.~6,11]{prof}, with an uncertain capital bound as in \cite[Thm.~7.1]{dream}. They explain why the guide can share the same map with the Professor without inventing a second geometry.
+\begin{proposition}[Interval certificate for navigation regret]
+Assume $x$ is nonterminal, its finite nonempty legal successor set is known, and each continuation cost $Q(y)=w(x,y)+H_t(y)$ has sound bounds $0\le a_y\le Q(y)\le b_y\le+\infty$. Let $m_a=\min_y a_y$, $m_b=\min_y b_y$. For a candidate $y$ with finite $b_y$, its slack satisfies
+\[
+\max(0,a_y-m_b)\le s(x,y)\le b_y-m_a.
+\]
+Consequently, for $\varepsilon\ge0$, $b_y-m_a\le\varepsilon$ certifies a move of slack at most $\varepsilon$; strict separation $b_y<a_z$ for all $z\ne y$ certifies unique optimality. The finite candidate upper bound ensures that $H_t(x),m_a,m_b$ are finite, so no indeterminate infinity subtraction occurs. A certificate of optimal continuation is a path-cost claim, not a certificate of target settlement.
+\end{proposition}
+\begin{proof}The Bellman minimum lies between $m_a$ and $m_b$ and slack is nonnegative. Subtract the two intervals. Strict separation directly implies $Q(y)<Q(z)$ for every competitor.\end{proof}
+Strict separation is inherited from \cite[Thm.~5.2]{omni}; the slack interval is a direct combined interface useful when unique optimality cannot yet be certified. A finite upper bound can come from an executable path; a nontrivial lower bound requires a valid relaxation or graph-wide argument. Restricting to explored paths gives an upper bound when a complete feasible path is exhibited; it does not in general give a lower bound on the full graph. A relaxation must cover all relevant legal continuations, not merely the ones sampled.
+\section{What can a teacher know before a goal exists?}
+\begin{definition}[Three goal types]
+A supplied goal is an explicitly fixed terminal predicate. A candidate goal is a versioned inquiry selected by an explorer or proposed during study, which can be frozen for a particular attempt. A hidden-goal hypothesis is a proposition about a designated goal in a model of the metaworld, not a target given by default. A broad research intention to explore supplies none of these predicates automatically.
+\end{definition}
+Before any target is specified, the expression $H_t(x)$ lacks its target argument; this is not the assertion $H_t(x)=\infty$. The Professor can assess completed local exercises, verified reusable instruments and explicitly defined candidate targets, but cannot grade nearness to an unspecified goal. Local grades from distinct contracts cannot be interpreted as successive values of one global progress coordinate.
+\begin{theorem}[Hidden-goal indistinguishability]
+Let two possible formal worlds have the same law of accessible observation history through a given finite epoch. Suppose a specified hidden-goal predicate is true in one and false in the other. A decision rule using only that history and a common randomized decision kernel conditional on that history (including any available advice), forced to give a binary answer, has worst-world correctness at most $1/2$.
+\end{theorem}
+\begin{proof}The rule has the same output law in both worlds. If its probability of answering true is $p$, correctness is $p$ in the first and $1-p$ in the second. Their minimum is at most $1/2$.\end{proof}
+An abstention is possible and can be justified, but does not identify the hidden property. This proposition is an application of the indistinguishability ideas in \cite[Thm.~8.1]{dream} and \cite[Sec.~7]{fog}, not a claim that a particular metaworld contains a secret purpose. The default FOG expedition is unassigned rather than a concealed quest.
+\begin{definition}[Constructive destination emergence]
+Fix an authorized candidate grammar, an admissible observation policy and a finite work budget. An emergent destination is a target first selected and recorded during the expedition, with a precisely declared terminal predicate, scope, selection rationale and checkability contract. Its value must be evaluated against a separately stated rubric if value is claimed. The record distinguishes a target handed to the learner from one generated by its policy.
+\end{definition}
+For learner-generated emergence, additionally require that the target identity was not supplied to the learner as a selected goal, and record the learner policy and preselection information. A target may already occur in a public grammar or source; selection is not invention of a previously unknown formula. Freeze the terminal predicate before evaluating its settlement, retaining failed or superseded candidates. This definition makes emergence relative to an initial information boundary. It does not establish absolute novelty or a universal objective. A world with no designated goal can admit many constructible local destinations. The explorer may also decline to select any.
+\section{Education rather than navigation by instruction}
+A guide that repeatedly supplies the correct edge may improve immediate navigation without teaching the traveler to navigate. We therefore distinguish assistance on a current problem from acquisition of a reusable policy. In the finite model below, the teacher transmits an algorithm and its correctness argument, not the solution to a held-out graph.
+\begin{theorem}[Transfer of interval navigation in a finite model]
+Consider a class of finite, unit-cost directed graphs with a specified nonempty target set. For a reachable test start of finite target distance, at every visited nonterminal state reachable from the test start and having finite target distance, assume the learner can obtain a complete successor list and checked exact distances (including $+\infty$ for successors with no path to the target), or sound bounds on all continuation costs with a finite upper bound for a strictly separated optimal successor. Assume the required evidence is obtainable after finitely many refinement operations at each such state. A learner equipped with the uniform minimum-continuation rule can navigate every reachable test start using shortest paths, without being given its particular route. This conclusion counts graph moves, not the cost of obtaining or verifying the advice.
+\end{theorem}
+\begin{proof}At a terminal start no move is required. Otherwise, exact distances identify a successor with $1+H(y)=H(x)$, which exists because a finite unit-cost shortest path is attained. In the interval case the strict separation certificate identifies that same minimum by the preceding proposition. Each step reduces the nonnegative integer $H$ by one. Induction on $H(x)$ proves arrival after exactly $H(x)$ steps. The rule is instance-independent and no route is encoded in it.\end{proof}
+This restricted transfer theorem is an algorithmic capability statement, not evidence of learning by a real ATP. The supplied exact distances or certified refinements are substantive information. If the student must compute them, the computation, checking and communication costs must be charged. Multiple optimal branches cause no difficulty for the exact rule; the interval-only rule may need a certificate of a tied optimal continuation. A positive regret allowance alone does not guarantee shortest-path navigation or arrival without further progress conditions. Weighted and zero-cost graphs need an explicit termination policy.
+\subsection{A small expedition with no preselected destination}
+Take a Horn calculus with initial fact $p$ and the following public rule list:
+\[
+p\to a,\quad p\to b,\quad a\to u,\quad b\to v,\quad a\land b\to g.
+\]
+A state is the set of facts derived so far. A legal move adds a new enabled head at cost one. The only initially supplied intention is exploration; no distinguished target is installed. Suppose the learner enumerates rule heads and selects a conjunction-dependent head as its candidate target using the explicit rubric ``has an indispensable prerequisite from each of the two initially enabled branches''. The unique such head in this fixture is $g$: deleting either $p\to a$ or $p\to b$ prevents deriving $g$, while each other head is derivable from at most one branch. Here independence refers only to these separate derivation branches, not logical independence of the formulas. This is a selection by a declared rubric, not recovery of an intrinsic goal. The learner freezes $\Sigma_g=\{A:g\in A\}$ and then proves reachability in three moves, adding $a,b,g$ or $b,a,g$. Each route is shortest because all three distinct new facts are necessary under these rules.
+\begin{center}
+\begin{tikzpicture}[>=Latex,every node/.style={draw,rounded corners,font=\small,inner sep=5pt},node distance=12mm]
+\node (p) {$\{p\}$};
+\node[below left=of p] (a) {$\{p,a\}$};\node[below right=of p] (b) {$\{p,b\}$};
+\node[below=23mm of p] (ab) {$\{p,a,b\}$};
+\node[below=of ab] (g) {$\{p,a,b,g\}$};
+\node[left=of ab] (u) {$\{p,a,u\}$};\node[right=of ab] (v) {$\{p,b,v\}$};
+\draw[->] (p)--(a);\draw[->] (p)--(b);\draw[->] (a)--(ab);\draw[->] (b)--(ab);\draw[->] (ab)--(g);\draw[->] (a)--(u);\draw[->] (b)--(v);
+\end{tikzpicture}
+\end{center}
+The diagram shows selected legal paths, not the entire graph. With $h=1/\log 2$, $\alpha=0$, the initial repairability to $g$ is $1/8$; along either optimal route it becomes $1/4,1/2,1$. The two first moves genuinely tie. The guide must not manufacture unique advice. Alternatively the explorer may select $u$ or $v$ under a different declared criterion; no global ranking is implied. This fixture is deliberately transparent and does not demonstrate a nontrivial autonomous discovery algorithm. A finite diagnostic by exhaustive breadth-first search confirms the three-step minimum, the two optimal first moves, and the stated repairability values. Its scope is this five-rule Horn model alone.
+\section{Dreaming, awareness and the five explorers}
+The Dreaming article \cite{dream} defines fertility on a fixed workload with weights $\omega_i\ge0$, $\sum_i\omega_i=1$:
+\[
+\Phi(B)=\sum_i\omega_i\PC_i(B),\quad F_B(L)=\Phi(B\cup\{L\})-\Phi(B).
+\]
+Here $B$ is the scoped eligible receipt set with a fixed canonical evaluation configuration for each target, and $L$ is an eligible compatible checked receipt; a candidate alone is not a deposit. Acquisition, retrieval and use costs must be modeled, and if the other coordinates change, compare complete states rather than BANK alone. A discovered lemma can have low local usefulness and high cross-target value. The workload, scores, novelty convention and costs must be fixed before evaluating the comparison. A newly selected workload starts a new evaluation, not a retrospective improvement of the old grade. Where no workload is fixed, fertility is undefined rather than zero. Under a protected extension, earlier goal-reaching routes admit emulation at no greater cost and the capital scores do not decrease; these are sufficient conditions for the inherited monotonicity result.
+
+DREAM operates in a tagged workspace copied from an authorized ordinary proof state that can propose new targets or bridges. AWARE and SAWARE are optional formal-evidence interfaces whose exact supplied package rules govern when available (otherwise use explicitly labeled limited emulation); a dream claim cannot license ordinary movement until checked under the original scope. Awareness of a machine is not knowledge of all its internal states. The teacher can help learners distinguish what was supplied, what was independently derived, and what remains unknown. Neither reflection nor communication itself earns proof credit. Formal awareness is not a claim of subjective experience or of access to unobserved host state.
+
+For one to five explorers, use a common finite budget and authorized, scope-compatible receipt exchange. A guide outside the roster does not count as an extra traveler. Collective work may yield useful instruments that have zero individual immediate fertility, as in the five-way complementarity witness of \cite[Thm.~10.1]{dream}. This does not imply that five travelers are optimal or that parallel work improves elapsed time. The applicable authorization and verification gates, not the Professor or a majority, license movement and eligible append-only deposits. Without an authorized independent checker the formal disposition remains U; reviewed routes are not verified locations. When GBG+S is selected, preserve its unique original Player 0 and full legal-transition obligations; the present abstract model does not itself realize those obligations.
+\section{Research program: education for destination discovery}
+\begin{conjecture}[Cartographic educational transfer]
+There exists an independently specified challenging family of effectively presented finite proof terrains, with a preregistered held-out distribution, admissible learner class, bounded teaching class, baseline and resource contract satisfying the challenge requirements below, for which an admissible learner and a finite non-oracle teaching policy using only disjoint training terrains attain strictly greater expected net discovery value than the same learner's frozen pre-instruction policy. Candidate targets must be selected by the learner and settled under the unchanged checker; no distinguished test target, test solution or instance-specific test advice is supplied by the teacher. Both arms preserve verifier authority and a protected fallback. The intended positive conjecture is existence of such an improvement for at least one independently specified challenging family, not for every family.
+\end{conjecture}
+\textbf{Challenge and scoring contract.} Fix the family and baseline before choosing the intervention; include varying proof structures and target choices, with held-out non-isomorphic instances and no answer-key access. This is a proposed experimental restriction, not a theorem that these conditions alone ensure difficulty. Set a common test-time observation interface and a matched total resource cap that includes training, advice, discovery, verification and failed attempts. The control receives the same permitted training-source access and resource allowance, not necessarily identical teaching messages (those are the intervention). For a fixed horizon and evaluation law, one possible objective is $J=\mathbb E[V(D)-\lambda C]$, with $V$ a frozen bounded rubric on deduplicated, accepted, scoped discoveries $D$, $V(\varnothing)=0$, $C$ total charged work, and $\lambda\ge0$ fixed in advance. Failure and abstention remain in the sample; the evaluation must separately record the appropriateness of abstention. Costs and the baseline may not be selected retrospectively to manufacture improvement. A simple hand-coded rule taught on one fixture can satisfy weaker existential variants but is not evidence for the intended challenging case. A meaningful operational definition of difficulty, and a qualifying family and witness, remain open obligations. The research question is whether taste and navigational competence can be learned jointly and transferred, rather than merely inserted as an algorithm.
+
+\textbf{Proposed experiment.} Freeze target grammar, source-access restrictions, initial learner state, training/test split, evaluation rubric and all costs. Include environments without a designated goal (distinguished from environments with no qualifying candidate under the frozen rubric), multiple admissible goals, symmetric alternatives, and deceptive high-scoring detours. Compare (A) unaided exploration, (B) map advice only, (C) Professor grading only, (D) Cartographic Professor teaching, and (E) D with DREAM. Where a formal-awareness protocol is actually available, compare matched variants with and without it. Evaluate held-out independent target construction, accepted settlement, transferable proof methods, total cost, duplicate discoveries and abstention quality. Score the same frozen rubric in every arm; do not select the rubric after the discoveries. Log candidate goals and teaching messages before outcomes. In a single conversation, label emulation and lack of independent blindness.
+\subsection{Obstructions and unsettled obligations}
+\begin{enumerate}
+\item \textbf{Undefined global horizon.} There is no target-independent repairability supplied by the source theory. A new invariant would require a new definition and justification.
+\item \textbf{Universal taste.} Identical observations may support different useful inquiries. Neither the teacher nor a larger federation can resolve the indistinguishability obstruction using only information having the same joint law in the competing worlds. A positive theorem requires an informative task family or a specified distribution.
+\item \textbf{Teaching versus outsourcing.} Immediate success after a hint does not establish transferable education. Held-out tasks and provenance of supplied information are essential.
+\item \textbf{Cost and verification.} Map refinement, teaching, rejected proofs and communication consume resources. This manuscript proves no net speedup and supplies no independent certificate for the entire architecture.
+\item \textbf{Changing geometry.} BANK growth, a new target or changed legal moves require versioned recomputation. A prior geodesic certificate is not automatically valid for the new problem.
+\end{enumerate}
+\section{Conclusion}
+The Omnicartographer tells a traveler what can be established about the terrain. The Professor measures what the traveler has acquired and can teach a method of movement. Their common geometry makes these two roles mathematically compatible, but their union becomes a different educational object when the destination is unassigned. The preliminary results delimit what is already possible in finite models and what remains a research conjecture. The stronger ambition is not to conceal a goal and reward its discovery, but to investigate whether mathematical education can cultivate the capacity to choose, justify and pursue worthwhile mathematical questions.
+\section*{Atlas revision and re-audit record (001v2)}
+\small
+\begin{tabular}{@{}p{0.24\linewidth}p{0.69\linewidth}@{}}
+\toprule
+Audit pass & Disposition \\
+\midrule
+1: geometry & Clarified terminal and infinite-horizon conventions, finite candidate bounds, and the distinction between route optimality and accepted settlement. \\
+2: education & Specified successor completeness, unreachable branches, finite refinement, and the zero-step terminal case. Distinguished learner selection from mathematical invention; separated observation access from teaching. \\
+3: evidence and cost & Clarified receipt scope, canonical evaluation, awareness limits, verifier authority, matched resource budgets, frozen reward and baseline. Preserved the open educational conjecture and its uninstantiated challenge conditions. \\
+4: recheck & Re-derived both geometric propositions and the indistinguishability and finite-navigation arguments; checked the Horn fixture by exhaustive graph search and the slack inequality on 42,875 finite interval configurations; reviewed the corrected scope and remaining research obligations. No further specific defect identified in this internal review. \\
+\bottomrule
+\end{tabular}
+
+The revision is an internal mathematical review, not a claim of exhaustive correctness, independent proof-kernel verification, empirical validation or proof of the open conjecture. The original manuscript and source articles are not altered.
+
+\normalsize
+\begin{thebibliography}{9}\small
+\bibitem{omni} B. Tenneson, \emph{Geodesic Continuation and Multiresolution Omnicartography: Pioneers, Directional Gaps, Advance Certification, and Oracle Guidance in AMLDs}, 16 September 2026, supplied SHELLS P6 regenerated exact edition.
+\bibitem{prof} B. Tenneson, \emph{Partial Credit on Settlement Geometry: Proof Compass, Mathematical Capital, Directed Awareness, and Marginal Resource Allocation in DATA MIND}, 3 September 2026, supplied edition.
+\bibitem{dream} B. Tenneson, \emph{The Art of Mathematical Dreaming: Creativity, Fertility, Partial Credit, and the Acquisition of Mathematical Taste}, 001v2, 28 November 2026.
+\bibitem{fog} B. Tenneson, research director, \emph{FOG---The Unassigned Destination: Foggy Multiarticle Metaworld, Proof-Locomotion, Emergent Goals, and Professor-Omnicartography}, bootstrap v0.2, 4 December 2026. Experimental conversation-local protocol.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,963 @@
+\documentclass[11pt,letterpaper,oneside]{report}
+\usepackage[margin=0.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,longtable,array,tikz,graphicx,fancyhdr,enumitem}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,patterns,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setcounter{tocdepth}{1}\setcounter{secnumdepth}{2}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Theory of Level IV Parallels}\rhead{\small Tenneson / Research edition 001v2}\cfoot{\thepage}
+\renewcommand{\chaptermark}[1]{}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{example}[theorem]{Example}\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}\newcommand{\W}{\mathcal W}\newcommand{\R}{\mathcal R}\newcommand{\C}{\mathcal C}\newcommand{\Q}{\mathcal Q}\newcommand{\B}{\mathcal B}\newcommand{\D}{\mathcal D}\newcommand{\Pow}{\mathcal P}\newcommand{\Th}{\operatorname{Th}}\newcommand{\Cn}{\operatorname{Cn}}\newcommand{\Aut}{\operatorname{Aut}}\newcommand{\Iso}{\operatorname{Iso}}\newcommand{\cost}{\operatorname{cost}}\newcommand{\dom}{\operatorname{dom}}\newcommand{\rank}{\operatorname{rank}}\newcommand{\calH}{\mathcal H}\newcommand{\ind}{\mathbf 1}\newcommand{\bits}{\{0,1\}}
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status.} #1\par\smallskip}
+\tikzset{nodebox/.style={draw,rounded corners=2pt,align=center,inner sep=7pt,minimum height=10mm},arr/.style={-{Stealth[length=2.5mm]},thick},soft/.style={draw,densely dashed,rounded corners=2pt,align=center,inner sep=6pt},lab/.style={font=\small,align=center}}
+\title{\vspace{-0.5in}\Huge\textbf{Theory of Level IV Parallels}}
+\author{\Large Brian Tenneson\\[5pt]\normalsize Research direction and originating intuitions\\\normalsize Mathematical exposition and investigation assisted by ChatGPT}
+\date{5 December 2026\\Research edition 001v2 --- ATLAS-audited\\[2.2em]\small\textit{Freedom of imagination above. Rigidity of verification below.}\\[4pt]\footnotesize AMLD 2.0 research expedition 001}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the internal accessibility of mathematical realities rather than assume their physical instantiation. An inhabited realm consists of a structured world, a designated computational subsystem, an observation interface, and a scoped verification contract. The principal distinction is between the existence of a mathematical object and the existence of a finite, internally obtainable certificate identifying it. A finite epistemic frontier theorem characterizes attainable information by observation quotients, identifies pointwise information-support rank with a hitting-set problem, and gives an exact minimax query recursion for uniform discovery. In an infinite family, finite identification requires local finite determination; compactness yields uniform finite semantic determination, with effective acquisition a separate condition. A constructive reflective witness is given for a family of finite Boolean-word worlds with a native read-only sensor, bounded registers, a uniform structural decoder, and a finite receipt checker. Its inhabitants construct compressed pointed descriptions without being supplied the completed descriptions initially. We separate compressive descriptions from minimal addresses, structural descriptions from truth decision procedures, and intrinsic point identification from identification up to an automorphism orbit. Further results treat hidden-realm extensions, adaptive versus static education, compositional certificate transport, a hierarchy of operational parallels, operational versus deductive transcendence, and the realization of arbitrary finite monotone fertility patterns. A restricted internally constructed atlas and an explicit finite counterfactual selection experiment illustrate how the proposed AMLD 2.0 architecture might support reflective research. A standard-library companion evaluates 27,065 finite case checks. All results are relative to declared formal models and tariffs. The integrated GBG+S attainment conjecture, strong autonomous educational transfer, physical Mathematical Universe Hypothesis, and cosmological measure problem remain open. The article is a mathematical research draft, not independently proof-kernel certified.
+\end{abstract}
+\clearpage
+\begingroup\small\tableofcontents\endgroup
+\chapter*{Foreword: the question before the map}
+\addcontentsline{toc}{chapter}{Foreword: the question before the map}
+The author remembers watching a squirrel descend a tree and entertaining a peculiar thought: a process which here admits a familiar biological interpretation might, in some other interpretation of a mathematical structure, correspond to the proving of a theorem. The idea is neither a claim about animal cognition nor an observation of another physical universe. Its mathematical residue is a question about invariants. What must survive when the objects, labels and interpretation of a process change? If the same transition pattern supports two interpretations, which facts about those interpretations belong to the pattern itself?
+
+That question is not the end of the inquiry. Suppose there exists, inside a mathematical structure, an inhabitant able to reason about mathematical structures. What part of the encompassing structure can it reconstruct? If it can write down a small description of its own world, how can it establish that it has described the world it actually inhabits rather than an appealing mathematical alternative? Can it determine where it is within the structure? Can it locate its world within an ensemble? Can it learn how to make such determinations independently of a teacher?
+
+There are two mistakes worth avoiding from the beginning. One is to confuse mathematical existence with physical existence. The other is to confuse the mathematical existence of a certificate with the ability of a particular mathematical machine to obtain it. The latter distinction persists even if the former question is provisionally answered in the affirmative.
+
+The author's December 4 checkpoint \cite{checkpoint} introduced the descriptive, compressive and reflective forms of a theory of everything. The audited successor \cite{reflective} established restricted structural compression and location theorems, but did not supply an integrated self-hosted realization. The present investigation changes the emphasis: an inhabitant must earn its description by a finite observation and certification history. In a precise restricted model it can do so. In other models even infinite agreement of all authorized experiences leaves the world unidentified.
+
+We use ``Level IV parallel'' as a mathematical term only after specifying the structure, the kind of correspondence, and its evidence. The scope is not a comprehensive physical theory. A reader who rejects Tegmark's interpretation of mathematical existence should still be able to examine every proof in this manuscript.
+
+\chapter{The historical departure point}
+\section{Two hypotheses and two publications}
+Tegmark's 1998 paper \cite{teg98} develops the ultimate ensemble hypothesis and asks how probabilistic predictions could arise from it. Its account includes self-aware substructures, inside/outside descriptions, criteria for observer-compatible worlds, a physical-parameter landscape and difficulties of observer weighting. The 2008 paper \cite{teg08} argues from the External Reality Hypothesis toward the Mathematical Universe Hypothesis (MUH), discusses the four multiverse levels and relates structure, computation and description. Its Computable Universe Hypothesis (CUH) is an additional restriction, not a demonstrated consequence of mathematical existence. These are distinct research proposals; neither paper supplies a theorem that all formal models are physically instantiated.
+
+The four levels are contextual rather than dimensions: alternative initial conditions, effective physical parameters, quantum branches, and different mathematical structures. This work isolates the last kind of variation and does not derive physics at the other three levels. Tegmark's historical category labels for theories of everything must not be conflated with the three cumulative structural TOE types of \cite{checkpoint}. The distinction between ontological and descriptive hypotheses is maintained throughout.
+
+The bird perspective specifies a global structure; the frog perspective is the limited, situated view of an observer. Tegmark motivates the relationship between these views and describes how global descriptions, observer locations and complexity may differ. Our formal intervention is to attach an exact observation contract to the frog, a decoding contract to the bird, and a finite certificate contract to the passage from one to the other. In particular, neither perspective supplies the observer with an implicit unrestricted truth predicate.
+
+\section{The archaeological record}
+The source files used were the exact arXiv versions 9704009v2 (29 preprint pages) and 0704.0646v2 (31 preprint pages), and the author's nine-page checkpoint TOE--001. They were retrieved in full. The two long physics papers received section-level coverage and targeted study of the passages relevant to this mathematics, not a claimed exhaustive line-by-line physics or bibliography audit. The entire checkpoint was extracted and reviewed. The later audited reflective manuscript and the seven accompanying island sources supply the mathematical background. We do not reproduce the physics calculations or treat their correctness as a premise.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{.25\textwidth}X}
+\toprule Source territory & Role in the present construction\\\midrule
+1998 ultimate ensemble, sections I--III, V & Ontological motivation, encoding, observer and prediction problem; section IV is physical context, not assumed.\\
+2008 MUH, sections II--III & Structure versus description; observation and symmetry.\\
+2008 sections IV--V & Complexity, four levels, disconnected components; motivate the ensemble/point distinction.\\
+2008 sections VI--VIII, Appendix A & Computation, CUH, formal systems, measure and encoding; motivate computability boundary.\\
+TOE--001, sections 2--8 & Decoder fibers, canonical address, compression, three TOE categories, sovereign search.\\
+TOE--001, sections 9--11 & Squirrel correspondence, Metaworld and open internal atlas construction.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{What we attempt to add}
+The main technical question is not whether a complete description exists. It is which descriptions and properties can be learned and certified from a prescribed internal interface, in finite time, by an inhabitant whose resources are themselves part of the described structure. This suggests three distinct mathematical problems: a quotient problem (what can be distinguished), a decision problem (what can be identified by finite inquiry), and a realization problem (what can be acquired, stored, and checked by a concrete inhabitant). The first two are not sufficient for the third. This separation will allow us to state a positive theorem without attributing unbounded powers to the inhabitant.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[nodebox,minimum width=10cm,minimum height=1.5cm] (bird) at (0,4.9) {Bird: set-sized class of structured worlds\\Global laws, points, full transition graphs};
+\node[nodebox,minimum width=4.6cm,minimum height=1.4cm] (obs) at (-3,2.7) {Observation interface\\authorized queries};
+\node[nodebox,minimum width=4.6cm,minimum height=1.4cm] (dec) at (3,2.7) {Fixed decoder\\candidate descriptions};
+\node[nodebox,minimum width=10cm,minimum height=1.4cm] (frog) at (0,.45) {Frog: bounded reasoning subsystem\\records, proposed code, certificate, self-location};
+\draw[arr] (bird) -- (obs);\draw[arr] (obs) -- (frog);\draw[arr] (frog) -- (dec);\draw[arr] (dec) -- node[lab,right]{reconstruction} (bird);
+\node[lab] at (0,-.7) {The missing arrow is not presumed: it requires identification and checked evidence.};
+\end{tikzpicture}
+\caption{A formal bird/frog interface. An internal observation is not a global structure. A decoder is not a sensor. Their agreement must be established.}
+\end{figure}
+
+\chapter{A language of inhabited realities}
+\section{The contract and its types}
+\begin{definition}[Realm and pointed realm]\label{def:realm}
+A realm is a set-sized structure $R$ in a specified signature $L$. A pointed realm is $(R,a)$ with a specified tuple, element, or code $a$ for an inhabitant. An operational realm additionally specifies an interpretation of a complete-state transition system, initial configurations, legal move labels, costs and certificate semantics. An inhabitant is an identified subsystem of this operational structure with finite records and a declared observation and computation interface. A model of an inhabitant does not assert experience or consciousness.
+\end{definition}
+For finite relational signatures, comparison of structures can be made on a labelled finite presentation and then quotiented by isomorphism. For infinite signatures, functions or sorts, specify effective coding and comparison hypotheses before calling an algorithm. We use a set $\W$ of admissible pointed presentations or representatives of their isomorphism types. When the same unpointed structure has different pointed variants, we may either keep them separate or quotient them by pointed isomorphism. Neither operation may be performed implicitly.
+
+\begin{definition}[Observation and certification contract]
+An investigation contract consists of $\W$, a target map $F:\W\to Y$, allowed queries and response functions, legal adaptive actions, a resource tariff, a fixed decoding scheme $D$, a baseline $b$, an external verification relation, and a policy specifying which certificates are accessible to the inhabitant. In deterministic static-query models a query $q$ is a function $q:\W\to A_q$. A transcript is a finite sequence of query-answer pairs. The target $F$ may be a property, a complete isomorphism class, an address, or a pointed location. The contract must specify which.
+\end{definition}
+A certificate can have two layers. An observation receipt warrants that a particular query produced a particular answer in the native interface. A logical or finite combinatorial certificate warrants that all worlds compatible with the observations have a specified target value. The second cannot make the first authentic. A self-location claim additionally needs a connection between the named subsystem and the actual participant obtaining the observations.
+
+Let $T$ be a finite transcript. Write
+\[
+ C(T)=\{u\in\W: q(u)=r\text{ for each }(q,r)\in T\}.
+\]
+The target is determined by the transcript precisely when $C(T)$ is nonempty and $F$ is constant on $C(T)$. The actual world remains in $C(T)$ under sound receipt acquisition. A false assumption can produce an empty compatibility set and make every conclusion vacuously follow; the nonemptiness test is therefore essential.
+
+\section{Seven distinctions}
+Mathematical existence means membership in an explicitly specified class. Representability means membership in the range of a decoder. Observability means accessible evidence about a realm. Identifiability means that the evidence distinguishes the relevant target. Discoverability means effective acquisition of adequate evidence by a legal policy. Certifiability means that the resulting claim has an accepted witness in the stated checker contract. Reflective attainability requires all relevant achievements to occur in the actual inhabitant, under finite resources, with an authenticated identity correspondence.
+
+None of these terms is shorthand for the others. The successor structure on $\N$ with an arbitrary unary predicate provides uncountably many isomorphism types: every automorphism fixes zero and then fixes every successor. Only countably many finite strings exist, hence many of those structures are not representable by any fixed finite-string decoder. A representable world may be hidden behind a constant observation interface. A distinguishable infinite world may lack finite identification, as we show in Chapter~\ref{ch:infinite}. A finite certificate can exist in an external logic while exceeding the storage or access rights of an inhabitant. A checked description of a world may omit the bridge identifying the actual observer.
+
+\section{Knowledge, scope and soundness}
+For a target property $F$ and transcript $T$, the set of still possible values is $F(C(T))$. We call the following set the certain answers of the transcript:
+\[
+ \mathcal K(T)=\{P\subseteq\W:C(T)\subseteq P\}.
+\]
+This is a semantic knowledge idealization, not a claim that the inhabitant has enumerated or proved every element. For an inhabitant with checker $V$, its certified knowledge is a subset of $\mathcal K(T)$ under a sound verification contract. Two inhabitants with identical semantic possibilities may have very different certified knowledge and computation time.
+
+\begin{proposition}[Monotonicity of semantic knowledge]
+Appending sound observations makes $C(T)$ weakly smaller, and $\mathcal K(T)$ weakly larger. If the initial class or observation scope changes, the monotonicity conclusion need not compare the same problem.
+\end{proposition}
+\begin{proof}
+The new compatibility class is an intersection of the old class with further fibers. Every set containing the old class contains its subset. The proof says nothing about whether an earlier proof remains executable after a change of calculus or interface.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thick,rounded corners] (-5,-.4) rectangle (5,5.0);
+\draw[thick] (-4.6,.05) rectangle (4.6,4.15);
+\draw[dashed,thick] (-3.6,.6) rectangle (3.5,3.4);
+\draw[thick] (-1.5,1.1) rectangle (2.4,2.7);
+\node[anchor=west] at (-4.8,4.65) {Admissible realms $\W$};
+\node[anchor=west] at (-4.4,3.85) {$C(T_0)$};
+\node[anchor=west] at (-3.4,3.13) {$C(T_1)$};
+\node at (.45,2.4) {$C(T_2)$};
+\fill (0,1.6) circle (2.5pt);\node[anchor=west] at (.15,1.6) {actual $u$};
+\foreach \x/\y in {-4/1.3,4/3,-2.7/1.8,3/2.4,-1/4.45,3.8/.4} {\draw (\x,\y) circle (2pt);}
+\node[lab] at (0,-1.05) {Accepted evidence excludes alternatives, not the actual world.};
+\end{tikzpicture}
+\caption{Nested observation classes. Semantic learning is contraction of possibilities; proof production is an additional task.}
+\end{figure}
+
+\chapter{What it means for realities to be parallel}
+\section{Different levels of comparison}
+\begin{definition}[Typed parallel]
+For two realms $u,v$, a parallel is a pair $(\mathsf{type},f)$ where $f$ is a specified mathematical witness between the selected structures or operational interfaces, and $\mathsf{type}$ fixes the required preservation and reflection conditions. The word parallel alone implies no equivalence relation, physical causation or transport of knowledge.
+\end{definition}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{.23\textwidth}X X}
+\toprule Relation & What is preserved & What is not guaranteed\\\midrule
+Isomorphism & All symbols of a fixed signature in both directions & Identity of independently named points unless pointed\\
+Elementary equivalence & First-order sentences & Isomorphism or cardinality\\
+Embedding & Specified induced relations/functions & Surjectivity or all quantified truths\\
+Interpretability & Definable interpreted domain and formulas & Identity of underlying structure or inverse translation\\
+Bi-interpretability & Interpretations with definable inverse compositions in a declared sense & Literal identity of presentations\\
+Simulation & Forward matching of legal behavior & Reflection, multiplicity or exact cost\\
+Bisimulation & Back-and-forth matching of enabled behavior & One-to-one matching of states\\
+Categorical equivalence & Objects up to isomorphism and morphism structure of specified categories & Equality of underlying sets or element-level access\\
+Operational isomorphism & Complete labelled graph, roots, acceptance and any declared costs & Physical equivalence outside those data\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+For instance, $\mathbb{Q}$ and $\mathbb{R}$ with their usual strict orders are elementarily equivalent by the quantifier elimination of dense linear orders without endpoints, but differ in cardinality. To see the elementary fact directly, extend any order-preserving finite partial correspondence by inserting an element into the appropriate open interval or unbounded end; both orders have a point there. Induct on formula quantifier rank, using the back-and-forth extension property. This does not produce an isomorphism between the two full orders.
+
+An operational comparison may identify only a reachable part of a world. The fact that a subsystem has the same behavior in two worlds neither identifies their external structure nor justifies arbitrary proof transport. We make this distinction mathematically explicit below.
+
+\section{A hierarchy of observations}
+For a set of queries $Q$, let $u\equiv_Q v$ mean equality of all answers. If $Q_1\subseteq Q_2$, then $\equiv_{Q_2}\subseteq\equiv_{Q_1}$. A choice of resolutions is an increasing sequence of query sets, and yields a nested sequence of partitions. A property may be constant on the cells at one resolution but not another.
+
+\begin{theorem}[Hidden-component parallel]\label{thm:hidden}
+For every rooted finite operational board $A$ and every finite list of allowed rooted queries that depend only on its reachable component, there are arbitrarily large, pairwise nonisomorphic finite worlds with the same complete accessible behavior at that root. The statement remains true for all finite adaptive histories if the authorized observation/action interface never leaves the component or consults global metadata.
+\end{theorem}
+\begin{proof}
+Adjoin to $A$ a disjoint component of $k$ new isolated vertices, for each positive integer $k$. Give the new component no outgoing or incoming transition connecting it to the reachable component. Retain all labels and observations on $A$, and declare the same root. Each query has the same value by the locality hypothesis. Inductively, any legal adaptive strategy receives exactly the same responses along the same rooted histories. The full domains have distinct sizes, so the worlds are not isomorphic. Their rooted reachable boards are literally the same.
+\end{proof}
+The disjoint-union convention is part of this mathematical example, not a claim about the topology of physical universes. A global cardinality sensor would distinguish these examples. This is why ``no improvement'' results must quantify over the permitted information interfaces, not over an informal picture of isolation.
+
+\section{Finite-horizon and full operational equivalence}
+Given rooted labelled directed graphs, their depth-$r$ unfolding trees record all labelled histories of length at most $r$. Isomorphism of these trees at every finite depth need not reconstruct shared-state structure: compare a rooted diamond, whose two branches meet at a terminal, with a rooted tree with separate terminal copies. Their unfoldings agree at every depth, but the graphs differ in size. If the observation includes equality of endpoint states across paths, this counterexample disappears. The notion of parallelism is therefore relative not only to depth but to which relations on histories are observable.
+
+\begin{proposition}[Delayed branching]
+For every $r$, depth-$r$ labelled-history equivalence can fail at depth $r+1$ even for finite deterministic-by-label acyclic boards with the same root observations through depth $r$.
+\end{proposition}
+\begin{proof}
+Start with two identical labelled chains of length $r$. At the last vertex, attach respectively one and two distinct labelled continuations. No history of length at most $r$ exposes the difference. At depth $r+1$ the second tree has an extra child. This is the delayed-branching phenomenon in \cite{reflective}, recast for the observation hierarchy.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[rounded corners] (-5,-.15) rectangle (-.35,5.65);\draw[rounded corners] (.35,-.15) rectangle (5,5.65);
+\node[lab] at (-2.7,5.3) {World $A$};\node[lab] at (2.7,5.3) {World $B$};
+\foreach \x in {-2.7,2.7}{\foreach \y in {4.5,3.5,2.5}{\fill (\x,\y) circle (3pt);} \draw[arr] (\x,4.4)--(\x,3.6);\draw[arr] (\x,3.4)--(\x,2.6);\node[lab,anchor=east] at (\x-.18,4.5) {root};}
+\draw[arr] (-2.7,2.4)--(-2.7,1.45);\fill (-2.7,1.35) circle (3pt);
+\draw[arr] (2.7,2.4)--(1.8,1.45);\draw[arr] (2.7,2.4)--(3.6,1.45);\fill (1.8,1.35) circle (3pt);\fill (3.6,1.35) circle (3pt);
+\draw[dashed,thick] (-4.7,2.1)--(4.7,2.1);\node[fill=white,lab] at (0,2.1) {depth cut};
+\node[lab] at (-2.7,.45) {one continuation};\node[lab] at (2.7,.45) {two continuations};
+\end{tikzpicture}
+\caption{Agreement of an entire finite observation region can coexist with different future alternatives.}
+\end{figure}
+
+\chapter{The finite epistemic frontier}\label{ch:frontier}
+The core of the expedition is a finite information problem. Its ingredients are familiar from deterministic query complexity \cite{querysurvey}; the application to foundational resources, structural self-location and certified reflective attainment is the present synthesis. We first keep the epistemic and computational costs apart. The oracle answering a permitted native query is not a Turing oracle: it is a declared finite data interface.
+
+\section{The target quotient}
+Let $Q=\{q_1,\ldots,q_m\}$ be a finite family of deterministic, static queries on a nonempty finite $\W$. Every unused query may be issued in any order, all answers may be retained, and query tariffs are fixed nonnegative rationals. Queries have no state-changing side effects other than recording their answers; computation and storage are outside this information-only tariff. For algorithmic claims the finite response table, target labels and tariffs must be explicitly and effectively available. Let $F:\W\to Y$ be a target. A pointwise certificate for $u$ is a set of queries $J\subseteq[m]$ together with their actual responses such that $F$ is constant on the compatible worlds. A global query set must work for every possible world. An adaptive tree chooses its next query from earlier responses.
+
+\begin{definition}[Three information costs]
+Put
+\begin{align*}
+ \rho(u;F)&=\min\{|J|: F(v)=F(u)\text{ whenever }q_j(v)=q_j(u),\ j\in J\},\\
+ s(F)&=\min\{|J|: \forall u,v,\ q_J(u)=q_J(v)\Rightarrow F(u)=F(v)\},\\
+ d(F)&=\min_{\pi}\max_{u\in\W}\#\text{queries performed by a correct adaptive tree }\pi.
+\end{align*}
+All empty minima are $\infty$. A certificate is target-value-specific; a uniform strategy does not know that value in advance. Nonnegative rational query tariffs may replace cardinality, charging each distinct acquired response once; redundant queries can be omitted in this static model.
+\end{definition}
+
+\begin{theorem}[Finite epistemic frontier theorem]\label{thm:frontier}
+For the stated finite contract, the following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+\item There is a finite uniform correct adaptive query policy for $F$.
+\item A finite global query set determines $F$.
+\item $F$ is constant on each full observation equivalence class $[u]_Q$.
+\item There is a unique factor map $\bar F:\W/\!\equiv_Q\to Y$ with $F=\bar F\circ\pi_Q$.
+\end{enumerate}
+When these hold, the exact pointwise rank is the minimum hitting-set cardinality of
+\[
+ E_u(v)=\{j:q_j(v)\ne q_j(u)\},\qquad F(v)\ne F(u).
+\]
+The exact global static rank is the minimum hitting-set cardinality for all pairwise exclusion sets $E_u(v)$ with $F(u)\ne F(v)$. Moreover,
+\[
+ \max_{u}\rho(u;F)\le d(F)\le s(F)\le m.
+\]
+For any nonempty subset $C\subseteq\W$ of compatible worlds and unused query set $U\subseteq Q$, the exact weighted worst-case remaining adaptive cost satisfies the finite recursion
+\begin{equation}\label{eq:dp}
+ D(C,U)=\min_{q\in U\text{ splitting }C}\left(c(q)+\max_{r:C_r\ne\varnothing}D(C_r,U\setminus\{q\})\right),
+\end{equation}
+where $C_r=\{u\in C:q(u)=r\}$, $D(C,U)=0$ when $C$ is target-homogeneous, and an empty minimum is $\infty$. All finite values and strategies are effectively calculable from an explicit response table.
+\end{theorem}
+
+\section{Certification and interpretation of the theorem}
+The proof is in the consolidated PROOFS appendix. The equivalence supplies a precise epistemic frontier. A property factoring through the observation quotient is semantically determined; in the finite explicit table, it is also uniformly identifiable. The hitting-set assertion supplies a certificate of information necessity, while the minimax tree supplies a method of acquisition. One must not confuse the two.
+
+The finite theorem admits independent checking of a reported answer by exhaustive table evaluation. To establish optimality of a policy, one can evaluate every state of the recurrence, storing the maximizing branch and minimizing action. A certificate can contain the complete table with each recurrence checked. This is often exponentially large, not a claim of practical tractability. A proof of optimal query cost is not the same thing as a proof of minimal physical time.
+
+If $\W$ is encoded implicitly, the algorithm needs the ability to enumerate compatible worlds, evaluate their responses and compare target labels. These are substantive conditions. The phrase ``finite model'' without an effective access convention does not by itself furnish the inhabitant with those resources.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[nodebox,minimum width=10cm] (w) at (0,5.2) {Worlds $u_1,u_2,u_3,u_4,u_5,u_6$};
+\node[nodebox,minimum width=3.1cm] (a) at (-3.3,3.3) {$\{u_1,u_2\}$};\node[nodebox,minimum width=3.1cm] (b) at (0,3.3) {$\{u_3,u_4,u_5\}$};\node[nodebox,minimum width=3.1cm] (c) at (3.3,3.3) {$\{u_6\}$};
+\foreach \n in {a,b,c}{\draw[arr] (w)--(\n);}
+\node[nodebox] (x) at (-2.1,1) {Target value $0$};\node[nodebox] (y) at (2.1,1) {Target value $1$};\draw[arr] (a)--(x);\draw[arr] (b)--(x);\draw[arr] (c)--(y);
+\node[lab] at (0,4.32) {quotient by all accessible queries};\node[lab] at (0,.05) {A property is attainable only if it is constant on each cell.};
+\end{tikzpicture}
+\caption{Factorization of attainable properties through the observation quotient. A point can be known only up to a compatible class unless further information is available.}
+\end{figure}
+
+\section{Static versus adaptive self-location}
+\begin{example}[Address-selected data]
+Let a world be a pair $(s,x)$, where $s\in\bits^k$, $x\in\bits^{2^k}$, and $F(s,x)=x_{\mathrm{bin}(s)}$. The permitted unit-cost observations are individual selector bits and individual data bits. Reading the selector and then the indicated data bit costs $k+1$. Every global static determining set contains all $2^k$ data bits: if one data bit is missing, choose the selector addressing it and flip that bit. It also contains all $k$ selector bits: if one is missing, choose two selectors differing only there and data values differing at the two addresses. Thus $s(F)=k+2^k$.
+\end{example}
+A lower bound $d(F)\ge k+1$ follows by choosing an adversary with data values equal to the parity of the selector index: on the resulting transcript the target is parity of $s$, so all selector bits must be inspected to distinguish alternative selectors with unchanged data. At least one data bit must be read to exclude flipping the selected coordinate with the selector held fixed. Hence $d(F)=k+1$. Every pointwise certificate contains the selected data bit; some inputs may admit smaller certificates for the selector because identical values at several potential addresses can remove the need to distinguish them. The theorem bounds the maximum pointwise rank, not an assumed uniform rank across inputs.
+
+The special case $k=1$ has three available bits. The offline experiment finds adaptive depth two and static rank three; exactly 24 of the 256 Boolean functions on three bits have strictly smaller adaptive than static cost. This finite fact is not evidence that an arbitrary research problem benefits from the same degree of adaptivity.
+
+\section{Countermodel-guided acquisition of an exact rank}
+For fixed $u$, keep a list of exclusion sets discovered by counterexamples. Choose a smallest hitting set $J$ of the list, test whether it determines $F(u)$, and if not, add the exclusion set of a compatible world with different target. This differs from the uniform decision-tree problem: the candidate search requires access to actual response values for queried coordinates and is optimized for a fixed world. It may repeatedly ask different queries; all actual acquisition must be counted. Computing full exclusions requires knowing $F(u)$ and accessing all relevant actual responses (or justified comparisons). The diagnostic supplies the actual row. This is retrospective rank certification, not minimal-query target discovery.
+
+\begin{theorem}[Finite countermodel-guided rank certification]\label{thm:cegar}
+Assume the finite static query contract above, a designated actual row $u$ with known target value, a sound complete test of sufficiency returning a counterworld when a candidate set fails, and an effective method to compute the full exclusion set $E_u(v)$ for every returned rival $v$. The procedure just described terminates after at most $2^m$ tested candidate sets, returns the exact rank, or establishes infinity. Each new exclusion set rules out the tested candidate, and no valid certificate is ruled out.
+\end{theorem}
+A sufficient set and counterworlds with matching hitting number certify exact rank. Disjoint nonempty exclusions give a lower bound, not always a sharp one. This is a finite hitting-set method, not a priority claim.
+
+\chapter{Infinite realms and the limit of finite identification}\label{ch:infinite}
+\section{Pointwise knowledge does not imply finite arrival}
+For an arbitrary query set, equality of all observations is still a necessary condition for target determination. It need not be sufficient for finite discovery. We use a topological formulation to make the difference exact. Assume a countable query family with finite answer alphabets, and view its complete response vector as an element of a product of discrete spaces. Let $X\subseteq\prod_{j\ge1}A_j$ be the set of attainable responses. The target descends to a map $f:X\to Y$ when it is constant on observation fibers. Give $Y$ the discrete topology.
+
+\begin{theorem}[Local and uniform finite determination]\label{thm:topology}
+The following are equivalent for a fiber-invariant target: every $x\in X$ has a finite determining set of coordinates, and $f:X\to Y$ is continuous for the subspace product topology. If $X$ is compact, these conditions imply that a single finite coordinate set determines $f$ on all of $X$. In particular the image is finite. This is a set-theoretic determination result; effective acquisition and decoding require additional assumptions.
+\end{theorem}
+\begin{proof}
+A point has a finite determining set exactly when a basic cylinder neighborhood of that point is contained in its value fiber. This is continuity into a discrete target. If $X$ is compact, take a finite subcover of these determining cylinders and collect all coordinates used in the subcover. Any two points agreeing on that finite union belong together to at least one of the covering cylinders, so their values agree. The finite answer alphabets bound the number of possible collected responses.
+\end{proof}
+
+\begin{example}[A single invisible spike]
+Let $X$ consist of the zero sequence and every sequence with precisely one $1$, with coordinate queries. Let $f(x)$ indicate whether a $1$ exists. Every nonzero sequence has a one-coordinate certificate. The zero sequence has no finite determining set. Complete responses determine the target, but no always-terminating finite procedure identifies it. After any finite all-zero transcript, a spike at an unqueried index remains possible.
+\end{example}
+The example has a computable response rule for each presentation with a known spike parameter; even the full class can be effectively enumerated by a separate external list. The inhabitant is not given the parameter. This is a finite-evidence obstruction, distinct from a halting reduction. The zero sequence is a limit of spikes, so the target is discontinuous there. Compactness alone does not solve the problem.
+
+\section{Finite evidence and effective acquisition}
+\begin{theorem}[Effective certificate cover]\label{thm:cover}
+In a deterministic static-query model, suppose finite transcripts and proposed value certificates have an effective enumeration, with effectively enumerable response alphabets; each named query terminates on every promised world, the certificate checker is decidable, and every accepted certificate establishes that its output value is correct on all worlds matching its finite transcript. Arbitrary finite sequences of these queries are legal, with no side effects or loss of earlier access. If each actual world is covered by at least one such accepted, accessible finite transcript certificate, then a uniform partial-computable discovery policy terminates on every promised world, provided it may perform the required finite queries and retain their answers. Conversely, every sound deterministic terminating uniform policy using only those observations and common initial information produces finite determining transcripts on its promised class. If it returns certificates for those transcripts under the same decidable checker, enumerating all simulated finite transcripts and retaining checker-accepted outputs gives an effective cover; unrealizable transcript conditions do not affect coverage.
+\end{theorem}
+The algorithm enumerates certificates, checks them, then verifies their finite transcript conditions using native queries. It need not visit any other world. A guaranteed cover supplies pointwise finite termination, not necessarily any finite uniform resource bound over an infinite class. If any query is allowed to be partial, one must interleave its execution with other searches or strengthen the interface hypothesis. Receipt authenticity, stored query access and the costs of enumeration cannot be dropped.
+
+\section{Uniform undecidability despite computable presentations}
+Consider the uniformly computable structures $R_e=(\N,S,P_e)$ where $S(k)=k+1$ and $P_e(k)$ holds just when program $e$ halts on empty input within $k$ steps. Let $R_*$ have the empty predicate. The structures coincide in the nonhalting case; otherwise $P_e$ is nonempty. The sentence $\exists x\,P(x)$ detects the difference. A uniform isomorphism test on this family, even just versus $R_*$, would decide the halting problem. This is the address obstruction established in \cite{reflective}. It also shows why an arbitrary finite certificate interface cannot be complete for both statuses if it is effective and sound.
+
+One may know that a fixed member has a decidable elementary theory while lacking a uniform algorithm that recovers the appropriate theory from its presentation index. There is no contradiction: nonuniform existential programs cannot simply be composed into a single uniform algorithm. Computability of individual relations is not decidability of truth in their first-order language. The existential quantifier is already sufficient to expose the issue in $R_e$.
+
+\section{Refinement in the limit}
+A policy may produce a succession of candidate labels without ever certifying that the label will not change. In the spike example, initially guess zero, revise to one at the first observed spike, and inspect all coordinates in order. Every world receives an eventually correct label. No finite certificate proves the zero-world guess. Thus pointwise eventual correctness, finite correct termination, and finite certified termination are three different achievements.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.9cm,y=.8cm]
+\foreach \i in {0,...,9}{\draw (\i,4) rectangle ++(.85,.8);\node at (\i+.425,4.4) {0};}
+\foreach \i in {0,...,9}{\draw (\i,2.4) rectangle ++(.85,.8);\node at (\i+.425,2.8) {\ifnum\i=8 1\else 0\fi};}
+\draw[thick,dashed] (5.9,1.9)--(5.9,5.2);\node[lab,anchor=west] at (0,5.35) {Zero sequence};\node[lab,anchor=west] at (0,1.7) {A late spike};
+\draw[<->] (0,.6)--(5.85,.6);\node[lab] at (2.9,.2) {Any fixed finite observation};
+\node[lab] at (8.15,.8) {Alternative can lie\\beyond the cut};
+\end{tikzpicture}
+\caption{An infinite class with full-response identifiability but no finite certificate of the all-zero world. Eventual convergence is not a finite settlement.}
+\end{figure}
+
+\chapter{Information, symmetry and the address of an inhabitant}\label{ch:address}
+\section{Canonical descriptions}
+Fix a description alphabet, an effective enumeration of its finite strings, and a partial single-valued decoder $D$ into a specified set of isomorphism classes. For a representable realm, the decoder fiber is
+\[
+ \mathsf{Desc}(R)=\{d:D(d)=[R]\}.
+\]
+A least-preimage selector relative to a fixed numbering is $a_D(R)=\min\{j:D(j)=[R]\}$. This generalizes the checkpoint's numerical pseudoinverse. The number is a canonical address \emph{relative to that coding convention}; it is not an absolute coordinate of mathematical reality. A length-lexicographic ordering minimizes bit length before breaking ties. An arbitrary numeric ordering may not.
+
+\begin{proposition}[Decidable equivalence gives a least address]
+Suppose code validity is decidable, decoding is effective on valid codes, and equivalence to a promised input realm is decidable uniformly. Then its least valid code is computable. Given a witness code $j_0$, the algorithm needs to inspect only codes $j\le j_0$; if no witness is given, search in increasing order until the first equivalent valid code occurs.
+\end{proposition}
+\begin{proof}
+All earlier codes are tested conclusively, and existence is guaranteed by the range promise. The selected code is equivalent and none earlier is equivalent. For finite structures in a fixed finite signature, exhaustive bijection testing decides equivalence. A certificate of minimality can list the invalidity or nonisomorphism checks for all earlier codes, relative to independently justified decision procedures or replayable finite computations. There are finitely many, even when verification is expensive.
+\end{proof}
+
+A partial decoder is different. Dovetailing all programs can find a first terminating description, but a smaller code may not terminate or may describe the same realm later. In the absence of a decidable validity test, a least-code search is not justified. In particular the least-address problem on the computable successor-predicate family of Chapter~\ref{ch:infinite} is undecidable uniformly on effective presentation indices, as shown in \cite{reflective}.
+
+\section{Why an additional finite coordinate is not a new cardinality}
+For every finite positive $d$, $\N^d$ is effectively bijective with $\N$ by iterated pairing. For example the map $(m,n)\mapsto (m+n)(m+n+1)/2+n$ has a computable inverse. A coordinate system may greatly improve locality or support a meaningful product geometry, but it does not turn an uncountable set of isomorphism types into a countable one. Countably infinite binary sequences can instead encode continuum many objects; most are not finite descriptions or effective addresses. The universe of arbitrary cardinalities is not automatically a set, so no unrestricted cardinality or measure calculation is legitimate.
+
+\begin{proposition}[Noncomputability of shortest general descriptions]
+For a fixed optimal universal binary programming system, there is no total computable function giving the shortest program length $K(x)$ for every finite binary string $x$.
+\end{proposition}
+\begin{proof}
+If such a function existed, for each positive $n$ a program could enumerate strings until finding the first with $K(x)>n$. Such a string exists by counting the finitely many programs of length at most $n$. This selection algorithm is fixed, with a description of $n$ of length $O(\log n)$ in a self-delimiting integer convention. For sufficiently large $n$ it would produce a string of complexity at most $O(\log n)<n$, a contradiction. Optimal universality supplies a constant overhead for the fixed algorithm. The result concerns the stated universal decoder, not every restricted finite decoder.
+\end{proof}
+
+\section{From a realm address to a point address}
+Let $\Aut(R)$ act on the domain of a finite structure $R$ in a finite signature. The orbit $\Aut(R)a$ records the points with identical unparameterized structural identity to $a$. An arbitrary numbering of domain elements is not a structural location. To identify a particular point invariantly, the admissible observation must either identify its orbit or distinguish it by an authenticated parameter.
+
+\begin{theorem}[Finite orbit criterion]\label{thm:orbits}
+In a finite structure in a finite signature, each orbit of a finite tuple under $\Aut(R)$ is parameter-free first-order definable. In particular a point has a parameter-free unique definition if and only if it is fixed by every automorphism. Pointed structures $(R,a)$ and $(R,b)$ are isomorphic exactly when $b\in\Aut(R)a$.
+\end{theorem}
+\begin{proof}
+Enumerate all elements of $R$ and write a diagram formula asserting pairwise distinctness, exhaustiveness and the full relation and function tables, including constants. Leave variables for the designated tuple free (handle repetitions by equalities) and existentially quantify all other variables. A satisfying assignment is exactly an automorphic enumeration of the structure, so the solution tuples form the orbit. Parameter-free formulas are invariant under automorphisms; conversely singleton orbits have the just-constructed unique definition. Pointed isomorphism here is by definition an automorphism taking one designated tuple to the other. This is the finite criterion from \cite{reflective}; no assertion about arbitrary infinite structures is made.
+\end{proof}
+
+\begin{example}[Orbit versus coordinate]
+In an unmarked cycle with six vertices and undirected adjacency, all vertices form one orbit. No formula identifies a unique vertex, but every pointed cycle obtained by designating a single vertex has the same pointed isomorphism class. Add an authenticated marked vertex and an orientation: all six vertices then become individually definable by their directed distance from the marker. If the direction is omitted, the residual reflection pairs distances $1$ with $5$, and $2$ with $4$. No naming trick eliminates that genuine structural ambiguity without new information.
+\end{example}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \cx in {-3,3}{\foreach \i in {0,...,5}{\coordinate (v\cx\i) at ({\cx+1.65*cos(90+60*\i)},{2.5+1.65*sin(90+60*\i)});\draw[fill=white,thick] (v\cx\i) circle (.18);}}
+\foreach \i [evaluate=\i as \j using {int(mod(\i+1,6))}] in {0,...,5}{\draw[thick,shorten <=5pt,shorten >=5pt] (v-3\i)--(v-3\j);\draw[arr,shorten <=5pt,shorten >=5pt] (v3\i)--(v3\j);}
+\fill (v30) circle (.12);
+\node[lab] at (-3,4.65) {Unmarked cycle};\node[lab] at (3,4.65) {Marked, oriented cycle};
+\node[lab] at (-3,.1) {One orbit of six points};\node[lab] at (3,.1) {Six singleton orbits};
+\node[lab] at (0,-.8) {Same underlying cycle; different available structural distinctions.};
+\end{tikzpicture}
+\caption{Self-location can require an authenticated marker or additional relations, even with complete knowledge of the unpointed structure.}
+\end{figure}
+
+\section{Relative address cost}
+Let $F_0(R,a)=[R]$ and $F_1(R,a)=[(R,a)]$. Since forgetting the point is a well-defined map on pointed isomorphism classes, $F_0=g\circ F_1$. Hence every sufficient support or correct policy for $F_1$ also works for $F_0$, by postprocessing. Query cost cannot increase in passing to $F_0$. This says nothing about the computation required to postprocess a poorly chosen code; it is an information comparison.
+
+The gap is unbounded even when the entire base structure is already known. Take the ordered Boolean-word structure of Chapter~\ref{ch:witness} with a fixed environment and hidden location $a\in\bits^n$. Let only individual bits of the point be observable. The unpointed target has rank zero, the pointed target rank $n$, because a missing bit can be flipped without affecting any other observation. Ordered indices ensure distinct bit strings are structurally distinguishable. Thus the point can contribute more irreducible information than the law of the containing structure.
+
+\chapter{Descriptive, compressive and reflective theories}\label{ch:toe}
+\section{Contracts rather than absolute optimality}
+Let $D$ be a fixed decoder into a declared quotient; $b(R)$ a faithful baseline; $\ell$ a fixed natural-valued description length; and $V$ a sound verification interface. Following \cite{checkpoint,reflective}, define a TOE-I as a description $d$ with $D(d)=[R]$, a TOE-II as a TOE-I with $\ell(d)<\ell(b(R))$, and a TOE-III as a TOE-II actually held by an identified inhabitant, together with accessible checked reconstruction and location warrants. We additionally require a finite legal acquisition history for the constructive form of TOE-III. A strict compression is not required to be a shortest possible code. The latter is a separate, stronger task.
+
+If a description is a first-order axiom set, categoricity relative to a stated model class may provide a structural decoder. The full elementary theory is a different object. By soundness and completeness, for a categorical satisfiable $\Gamma$ in ordinary first-order semantics, $R\models\varphi$ iff $\Gamma\vdash\varphi$. The converse criterion for equality of truth and deductive closure is $\Cn(\Gamma)=\Th(R)$, which need not imply categoricity. No infinite first-order model is categorical across all cardinalities under the usual L\"owenheim--Skolem hypotheses. A finite generator or a specified cardinality restriction may nevertheless select a unique infinite structure.
+
+\begin{theorem}[Counting obstruction to universal compression]
+Let $X$ be a family of $2^m$ pairwise distinct target classes having distinct explicit $m$-bit baselines. No single-valued lossless binary decoder can assign a strictly shorter description to every member of $X$. More generally the fraction of $X$ with some description of length less than $m-k$ is at most $2^{-k}$ for integer $0\le k<m$.
+\end{theorem}
+\begin{proof}
+There are $2^m-1$ binary strings shorter than $m$. For the stronger statement there are $2^{m-k}-1$ strings shorter than $m-k$, each capable of denoting at most one target class. Divide by $2^m$. The count is an upper bound even when some short descriptions are invalid or redundant.
+\end{proof}
+
+This bound counts targets rather than labelled representations. Two differently named copies of the same structure are not two distinct inputs for the structural theorem. Compression by discarding redundant labels is legitimate relative to an explicit baseline that counts those labels, but may not be meaningful relative to a canonical baseline.
+
+\section{A short description of all possibilities}
+For each $n$, the ensemble of all $n$-bit strings is described by the rule ``all words of length $n$'' with $O(\log n)$ bits in a fixed universal schema, whereas most individual strings require nearly $n$ bits for their own descriptions by the preceding counting argument. This elementary example formalizes the ensemble/constituent distinction in \cite{checkpoint}. It also exposes the price: a correct ensemble map does not identify a member, and a uniform enumeration rule does not decide membership of an arbitrary implicitly described class.
+
+\section{Strict separation of the TOE categories}
+\begin{theorem}[Strictness in declared contracts]\label{thm:strict}
+There are fixed description and observation contracts in which TOE-I is strictly broader than TOE-II, and TOE-II is strictly broader than finitely attainable TOE-III.
+\end{theorem}
+\begin{proof}
+For the first strictness, fix $n\ge2$ and a decoder whose valid codes are exactly the $n$-bit explicit representations of ordered index structures with one unary predicate. Distinct codes have distinct isomorphism classes. The same $n$-bit string is the baseline. Each realm has a TOE-I and none has a TOE-II under this decoder. Alternatively use a larger decoder with a short code for one structured family and the counting argument for a separate family. For the second strictness, take the Boolean-word realm with a hidden point and a fixed decoder describing the unpointed realm by $n$ in binary. Supply an inhabitant that cannot observe any information depending on its point. Give the class at least two structurally different possible pointed variants. The compressive unpointed TOE exists; no uniform sound internal policy can certify which point is actual. If certificates are required to follow solely from the declared interface, none of the shared transcripts can warrant the varying point. Both examples are relative to their contracts, not a claim that every short description is inaccessible.
+\end{proof}
+
+One can combine the two witnesses into a single disjoint tagged decoder whose valid code prefixes distinguish the families, with the short-code cases sufficiently large that the baseline remains longer. This avoids changing the decoder during comparison. The theorem's role is to show that the additional predicates are substantive. It does not establish that the same physical theory admits each strictness.
+
+\section{Compression without a truth decider}
+The standard arithmetic structure $(\N,+,\times,0,1)$ has a finite generative specification with computable basic operations. Its first-order true sentences are not decidable: using arithmetic encodings of finite machine computations, a sentence asserting that a specified machine eventually halts is true exactly in the halting case. A decision procedure for the entire theory would decide halting. This is a standard computability obstruction, not a defect of a particular numerical encoding.
+
+Consequently a structural TOE-II can have a finite effective decoder specifying a complete world, while the world admits no effective complete sound theorem prover for all first-order truths. If the true theory were computably enumerable and complete, running parallel searches for a sentence and its negation would decide it. The distinction survives the possession of an accurate pointed description: a reflective certificate for that particular structural reconstruction does not by itself decide the entire true theory.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[nodebox,minimum width=10cm,minimum height=1.05cm] (a) at (0,4.9) {TOE-I: a faithful structural description};
+\node[nodebox,minimum width=8.1cm,minimum height=1.05cm] (b) at (0,3.5) {TOE-II: strictly shorter than a faithful baseline};
+\node[nodebox,minimum width=6.6cm,minimum height=1.05cm] (c) at (0,2.1) {TOE-III: internally held, checked and pointed};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);
+\node[soft,minimum width=9.5cm,minimum height=.9cm] (d) at (0,.4) {Optional further task: decide every truth of the realm};
+\draw[dashed] (c)--node[lab,right]{does not imply} (d);
+\node[lab] at (0,-.5) {No category grants a universal truth predicate.};
+\end{tikzpicture}
+\caption{The three cumulative TOE requirements, with a separate contextual completeness task.}
+\end{figure}
+
+\chapter{A constructive reflective mathematical inhabitant}\label{ch:witness}
+This chapter is the constructive answer to the central conjecture in a fixed finite host. It extends the external Boolean-word compression construction of \cite{reflective} by specifying an actual bounded native observation and certification history. It is not a full GBG+S gift realization or an unbounded self-hosted general-purpose theorem prover. The external theorem verifies the whole family at the manuscript level. The inhabitant operates a restricted finite assertion language and a checked acquisition procedure.
+
+\section{The structural generator}
+Fix a signature of finitely many sorts and symbols. For $n\ge1$, let $I_n=\{0,\ldots,n-1\}$ be linearly ordered, and let $W_n=\bits^n$ with bit relation $B(i,v)$ true iff $v_i=1$. A realm parameter is $(n,w,a)$, with $w,a\in W_n$. The word $w$ represents an environmental datum and $a$ a designated word location. In the enriched operational realm we include them as distinguished words and include a unique named machine tag $m$. The observer's initial state is identical in the sense of an empty record and fixed control program, not a supplied value of $w$ or $a$. Its legal native sensor returns the next pair of bits of $w$ and $a$ in order, then an authenticated END symbol. There is no other variable world parameter.
+
+The underlying word-table structure is categorical in the intended finite signature. State that the index sort is a strict linear order of cardinality $n$, a zero word exists, bit-flip at each index stays in the word sort, and extensionality identifies words having identical bits. This yields every $n$-bit function and no duplicates, by flipping finitely many bits of zero. The theorem is inherited from \cite{reflective}. Here we use an explicit effective structural decoder instead of requiring the inhabitant to discover a new axiomatization from scratch. A fixed template supplies the categorical specification of all sorts, functions, and operations; the only variable parameters are acquired.
+
+\section{A complete finite state space}
+The machine's mutable state is part of the structure to be described. Specify a finite register layout, depending uniformly on $n$. The following registers suffice:
+\begin{itemize}[leftmargin=1.3em,itemsep=2pt]
+\item a phase $p\in\{\mathsf{read},\mathsf{build},\mathsf{check},\mathsf{accept},\mathsf{reject},\mathsf{halt}\}$;
+\item an index $i\in\{0,\ldots,n\}$ and a read-only append-only transcript register with up to $n+1$ entries (two-bit responses plus END or unused);
+\item a candidate buffer holding a binary string of length at most $3n+1$; the empty string denotes absence;
+\item a one-record assertion ledger, either empty or containing a code of length at most $3n+1$ and the fixed scope/tag identifiers.
+\end{itemize}
+The transcript is a finite sequence over the five-symbol alphabet consisting of the four bit pairs and END, of length at most $n+1$; unused positions are padding, not observations. The candidate buffer is either empty or a binary string of length at most $3n+1$ (its length is part of the encoding). The configuration sort is the finite Cartesian product of these register domains, including malformed or unreachable configurations. The initial configuration is $(\mathsf{read},0,\epsilon,\epsilon,\varnothing)$. The fixed tag $m$ names the unique registered machine and its designated location is $a$. In the following rules all unmentioned registers are unchanged. Every operation is a partial function; it is undefined unless its stated guard holds. Scope and tag are fixed by the native registry.
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+\item Read: require read phase, empty candidate and ledger, and a log consisting of exactly $i$ bit pairs. If $i<n$, append $(w_i,a_i)$ and increment $i$; if $i=n$, append END and enter build phase, retaining $i$.
+\item Build: require build phase, $i=n$, empty candidate and ledger, and a log of exactly $n$ pairs followed by END. Count the pairs, writing $d=1^n0w'a'$ from the two recorded columns $w',a'$; enter check phase. The parameter is obtained from the log, not a preloaded output code.
+\item Check: require check phase and an empty ledger. Parse the candidate and require exactly $1^n0w'a'$, the correct scope/tag, $i=n$, and the complete log with END. Check every pair against the native sensor and check equality of the parsed columns with the log. On success write the single receipt (candidate code, fixed scope, fixed tag) and enter accept phase; otherwise leave the ledger empty and enter reject phase. This is a fixed finite predicate, not a general external proof kernel.
+\item Halt: from accept phase with a valid receipt, or reject phase with empty ledger, enter halt phase retaining all other fields. No move leaves halt phase. For definiteness a valid receipt requires the candidate, receipt, index and log to pass the same finite checks as Check.
+\end{enumerate}
+The acceptance predicate on the full product is true exactly in accept or halt phase with a valid receipt. Validity additionally requires that the stored receipt code equals the candidate and that the receipt scope and tag are the fixed native identifiers; an arbitrary unreachable tuple containing a purported receipt is not thereby accepted. In particular the decoder has no need to solve a recursive semantic truth problem to specify acceptance. All operations charge one abstract macro unit. These rules specify even the treatment of malformed configurations: actions with false guards are absent, and an invalid submission at Check is rejected. Bit-level implementations require a separately declared machine tariff and bounded scratch registers; the macro count below makes no claim about their primitive runtime.
+
+\section{A fixed decoder without a hidden answer}
+Define $D$ on strings of the form $1^n0wa$ with $|w|=|a|=n\ge1$. Parse the initial unary prefix, split the remaining $2n$ bits, and construct the entire finite structure specified above: index sort, word sort, bit relation, constants, tag, register configurations, all labelled partial transition functions, initial state and acceptance predicate. The decoder is a uniform algorithm with no world-specific table concealed in it. Invalid strings are rejected. It may enumerate an exponentially large structure; it is not required to run inside the bounded inhabitant or to materialize every configuration. The inhabitant stores a code and checks a uniform theorem's applicable hypotheses through its native transcript.
+
+The external structure is the \emph{fixed graph of all register configurations and legal transitions}, not a different universe after each change of a register. Actual temporal position is a node of this graph. The designated machine tag and word location are fixed throughout the history. A current register state can also be named by its tuple, but asserting a fixed code for the graph does not require the code to include a time-dependent copy of itself. This removes the apparent circularity. It is possible for a small generating rule to specify configurations whose registers contain that rule's input.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[rounded corners,thick] (-5,-.25) rectangle (5,6.2);
+\node[lab] at (0,5.9) {Fixed complete operational world $R(n,w,a)$};
+\node[nodebox,minimum width=8.6cm] (word) at (0,4.95) {Ordered indices and all $2^n$ words\\distinguished $w$ and marked location $a$};
+\node[nodebox,minimum width=8.6cm] (read) at (0,3.65) {Native authenticated sensor: pairs of bits, then END};
+\node[nodebox,minimum width=8.6cm] (build) at (0,2.35) {Inhabitant $m$: initially empty bounded registers\\acquire transcript; construct $d=1^n0wa$};
+\node[nodebox,minimum width=8.6cm] (check) at (0,.95) {Fixed local checker: validate transcript, format and tag\\store the scoped reconstruction receipt};
+\draw[arr] (word)--(read);\draw[arr] (read)--(build);\draw[arr] (build)--(check);
+\node[soft] (dec) at (0,-1.4) {External fixed decoder $D$\\reconstructs the entire box, including all legal register states};
+\draw[arr,dashed] (check.south) -- (dec.north);\draw[arr,dashed] (dec.east) -- ++(.7,0) |- (5,5.1);
+\end{tikzpicture}
+\caption{An actual finite acquisition loop in a fixed world. The decoder is a generic generating scheme, not a stored copy of the world. The local certificate relies on the declared native observation contract.}
+\end{figure}
+
+\section{Reflective attainment in the bounded family}
+\begin{theorem}[Finite reflective inhabitation theorem]\label{thm:reflective}
+For all sufficiently large $n$, the fixed generator and native observation contract above give a family of finite inhabited operational realms with the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item Every inhabitant begins without the completed realm code and acquires it in a finite legal history using only the native sensor and fixed bounded program.
+\item A sound local checker accepts an authenticated pointed reconstruction receipt, with the code determining the full declared operational realm, not merely its environment.
+\item The code has length $3n+1$ plus any fixed description-version overhead, strictly less than the faithful explicit-table baseline containing all $n2^n$ word-bit entries and the operational tables.
+\item The program and all storage are specified by a fixed finite schema. No input contains an oracle, a completed infinite enumeration, or a world-specific decoder.
+\end{enumerate}
+The result gives a constructive restricted TOE-III witness relative to the stated observation, identity and local certificate contract. It establishes neither a general first-order proof-kernel certificate nor the sovereign-gift realization required by the stronger GBG+S conjecture.
+\end{theorem}
+
+The proof appears in the PROOFS appendix. In macro tariff units the successful history has $n+1$ read operations followed by build, check and halt, for $n+4$ operations. The stored content is $O(n)$ bits apart from index and flags, with one constant number of length-$O(n)$ buffers. Explicitly listing the universe is vastly more expensive. The full graph may include many unreachable register configurations; they are included by the decoder, not confused with visited states. The acceptance receipt is a finite statement about this one code in this one declared family. Nothing requires the machine to prove the soundness of its own checker in every possible mathematical theory.
+
+\section{Independence of the observation bridge}
+The positive theorem depends on two substantive assumptions: the observer is in the declared generator family, and the sensor is the authenticated relation specified by that family. Neither can be proved from untrusted local data alone. If one admits an extra hidden component with the same sensor, Theorem~\ref{thm:hidden} applies and the description ceases to identify the full realm. If the location channel is removed, the unpointed word-table description can still be obtained, but the full pointed target fails to be determined across all $a$. If the END signal is not reliable, the length itself may be ambiguous. These are not technical annoyances; they are the exact frontier of the positive result.
+
+The ``independent'' aspect of the example is that the output code is computed from actual observations and checked by a fixed routine distinct from the proposal-producing build rule. In a software implementation this is not necessarily organizationally independent verification: both procedures may run in one process. It is not a verified formal proof of GBG+S admission. An actual AMLD BANK deposit would need an independently accepted formal certificate under the lower-stack policy.
+
+\section{What the inhabitant knows about itself}
+The finite machine can derive the scoped self-ascription ``the tagged subsystem executing this procedure has the declared finite assertion interface'' using the native tag and registered program contract. This is a finite authenticated identity claim. If one enriches the object language with the source reflection predicates and independently verifies their reflection and necessitation rules, positive reflection can generate all finite levels as a mathematical induction. The present finite register model neither contains all such formulas at once nor implements the full source self-theory. Consequently we do not infer $\operatorname{lev}(M)=\omega$ merely from a self-tag or from the local receipt.
+
+A stronger RMI witness would implement a general synthesis and proof-generation module under a chosen calculus, and demonstrate acquisition of its own verified ATP-hood warrant under that calculus. The finite model settles the structural and operational acquisition component; it is deliberately not a substitute for that stronger task. It also supplies a blueprint for the remaining implementation: preserve the generic observation theorem, formalize it once in a proof assistant, then transport its instantiation certificate for each native transcript.
+
+\chapter{A more general theorem of reflective attainment}
+\section{A factorization of obligations}
+Let $F(u)$ denote the target pointed isomorphism class. Suppose a map $K:Y\to\{0,1\}^*$ chooses a candidate description for each target value, with $D(K(y))$ equal to the specified underlying realm class and a pointed witness associated to $y$. The finite epistemic frontier determines whether the inhabitant can know $y$, but not whether it can store $K(y)$, or certify the map. Let $S(u)$ be the available storage, $b(u)$ the explicit baseline, and $\mathsf{Acc}(u,T,d,c)$ the actual legal verification predicate for a finite certificate $c$. The following statement packages the genuine additional obligations rather than defining them away.
+
+\begin{theorem}[Finite reflective factorization]\label{thm:factor}
+In a finite explicitly presented observation contract, assume:
+\begin{enumerate}[label=(\alph*)]
+\item $F$ is constant on complete observation cells, with an effective finite target-comparison representation;
+\item each target value has a computably selectable fixed-decoder pointed description satisfying the declared strict compression inequality;
+\item the receipt system has a uniformly constructible sound certificate of observation sufficiency, decoding and identity for each terminal transcript of a specified correct policy;
+\item the native host admits the policy, description synthesis, storage of the certificate and checking, within a finite charged resource allowance.
+\end{enumerate}
+Then a non-oracular finite program can acquire a TOE-III in every promised world in that contract. Conversely every sound uniform terminating reflective program in a static observation contract induces finite determining transcripts, representability and strict compression for its target, and actual certificate acquisition and storage. The four hypotheses are logically separate obligations, not consequences of finiteness alone.
+\end{theorem}
+\begin{proof}
+Use the finite query policy of Theorem~\ref{thm:frontier} (or a supplied correct policy) to determine the target value. Compute its selected description. Generate the assumed receipt and execute the admitted checking procedure, retaining the result within the available registers. The finite budget condition ensures completion; soundness gives the claimed reconstruction and identity. For necessity, consider any two worlds giving the same entire terminal transcript to the program, including every accessible observation and its own visible state; with the same program and initial information, a deterministic output is identical. Soundness prevents it from denoting two distinct target classes. An actually acquired TOE-III contains a description, compression and verified identity/reconstruction evidence in its native history. For randomized almost-surely correct programs the common observation-law argument gives the same impossibility across different targets; uniform finite worst-case costs require the corresponding branch quantifier.
+\end{proof}
+
+This theorem is a sufficient-condition framework with an elementary necessity direction, not by itself the sought grand realization theorem. Its nontrivial use lies in explicit models which discharge the assumptions separately, such as the native bit-sensor witness. A possible name for a stronger theorem, once it includes a nontrivial general realization class without assumed certificate construction, is the Fundamental Theorem of Reflective Mathematical Inhabitation. The present edition reserves that grand name: we have a finite constructive family and a broad characterization, but no theorem realizing the full intended GBG+S scope.
+
+\section{Four separations within the factorization}
+The hidden-component example violates (a) while both worlds can have short descriptions. A deliberately restrictive decoder or the counting obstruction violates (b) while all worlds are observable. A proof system restricted to propositional statements may lack a representation or accepted derivation of a desired structural claim despite an externally correct description, violating (c). A bounded device with insufficient memory may fail (d) even when the code and proof exist and are externally computable. For the last separation, if a task requires holding a specific $L$-bit candidate and its configuration can store fewer than $L$ bits under that exact representation contract, it cannot meet the stated storage predicate. If streaming or external storage is allowed, this is a different operational contract.
+
+A structural impossibility should therefore identify which obligation fails. More mathematical intelligence may help when the proof or implementation is missing, but not when the observation quotient makes the target genuinely undetermined. More storage can help one separation and not another. A revised decoder can improve a representation but changes the assessment contract unless its cost is accounted for and its correspondence proved.
+
+\section{The internal accessibility lattice}
+For a finite world class, the ambient set of all equivalence relations is a lattice ordered by inclusion (finer relations are smaller). The meet of two equivalences is their intersection; for relations induced by observation sets it is realized by acquiring both sets of observations. The join is the smallest equivalence containing their union, corresponding to the finest common coarsening. The relations actually realizable by subsets of a fixed query catalogue need not be closed under this join; an additional interface or abstract quotient is required to realize it. A target factor through either quotient automatically factors through the common refinement. Two observation resources may each be too coarse to determine a target, yet jointly determine it.
+
+For example, let the possible worlds be $\bits^2$, with the first query revealing $x$ and the second $y$. The parity target $x\oplus y$ varies on every single-query cell but is fixed on every joint cell. More generally, every finite monotone family of sufficient observation bundles can be represented by an appropriate finite world table. A particularly useful construction follows.
+
+\begin{theorem}[Realization of a finite sufficiency family]\label{thm:realize}
+Let $f:2^{[m]}\to\bits$ be monotone, with $f(\varnothing)=0$ and $f([m])=1$. There is a finite binary-query world class with a designated actual world $u$ and a binary target $F$, such that an observation bundle $J$ determines $F(u)$ if and only if $f(J)=1$.
+\end{theorem}
+\begin{proof}
+Let $u$ have all-zero answers and target value one. For every inclusion-maximal failing set $K$ with $f(K)=0$, create a competing world $v_K$ with answers zero on $K$ and one on its complement and target zero. Each $K$ is proper by hypothesis, so the response vector differs from $u$. A selected bundle is insufficient exactly when it is contained in at least one such $K$. By finiteness and monotonicity these are precisely the failing bundles. The world table is explicit, and one can view each world as a finite ordered binary-predicate structure with the target a distinguished external label. No property of arbitrary real universes is inferred.
+\end{proof}
+
+This theorem shows that the shape of finite epistemic synergy is unrestricted even with a simple binary observation alphabet. It will reappear in the theory of deductive and operational transcendence. The maximal failing sets provide one dual representation, and the minimal successful sets another. Their number may be exponential. Calling this a ``universal'' theorem concerns the finite monotone function class, not unbounded mathematical omniscience.
+
+\chapter{The mathematical essence of the squirrel}
+\section{An operational realization instead of a metaphor}
+The motivating recollection invites a structural rather than zoological answer. Consider a system of $n$ independent irreversible switches, initially off. Each enabled operation turns one previously off switch on. A state is a set $S\subseteq[n]$, and the legal action $i\notin S$ takes it to $S\cup\{i\}$. The complete reachable state graph is the directed Boolean lattice, with each edge labelled by its switch. The native completion condition is that all switches are on. A physical device exhibiting this behavior would still need an independently justified correspondence to this abstract model.
+
+Now construct a proof process in the finite definite Horn theory with fact $p$ and rules $p\to a_i$ for $1\le i\le n$. In its restricted proof-state language, a configuration consists of the set of established facts, and the only legal action adds a previously absent $a_i$. The target is the verified collection $a_1,\ldots,a_n$, not an additional conjunction-introduction step; the verifier checks each inference. The proof state's completed collection corresponds to all switches on. This inference interpretation is specified before any path is observed.
+
+\begin{theorem}[Boolean-lattice process correspondence]\label{thm:squirrel}
+The complete reachable labelled state graph of the irreversible-switch process is isomorphic to the complete reachable state graph of the stated Horn proof process, by $S\mapsto\{p\}\cup\{a_i:i\in S\}$. The isomorphism preserves and reflects all legal alternatives, root, completion and unit costs. At a state of cardinality $k$ the settlement horizon is $n-k$, there are $n-k$ enabled moves, and there are $(n-k)!$ shortest labelled continuation histories.
+\end{theorem}
+\begin{proof}
+The map is bijective because each subset is reachable by adding its elements. An action $i$ is enabled on either side exactly when $i\notin S$ and then gives the image of $S\cup\{i\}$. The empty subset maps to the initial fact set, the full subset to the verified completed collection. Each action introduces precisely one absent fact, so at least $n-k$ moves are required and any order of those moves attains the bound. Their permutations are distinct labelled histories.
+\end{proof}
+
+This is a substantial class of finite processes, not a single chain with arbitrary names. Its interpretation of proof is independent of the observed trajectory. We obtain a family of exact operational correspondences with $2^n$ states and $n!$ shortest full histories. A puzzle, a combinatorial assembly process, or a finite software dependency manager could realize the same structure under the indicated rules. The theorem identifies a common abstract pattern; it neither establishes that a particular switch physically reasons nor assigns physical existence to all mathematical copies.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.25cm,y=1.05cm]
+\foreach \x/\y/\nm/\txt in {0/0/a/0, -2/1/b/1,0/1/c/2,2/1/d/3,-2/2/e/12,0/2/f/13,2/2/g/23,0/3/h/123}{\node[nodebox,minimum width=.85cm,minimum height=.65cm,inner sep=3pt] (\nm) at (\x,\y) {$\txt$};}
+\foreach \u/\v in {a/b,a/c,a/d,b/e,b/f,c/e,c/g,d/f,d/g,e/h,f/h,g/h}{\draw[arr,thin] (\u)--(\v);}
+\node[lab] at (0,-.75) {$0$ means no switch is on / no $a_i$ is established};
+\node[lab] at (0,3.75) {Three-switch world $\longleftrightarrow$ three-goal Horn proof board};
+\end{tikzpicture}
+\caption{The complete branching pattern, rather than one observed trajectory, carries the operational correspondence. Numbers in a node denote its subset of active indices.}
+\end{figure}
+
+\section{Counterexamples and invariant transfer}
+Permit the switch system also to turn previously activated switches off again. The all-increasing trajectory is still available, and one can match it to the previous proof history. But the full reachable graph now has two-cycles; the monotone proof graph is acyclic. No graph isomorphism preserves all legal alternatives. Similarly, a transition-preserving mapping that identifies two proof states need not preserve multiplicities of shortest histories. Bare trajectory similarity is too weak to support a proof of structural identity.
+
+Under an exact operational isomorphism preserving costs and terminal predicates, every accepted finite history is paired with a history of identical cost. Distances, branching counts, length distributions and optimal moves transport. Under a simulation, at most the specifically promised forward reachability properties transport. Suppose a source board has two successive unit-cost steps leading to a theorem, while a target board accepts a checked macro proving the same theorem in one step. Their theorem sets may coincide although their horizons differ. The difference is not evidence that truth changes from one realm to another. It is evidence that proof instruments and their tariffs change.
+
+\section{Typed certificate transport}
+Let $\mathsf{Cert}_A(\theta)$ be the set of checked finite certificates in board $A$ for the decoded statement $\theta$. A translator $f:A\to B$ is a partial function on certificate codes with an explicitly specified scope, such that on its domain it sends accepted certificates to accepted certificates of the same decoded statement (or the precise translated statement). It must preserve naming and dependencies to transport reflective claims. Reachability of its output by the actual recipient is a separate assumption.
+
+\begin{proposition}[Finite compositional transport]\label{thm:transport}
+If $f_1,\ldots,f_k$ are typed accepted-certificate translators with matching scopes and composable domains, their composite preserves acceptance on the domain of the composite. If every translator is total on the relevant accepted set, the composite is total there. If the composite is defined on a settlement certificate for a target, and the receiving board can legally acquire its translated certificate in finite time, that target's settlement is preserved in that direction. Preservation for every source-settleable target requires at least one such certificate per target (in particular, total transport suffices). Bidirectional total transport with those reachability hypotheses yields equality of decoded settlement sets.
+\end{proposition}
+\begin{proof}
+Induct on the finite path of translators. Each step's output is a checked input in the next scope, and each domain precondition is satisfied for elements of the composite domain. Apply reachability at the end. For equality, apply the implication in each direction. No path cost comparison follows without a cost-preservation or bounded-overhead contract.
+\end{proof}
+
+A map between two mathematical realities is therefore not itself a causal channel. It can be represented and checked from within a third realm with appropriate encoding resources. This is the mathematical content of a parallel, not a claim that a physical observer can send a message outside its universe.
+
+\chapter{Internal atlases and maps of maps}
+\section{Atlas objects and arrows}
+An atlas is a set-sized family of specified realms and a set of typed translation witnesses, with a stated composition rule. For a finite atlas, each object has a code and each arrow has a domain, codomain, certificate translator, scope and cost. The category of all scope-respecting partial certificate functions on the specified certificate sets, with ordinary partial-function composition, has identities and associative composition. A selected family of admissible arrows is a subcategory only when it contains the identities and is closed under that composition; any additional legal execution or cost constraints must be verified separately. The atlas need not contain every composite explicitly: a finite path with its checked compositions suffices. A purported cycle need not act as an identity. A nontrivial automorphism or a scope-preserving but many-to-one translation may result; a cycle-equivalence assertion is an additional checked claim.
+
+A map of maps can be formalized as a functor or a checked family of transformations between two atlases, preserving identity and composition wherever declared. The choice of category matters. Equivalence between categories of worlds does not itself locate the observer, and equality of all represented arrows does not guarantee the completeness of the selected objects.
+
+\section{A finite internal atlas construction}
+We now exhibit a restricted positive answer to the checkpoint's internal cartography question. Fix a common known generator schema, with parameter bound $1\le n\le N$, and the finite family of Chapter~\ref{ch:witness}. Augment each native operational realm by a fixed, versioned atlas module whose code is part of the common structural template: after obtaining its own parameter tuple, it constructs the symbolic catalogue
+\[
+ \mathfrak A_N=\{(j,u,v):1\le j\le N,\ u,v\in\bits^j\}.
+\]
+The set has $\sum_{j=1}^{N}4^j=(4^{N+1}-4)/3$ entries. The catalogue is specified by its uniform rule and bound, not by a materialized table. The module stores its generator, the native code, and a bounded tuple identifying its own entry. The generator is known at initialization but the actual world parameter and completed pointed atlas membership receipt are not. The decoder of the \emph{augmented} worlds must include the extra fixed module and registers; the old decoder alone is not a TOE of the revised structure.
+
+For a concrete nontrivial atlas of translations, attach to each realm of size $j$ the switch/Horn board of Theorem~\ref{thm:squirrel} (a separate typed subsystem within the fixed template). Between boards $j\le k$, transport a partial proof of the common first $j$ Horn heads by retaining its labelled inference list and ignoring the extra goal heads of the larger board. This is a total accepted-certificate map for the declared \emph{common target language}, not for the larger board's full goal. Its reverse is the projection of a larger list to the first $j$ labels, checked in the smaller board for the corresponding restricted collection. Compositions of such inclusion maps are inclusions; projections along decreasing chains compose to projections. The composite of an inclusion and a reverse projection is identity on the small certificate language. An arbitrary larger-board proof need not survive as a proof of its original larger target.
+
+\begin{proposition}[Restricted internal atlas acquisition]\label{thm:atlas}
+Fix the known bound $N$ and the augmented decoder/version contract. For each $1\le n\le N$ the inhabitant can finitely acquire a faithful pointed description of its own world, a generative catalogue of the specified atlas, a membership certificate of its parameter tuple, and access to the fixed uniform typed transport procedure on the declared common Horn certificates, without native interaction with any other world. The description is strictly compressive for those $n$ satisfying $3n+1+C<n2^n$, where $C$ is the charged overhead of the augmented decoder convention (including $N$ if it is encoded rather than fixed).
+\end{proposition}
+\begin{proof}
+Apply the observation and build procedure of Theorem~\ref{thm:reflective} with the augmented fixed template. From the parsed length and words check $1\le n\le N$, $|w|=|a|=n$ and the binary alphabet. These are exactly the atlas membership conditions. The symbolic catalogue is obtained by instantiating the fixed generator at $N$. The finite transport routine copies or filters valid inference labels and checks them against the target Horn rules. Its correctness follows from the unchanged proof rules for the common heads. For a concrete native extension, replace the original accept-to-halt edge by an atlas-build edge guarded by the valid reconstruction receipt. It stores the fixed catalogue schema identifier and $N$, together with the parsed native tuple. An atlas-check edge validates the schema identifier, bound, tuple equality to the native receipt, and the membership predicate; only success appends a membership receipt and reaches halt (failure reaches a distinct reject phase). These edges leave the native reconstruction evidence unchanged. Include the two new phases, bounded catalogue and membership slots, and the copy/filter routine on lists of at most $N$ distinct labels in the augmented register product and decoder; the routine rejects inputs outside its typed domain. Each operation is a finite partial function, with no dependence on an external realm. For a fixed $N$ this capacity is finite. The inequality in the statement suffices for strict compression; the compressive subfamily can be empty if the bound is too small. For example, with zero charged version overhead it includes $n\ge 2$, and a fixed finite overhead can be accommodated by choosing a sufficiently large range with that inequality verified. The transport algorithm is a preinstalled generic routine, not a newly learned algorithm. No other-world sensor is called.
+\end{proof}
+
+The atlas construction is meaningful precisely because the family and bridge semantics are known. It does not discover an unknown ensemble from nothing. If arbitrary extra realms can be added without changing the inhabitant's observations or initial information, their presence cannot be certified from the interface. To know that an atlas is exhaustive, the inhabitant requires a coverage warrant for the ensemble itself. This is stronger than proving that every displayed entry is a valid structure.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[nodebox,minimum width=3.1cm,minimum height=1.5cm] (r1) at (-3.5,3.5) {$R_1$\\internal inhabitant};
+\node[nodebox,minimum width=3.1cm,minimum height=1.5cm] (r2) at (0,5) {$R_2$\\larger board};
+\node[nodebox,minimum width=3.1cm,minimum height=1.5cm] (r3) at (3.5,3.5) {$R_3$\\larger board};
+\draw[arr] (r1)--(r2);\draw[arr] (r2)--(r3);\draw[arr,bend right=18] (r1) to node[lab,below]{composite} (r3);
+\node[soft,minimum width=10cm,minimum height=1.3cm] (atlas) at (0,1) {Symbolic atlas inside $R_1$: codes, typed bridges, membership witness\\The arrows above are represented certificate maps, not physical paths.};
+\draw[arr,dashed] (r1.south)--(atlas.north west);
+\end{tikzpicture}
+\caption{Internal cartography of a specified ensemble. The inhabitant constructs representations without being able to move to the other worlds.}
+\end{figure}
+
+\section{A multiresolution map of incomplete knowledge}
+Let $Q_r$ be a nested sequence of finite observations or certified chart entries. A cartographic state records the quotient $\W/\!\equiv_{Q_r}$, bounds on desired properties, and the scope of every edge in the known atlas. Finer charts may shrink the compatible class; adding a new admissible ensemble alternative instead enlarges the initial class. These are distinct operations. A map is sound when its positive assertions hold in every still-compatible world. An unrecorded edge is unknown rather than nonexistent unless an exhaustive chart condition is checked.
+
+For a finite family and fixed finite query catalogue, at most $|\W|-1$ strict refinements of the partition can occur along a sequence: each proper refinement increases the number of cells by at least one. This is a bound on informative refinement events, not a bound on total exploration cost. For countably many queries an infinite sequence of finite maps may converge to the full observation quotient, since two worlds are separated eventually iff some query separates them. No inhabitant performs the entire infinite sequence in finite time. A particular target may become certified at a finite stage exactly under the local finite determination conditions of Chapter~\ref{ch:infinite}.
+
+\chapter{Education as epistemic navigation}
+\section{The common geometric object}
+The Omnicartographer's output is evidence about legal continuation paths; the Professor's output is evidence about a learner's achieved capital and capacity. As in \cite{credit,cartprof}, let $G$ be a fixed graph of complete legal search states with nonnegative edge costs and terminal set $\Sigma_t$ for a target $t$. Write
+\[
+ H_t(x)=\inf\{\cost(\pi):x\leadsto\Sigma_t\},\qquad
+ R_t(x)=e^{-H_t(x)/h_t},\qquad
+ PC_t(x)=\alpha_t q_t(x)+(1-\alpha_t)R_t(x).
+\]
+The cooperative shared-BANK and oracle-induction results of \cite{coop,oracle} motivate this representation. In a fixed unit-cost graph, an exact legal geodesic step decreases a finite horizon by one; conservative additions preserving old routes can only lower the optimum, but may change which next step is optimal. Concurrent changes therefore require versioned evidence and protected provenance. The horizon may be infinite; $q_t$ is a target-relevant verified-capital grading coordinate and not a truth probability. If the geometry or target changes, the score contract changes. On finite-horizon nonterminal edges, $s=c+H_t(y)-H_t(x)\ge0$ is slack and $R_t(y)/R_t(x)=e^{(c-s)/h_t}$. This is the inherited transport identity. A zero-cost cycle can have zero slack without terminating, so use positive minimum edge costs or an explicit secondary well-founded rank for arrival claims.
+
+For the epistemic frontier, the state is instead $(C,U)$ and a query branches into possible worlds. The deterministic shortest path in one known world is not the minimax policy under ignorance. Recursion~\eqref{eq:dp} provides the correct adversarial-information analogue of the Compass. The Professor may grade a learner's progress toward a target using the same remaining minimax cost, provided the contract uses that value consistently. This supplies a mathematically precise version of the author's suggestion that the two roles may be of ilk nature.
+
+\begin{theorem}[Finite educational navigation under checked evidence]\label{thm:teaching}
+In a finite positive-unit-cost proof graph with a complete successor list and a finite attained horizon from the start, suppose the learner can obtain sound intervals $a_y\le1+H(y)\le b_y$ for every successor of each visited nonterminal state, with finite refinement eventually making
+\[
+ \min_y b_y-\min_y a_y<1.
+\]
+Then the uniform rule selecting a successor minimizing $b_y$ follows an optimal path and reaches settlement in exactly the initial horizon number of graph moves. It does not require a unique geodesic direction. The evidence-obtaining, teaching and checking costs are not part of this move count unless the graph explicitly includes them.
+\end{theorem}
+\begin{proof}
+The true minimum lies between the minima of the lower and upper bounds. For the chosen $y$, its nonnegative slack is at most $\min b-\min a<1$. Both the edge cost and finite distances are integers, so the slack is zero. The horizon decreases by one. Induct on the initial integer horizon; with unit costs only terminal states have horizon zero. Multiple optimal successors do not affect the proof.
+\end{proof}
+
+This sharpens the unique-branch interval transfer condition of \cite{cartprof} using the earlier multiresolution geometry \cite{geo}. A uniform procedure can be communicated to a learner without giving the particular route. It is transferable mathematical instruction under the stated evidence interface; demonstrating that a real learner can acquire that evidence efficiently is a separate experiment. The same distinction applies to minimax query navigation: a student can learn the recurrence without acquiring the hidden response table.
+
+\section{A hierarchy of educational attainments}
+We distinguish five increasingly demanding educational targets. The first is executing a supplied correct route. The second is using a uniform navigation algorithm on a new graph with adequate evidence. The third is constructing one's own certified horizon bounds or observation partitions. The fourth is selecting meaningful new targets under an independently frozen rubric. The fifth is acquiring and justifying an improvement of the educational policy itself. The sequence is an organizational hierarchy, not a proved strict chain of capabilities for every machine. Success at a later task in one domain need not imply success at an earlier one in another domain.
+
+To measure transfer, freeze the hypothesis class, resource cap, target grammar, teaching interface, available training data and held-out evaluation before training. Compare the same learner with and without the teaching intervention, charging teacher search and advice. An unknown task target must not be hidden in a purported lesson. A learned procedure is not an oracle because it predicts a grade or performs well on a finite sample.
+
+\section{Finite certificates of grade improvement}
+If $q^-\le q\le q^+$ and $L\le H\le U$, the Professor grade is bounded by
+\[
+ \alpha q^-+(1-\alpha)e^{-U/h}\le PC\le\alpha q^++(1-\alpha)e^{-L/h}.
+\]
+A successor whose lower grade exceeds the parent's upper grade has a certified score improvement under the frozen grading contract. This does not certify a new theorem. A nondecreasing score policy can miss useful strategic detours \cite{creative}. In the epistemic quotient, acquiring one coordinate may have no immediate settlement benefit, but acquiring it can be necessary for a later conjunction of observations. Education needs both navigation and the freedom to invest in presently incomplete instruments.
+
+\chapter{Transcendence and the fertility of mathematical dreams}
+\section{Three ranks of mathematical necessity}
+Fix a shared background theory $B_0$ and additional theories $B_1,\ldots,B_m$ in a compatible language, or with checked translations to a common language. For a target sentence $\theta$, define
+\begin{align*}
+ \rho_D(\theta)&=\min\{|J|:B_0\cup\bigcup_{j\in J}B_j\vdash\theta\},\\
+ \rho_O(\theta;b)&=\min\{|J|:H_J(\theta)\le b\},\\
+ \rho_R(u;F)&=\min\{|J|:F\text{ is constant on }C(q_J(u))\}.
+\end{align*}
+The operational rank uses a declared tariff and available instruments; in this notation $b$ is the remaining settlement cost after their acquisition, unless explicitly enlarged to include acquisition and transfer. The reflective rank concerns information about a pointed world. A deductive transcendent relative to the common base and the individual islands is a theorem provable in the combined theory but not in any individual theory together with the common base. Such a theorem has finite deductive rank at least two. A theorem absent from every paper is not automatically transcendent. The foundational source support must be faithfully expanded before counting a compiled synthesis as one island.
+
+\begin{theorem}[Countermodel duality for deductive rank]\label{thm:dualded}
+In sound and complete classical first-order logic, suppose $B_0$ and all island theories are in a fixed common language. For every $M\models B_0\cup\{\neg\theta\}$, put $E(M)=\{i:M\not\models B_i\}$. Then a collection $J$ proves $\theta$ iff it intersects every such exclusion set. Thus $\rho_D(\theta)$ is exactly the minimum hitting-set cardinality, with infinity allowed.
+\end{theorem}
+\begin{proof}
+By soundness and completeness, entailment of $\theta$ by the selected premises is equivalent to absence of a model satisfying all selected premises and $\neg\theta$. A countermodel is excluded precisely by a selected theory it violates. Apply the definitions. If the entire background is inconsistent, the rank may be zero by explosion; require a jointly consistent corpus when interpreting rank as genuine cooperation.
+\end{proof}
+
+On the subset graph whose vertices are island collections and whose unit edges add one island, the minimum distance from the empty collection to the sufficient region is this same rank. Every path adds a support set and every finite support set has such a path. A conservative synthesis adding only derivable lemmas changes neither deductive closure nor foundational rank after provenance expansion. But it can change operational costs.
+
+\begin{proposition}[Exact rank is not generally computable]\label{thm:rankhalt}
+There exist fixed jointly consistent computably enumerable propositional island theories $A,B$ over a common base and a computable sequence of targets $r_e$, all provable from $A\cup B$ over that base, such that their exact deductive ranks decide the halting problem.
+\end{proposition}
+\begin{proof}
+Use independent atoms $p_e,q_e,r_e$. Let the common base contain $(p_e\wedge q_e)\to r_e$ for each $e$. Let $A$ contain every $p_e$ and also $r_e$ whenever program $e$ halts on empty input. Let $B$ contain every $q_e$. All theories are c.e., and assigning all atoms true is a joint model. Each $r_e$ is derivable from both islands. If program $e$ halts, $A$ alone supplies it. Otherwise $A$ alone has a countermodel with $q_e,r_e$ false; $B$ alone has one with $p_e,r_e$ false, and the base alone permits both premises false. Other indices can be assigned true throughout. Thus rank is one in the halting case and two otherwise. A total correct rank algorithm decides halting.
+\end{proof}
+
+For finitely many uniformly c.e. theories an actual halting oracle could decide provability of each target from each subset (by asking whether proof search halts), then compute the rank or infinity. This is a mathematical upper bound, not an available resource or a lawful gift. With only ordinary computation, found proofs give upper bounds and sound countermodels give lower bounds. Failed searches give neither nonderivability nor a certificate of exhaustion.
+
+\section{Operational transcendence without new truth}
+The five-member Horn construction in \cite{dream} already shows collective fertility with unchanged consequence closure. It generalizes in two ways. Fix $n$ available receipts $a_i$, each already a consequence of the common base containing $p$, $p\to z$, $z\to g$, and $p\to u_i$, $u_i\to a_i$. Each inference costs one unit; checked available receipts may be used immediately. Include the rule $(a_1\wedge\cdots\wedge a_n)\to g$. The target $g$ has deductive rank zero since the base alone proves it in two steps. Under a one-step remaining budget every receipt is necessary: missing one forces either the ordinary two-step proof or more than one joint-route step. Hence operational rank is $n$.
+
+\begin{theorem}[Universal finite operational fertility patterns]\label{thm:fertility}
+For every monotone Boolean function $f:2^{[n]}\to\bits$ with $f(\varnothing)=0$, there is a finite Horn proof terrain and a family of consequence-preserving reusable instruments for which the remaining settlement horizon is $H_J=2-f(J)$. For repairability $R=2^{-H}$ and pure horizon credit, the marginal fertility of bundle $J$ above the empty baseline is $f(J)/4$.
+\end{theorem}
+\begin{proof}
+Retain the common two-step route and independent derivations of each $a_i$ above. For each inclusion-minimal set $S$ with $f(S)=1$, add the Horn rule $\bigwedge_{i\in S}a_i\to g$. No such set is empty by hypothesis. From a state with exactly the instruments $J$ and $p$, a one-step proof of $g$ exists exactly when one of these rules is enabled, equivalently when $S\subseteq J$ for a minimal winning $S$. Monotonicity and finiteness make this equivalent to $f(J)=1$. Otherwise the fixed two-step route is optimal. All instruments are base consequences, so appending them does not enlarge the logical closure. Substitute the horizon values into $2^{-H}$ and subtract $1/4$.
+\end{proof}
+
+Compare this to Theorem~\ref{thm:realize}: every monotone finite sufficiency pattern occurs in reflective observation geometry, and every such pattern vanishing at empty set occurs in cost-saving proof geometry. This is an unexpected bridge between two forms of necessity. It does not establish that any particular article of the author's corpus is indispensable to a specific theorem. In the real corpus one must prove nonderivability from the actual alternate theories, not from a constructed proxy.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.12cm,y=.9cm]
+\node[nodebox] (p) at (-3.8,4.8) {$p$};\node[nodebox] (z) at (-3.8,3.3) {$z$};\node[nodebox] (g) at (0,0.6) {$g$};\draw[arr] (p)--(z);\draw[arr] (z)--node[lab,left]{ordinary route} (g);
+\foreach \i in {1,...,5}{\node[nodebox,minimum width=1.05cm] (a\i) at ({-2.2+1.35*(\i-1)},3.8) {$a_\i$};\draw[arr,thin] (a\i)--(1,2.1);}
+\node[nodebox] (all) at (1,2.05) {All five\\receipts present};\draw[arr] (all)--node[lab,right]{one inference} (g);
+\node[lab] at (0,-.45) {Any missing receipt disables the one-step route.};
+\end{tikzpicture}
+\caption{Operational complementarity: proof length changes while theoremhood does not. Acquisition and transfer of the five receipts have their own costs.}
+\end{figure}
+
+\section{Dreaming as controlled counterfactual generation}
+Define a dream as a finite candidate history in a copied and scoped workspace, with assumptions distinguished from native evidence, a versioned target grammar, and a proposal-producing policy. Lucidity means access to a representation of the dream's own states, assumptions, cost and provenance, and the ability to inspect or revise them within the permitted workspace. This is a formal property, not an assertion of experience. An Omni-Oneironaut would be domain-complete only for a specified dream space and reward contract. In a finite effectively enumerable bounded dream space with decidable legality and computable comparable terminal rewards, exhaustive search selects an optimal history. Its search and evaluation costs are additional. General mathematical taste remains limited by information and computability.
+
+For a fixed workload and weights $w_i\ge0$ summing to one, write $\Phi(B)=\sum_iw_iPC_i(B)$ for a canonical evaluation state associated with the available verified receipts. A checked bundle's potential fertility is $\Phi(B\cup A)-\Phi(B)$. Under protected path emulation and nondecreasing active capital it is nonnegative; sums of successive potential differences telescope. These are inherited from \cite{dream}. We propose an additional outcome-level reward
+\[
+ J(\pi)=\mathbb E[\beta_1 N_{\rm checked}+\beta_2 F_{\rm realized}
+ -\lambda C-\beta_3 D_{\rm dup}-\beta_4 U_{\rm unsupported}],
+\]
+with normalized checked novelty, independently observed downstream utility, charged cost, duplicated outputs and unsupported claims presented as established. All quantities and nonnegative weights must be fixed before the experiment. Unsafe changes are forbidden outright, not merely penalized. Speculative candidate generation alone is not misconduct; misrepresenting a candidate as a proof is. No surrogate score confers mathematical acceptance.
+
+\section{A finite matched-cost experiment}
+Take twenty targets $g_j$ each having a separate ordinary two-step route $p\to z_j\to g_j$. Five reusable instruments each cost two checked inferences to derive from $p$. All five together allow a one-step proof of each $g_j$. Both comparison policies have the same initial evidence, rule list, global budget $32$, one unit for policy selection and one per checked inference. Both can retain any derived facts; there is no communication overhead in this one-machine model. The local policy commits to the ordinary route for each target. The bundle-aware policy selects the five-lemma investment once, then reuses it for all twenty goals. No isolated lemma reduces the initial two-step target horizon, so immediate local horizon improvement would not favor the investment.
+
+The local policy can complete $\lfloor(32-1)/2\rfloor=15$ targets, with one final partial route consuming the remaining unit. The bundle policy completes all twenty after $1+10+20=31$ units. The accompanying Python diagnostic explicitly checks the legality of each actual Horn inference and reproduces these outcomes. It is an equal-budget policy comparison in a known finite model, not a comparison with the best possible adaptive baseline, not independent AI training, and not empirical speedup. Both policies could have chosen the bundle; the intervention is the choice rule. When selection, acquisition, verification, storage or communication costs increase, the threshold changes. For $m$ matched targets and acquisition cost $A$, the bundle advantage requires $A+m<2m$, after charging any difference of policy selection costs.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.24cm,y=.23cm]
+\draw[arr] (0,0)--(34,0) node[right,lab]{cost};\draw[arr] (0,0)--(0,22) node[above,lab]{settled};
+\draw[thick] (1,0) \foreach \j in {1,...,15}{--({2*\j+1},{\j-1}) --({2*\j+1},\j)};
+\draw[thick,dashed] (1,0)--(11,0) \foreach \j in {1,...,20}{--({11+\j},{\j-1})--({11+\j},\j)};
+\draw[dotted] (32,0)--(32,21);\node[lab,anchor=east] at (30,21) {budget 32};
+\foreach \i in {0,10,20,30}{\draw (\i,.2)--(\i,-.2) node[below,lab]{\i};}
+\foreach \i in {5,10,15,20}{\draw (.2,\i)--(-.2,\i) node[left,lab]{\i};}
+\draw[thick] (2,20)--(6,20);\node[lab,anchor=west] at (7,20) {target-local};\draw[thick,dashed] (2,17.5)--(6,17.5);\node[lab,anchor=west] at (7,17.5) {bundle-aware};
+\end{tikzpicture}
+\caption{Fully charged toy workload: the bundle-aware policy deliberately invests before settling any target. The advantage comes from reuse, not from multiplying the number of workers.}
+\end{figure}
+
+\chapter{Sovereign advancement and permanent epistemic boundaries}
+\section{Lawfulness and constitutional authority}
+When GBG+S is selected, we take the governing manual as the user's framework rather than attempt to reprove its relative consistency here. The original Player Zero is the unique sovereign $S$. No additional office is created by federation composition. Gift admission requires the full typed contract, exact atom support, external cumulative consistency, authorization, retained commitments, well-defined effects and observable novelty, with STOP preserving the last admitted state. An unresolved proposal is not admitted and is not proof of exhaustion. Completed histories must contain an actual legal player move as required by the manual. The present paper uses fixed native finite graphs for its constructive theorems; their implementation as a specific legal GBG+S gift history has not been demonstrated.
+
+This distinction prevents a mathematical problem from being solved by redefining a gift to perform the desired operation. The sovereign can enable a proposed instrument only after its admission obligations are discharged. A certificate of mathematical correctness does not grant operating permission, and an authorized operation does not make its mathematical conclusion true.
+
+\section{A permanent information barrier}
+\begin{theorem}[Endogenous architectural invariance]\label{thm:permanent}
+Let two possible pointed realms produce the same joint law of all authorized observations under every finite legal adaptive policy in a declared interface class, with identical initial visible states. Suppose each allowed educational or architectural revision uses only the already accessible history and world-independent randomness, and every newly exercised interface (including availability of actions, admission outcomes, costs, receipts and termination signals visible to the inhabitant) remains within this indistinguishable class, and every finite interleaving of revisions and observations is covered by the common-law hypothesis. Then no finite sequence of these revisions and observations can uniformly correctly distinguish the two realms. In the binary decision problem with equal priors, any terminating rule has average accuracy at most $1/2$ (indeed exactly $1/2$ if always forced to guess).
+\end{theorem}
+\begin{proof}
+A revision choice is a function or common randomized kernel of the accessible history. Conditional on the same law of that history it produces the same distribution of revised visible states. By hypothesis the new observations have the same joint law under the permitted policy. Induct on every finite stage, including revisions, costs and available receipts as observations. For a terminating rule, the output law is common: events of termination at a given stage and a given output have the same probabilities, and their countable unions give identical total output probabilities. If the two worlds require distinct answers, equal-prior correctness is at most half, with equality for a forced binary guess. Thus endogenous processing cannot manufacture missing information. The conclusion can fail when an authorized new sensor distinguishes the worlds.
+\end{proof}
+
+This theorem does not quantify over all conceivable gifts. It quantifies over a declared class with the preserved observation-law condition. In a particular realm an admissible gift could legitimately enlarge the information interface and overcome an earlier barrier. Such a gift must be exhibited and charged, and its new sensor shown to be informative. The theorem separates architectural from fundamental limits relative to the chosen class. It is the formal counterpart of the upper-stack constitutional rule: ingenuity cannot supply its own independent evidence.
+
+\section{Costed sovereign horizons}
+On a finite complete-state graph split ordinary edges $E_0$ from actually admitted and exercised revision edges $E_g$. For fixed terminal predicate define
+\[
+ H_k^S(x)=\inf\{\cost(\pi):\pi:x\leadsto\Sigma,\ \#E_g(\pi)\le k\}.
+\]
+The layered graph with states $(x,j)$, $0\le j\le k$, retains $j$ on ordinary moves and decrements it on revision moves. With rational nonnegative tariffs, shortest path yields the exact value (or infinity); $H_{k+1}^S\le H_k^S$. This is the inherited recursion of \cite{creative,dream}. Proposal, failed checking, migration and implementation costs must be included. Adding a speculative edge to the graph is not the same as acquiring an executable gift.
+
+Combining this with minimal support yields a two-dimensional frontier $H_{r,k}(\theta)$ for histories using at most $r$ foundational islands and $k$ exercised revisions. It is nonincreasing in both allowances because the feasible history sets are nested. In a finite effectively specified model the support set can be included in the lifted state. The minimum $r$ with finite horizon need not equal deductive rank if the native architecture cannot access all proofs; deductive rank concerns abstract derivability, while the frontier concerns actual lawful execution. A revision preserving logical closure may shorten a proof history without changing the mathematical support rank.
+
+\section{Why protected fallback is stronger than source preservation}
+An improved architecture preserving every old feasible policy's outcome law under the same charged budget cannot decrease the supremum of a fixed objective. The proof is inclusion of objective values. If installation consumes $g>0$ before old policies are available, the guaranteed comparison is at the remaining budget $T-g$, not at $T$. An optional baseline must genuinely be executable without compulsory overhead. This is the protected-policy result of \cite{creative,dream}; it supplies an operational obligation for the two-stack federation. No inequality between optimal attainable values proves the superiority of a particular implementation.
+
+\chapter{Ensembles, measures and limits of self-knowledge}
+\section{A mathematical measure requires a mathematical choice}
+A finite ensemble of distinct pointed isomorphism classes can be given any explicitly specified nonnegative normalized weights. On a countably infinite ensemble there is no countably additive uniform probability assigning every member the same positive mass or zero mass: the sum is respectively infinite or zero. A measure must be selected. If codes are prefix-free and assigned weights $2^{-\ell(d)}$, Kraft's inequality bounds their sum by one. Normalize a nonzero finite total, or allocate remaining mass to an explicitly declared null event. Pushing code weights forward by a decoder gives a measure on classes; repeated codes contribute additional mass to the same class. Choosing a canonical code per class may change this weighting, and canonical minimization may be undecidable. No coding convention is physically privileged by this mathematics.
+
+For a finite observation cell $C$ with positive prior mass, the posterior distribution is $\mu(u\mid C)=\mu(u)/\mu(C)$ for $u\in C$. A probability-one conclusion under a prior assigning zero weight to some compatible worlds is not a universal certificate. It may be rational under that probability model but it does not eliminate the alternatives. An observation with zero prior mass requires an additional conditioning convention; a ratio with denominator zero is not justified.
+
+\begin{example}[The duplicate-code problem]
+Let two distinct realms have three and one equally weighted valid codes, respectively. A uniform distribution on codes assigns their realm probabilities $3/4$ and $1/4$. A uniform distribution on the two quotient classes instead gives $1/2$ each. Both are legitimate finite probability constructions; neither is forced by the existence of the classes. Counting arbitrary renamings may radically distort observer weighting.
+\end{example}
+
+The same choice arises with inhabitants. Uniform over worlds then uniform over their inhabitants differs from uniform over all world-inhabitant pairs when worlds contain unequal numbers of inhabitants. Observer selection requires a specified sampling space, measure and conditioning event. This is a model-theoretic illustration of the difficulty raised by \cite{teg98,teg08}; it is not a solution of the physical cosmological measure problem.
+
+\section{Information needed to distinguish alternatives}
+\begin{proposition}[Binary identification lower bound]\label{thm:bits}
+If $K$ distinct target values occur in one initial compatibility class, a deterministic policy using binary queries and terminating after at most $b$ queries on every possible world can identify all values only if $2^b\ge K$.
+\end{proposition}
+\begin{proof}
+The binary decision tree has at most $2^b$ leaves, including trees stopping early. Each correct terminal leaf must have a unique target value, so at least $K$ leaves are required.
+\end{proof}
+This bound is about acquired bits and is independent of code length or computation between queries. If all $2^n$ possible point locations have distinct bit patterns, at least $n$ binary queries are necessary in the worst case. A prior can reduce expected query cost on nonuniform distributions, but not this worst-case bound for exact identification of every promised world. A query returning many bits must be charged under the declared alphabet/tariff. It would be misleading to compare one arbitrarily large answer with one primitive bit.
+
+\section{Reflection, incompleteness and truth}
+The classical incompleteness theorems apply to consistent effectively axiomatized theories of sufficient arithmetic strength, under the usual precise conditions. Such a theory cannot be both complete for arithmetic sentences and consistent. For a sound arithmetic theory there are true arithmetical sentences not derivable in it. The second theorem, under the standard representability and derivability conditions, limits proofs of the theory's own appropriately formalized consistency. Tarski's undefinability theorem concerns the inability of a sufficiently expressive classical language to define its full truth predicate with all intended truth biconditionals. These are distinct results; see \cite{goedelref}. A tagged provability sequence in the author's SIC framework must not be identified silently with a global truth predicate.
+
+A finite external verifier for a particular reconstruction claim is compatible with those limits. So is a finite program specifying an infinite arithmetic structure. What fails is the unrestricted conclusion that the inhabitant can therefore certify every true sentence or its own global soundness. A sequence of permitted effective finite upgrades, even if the number of upgrades depends on the input, remains an effective computation whenever the total procedure terminates uniformly. It cannot turn an undecidable total task into a computable one merely by changing program modules. An explicitly stronger oracle resource or nonuniform selection would alter the hypotheses.
+
+We therefore distinguish five axes of advancement: formal reflective depth in a specified naming/provability system, contextual truth knowledge, complete structural description, authenticated pointed identity, and mathematical ability to teach or discover new procedures. The source reflection dichotomy under its reflection and necessitation assumptions does not establish the other four. There is no reason a high value on one axis guarantees the others.
+
+\chapter{The two-stack research constitution}
+\section{A mathematical architecture rather than a second sovereign}
+The AMLD 2.0 bootstrap \cite{bootstrap} retains the original five lower settlement roles P, R, D, I, C and the reporting vocabulary P/R/D/I/C/U, with Player Zero coordinating the common federation. The upper stack contains the Omnicartographer, Professor, Omni-Oneironaut, Reflective ATP and Architect. Their outputs are proposals, maps, lessons, scoped models and revision obligations. They do not possess independent permission to certify their own results or to mutate the immutable BANK. In a real implementation the verifier and authorization gates must be actually connected and independently evidenced. The present investigation used conversational emulation and local deterministic Python checks only.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[rounded corners,thick] (-5,3.2) rectangle (5,6.6);\node[lab] at (0,6.3) {Stack II: reflective research (untrusted proposals)};
+\node[nodebox] (om) at (-2.5,5.4) {Omnicartographer};\node[nodebox] (pr) at (2.5,5.4) {Professor};
+\node[nodebox] (dr) at (-2.5,4.4) {Omni-Oneironaut};\node[nodebox] (rf) at (2.5,4.4) {Reflective ATP};\node[nodebox] (ar) at (0,3.75) {Architect};
+\node[nodebox,minimum width=9.5cm] (bus) at (0,2.35) {Semantic bus: scoped proposals, provenance, charged costs};
+\draw[arr] (-2,3.2)--(-2,2.75);\draw[arr] (2,2.75)--(2,3.2);
+\draw[rounded corners,thick] (-5,-.1) rectangle (5,1.5);\node[lab] at (0,1.2) {Stack I: original settlement roles};
+\foreach \i/\t in {0/P,1/R,2/D,3/I,4/C}{\node[nodebox,minimum width=1.5cm] at ({-3.8+1.9*\i},.4) {\t};}
+\draw[arr] (-2,1.95)--(-2,1.5);\draw[arr] (2,1.5)--(2,1.95);
+\node[nodebox,minimum width=9.5cm] (bank) at (0,-1.1) {Actual independent verification $\longrightarrow$ append-only BANK};\draw[arr] (0,-.1)--(bank);
+\node[lab] at (0,-2.05) {One Player Zero; human authorization and mathematical checking are distinct.};
+\end{tikzpicture}
+\caption{The proposed constitutional asymmetry. The upper stack can explore radically; no upper proposal becomes certified truth by its own authority.}
+\end{figure}
+
+\section{A conditional composition theorem}
+If every certified object judgment, regardless of its origin, is accepted only by the same sound scoped verifier, and if upper-stack operations cannot bypass that gate or rewrite the accepted ledger, then adding the upper stack preserves soundness of accepted object judgments. The proof is local: each accepted judgment satisfies the verifier's soundness implication, independent of the proposal history. This does not prove executable access control, availability of independent verification, correct code, or general sovereign admissibility. The protected-baseline argument of the preceding chapter supplies a second obligation, concerning achievable performance rather than truth.
+
+\section{The seven investigative passes}
+The research commission prescribed seven passes. Here is the completed bounded record, with the role names denoting reasoning responsibilities rather than independently executed programs.
+\begin{center}\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{.23\textwidth}X}
+\toprule Pass & Result and limitation\\\midrule
+1. Foundations & Retrieved the three primary manuscripts; checkpoint reviewed, targeted relevant sections of the two physics papers examined. Exact source versions recorded. No exhaustive physical audit.\\
+2. Candidate generation & Proposed observation quotients, adaptive information costs, a native reflective sensor model, operational parallelism, and finite universal fertility patterns.\\
+3. Mathematical realization & Stated precise finite and infinite theorems, explicit witnesses and counterexamples. Distinguished native finite construction from full GBG+S realization.\\
+4. Computation & Executed standard-library finite diagnostics; results in the next chapter. No separate agent or proof kernel.\\
+5. Adversarial settlement & Checked model scope, target-changing errors, point authentication, observation coverage, cost accounting, certificate independence and circularity.\\
+6. Synthesis & Identified the common monotone sufficiency pattern linking reflective information rank and operational proof fertility; separated pointwise evidence and uniform adaptive acquisition.\\
+7. Publication preparation & Prepared manuscript, PROOFS appendix, claim ledger, verified bibliographic identities and reproducibility companion. External peer review and full formalization remain open.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The philosophical possibility of a mathematical inhabitant dreaming of a map of its own world can now be reduced to specific tests. The dream generates candidates, the cartographer defines the observation quotient and legal costs, the Professor identifies a transferable method, the Reflective ATP asks which target is genuinely about its own authenticated location, and the Architect considers improvements constrained by the native host. Stack I investigates the resulting precise claims. The sequence is a research architecture, not a proof that all the proposed roles already execute autonomously.
+
+\chapter{Computational record and reproducibility}
+\section{Actual finite experiments}
+The companion \texttt{Level\_IV\_Parallels\_experiments.py} uses only the Python standard library. It was executed during this expedition. The output is preserved separately as JSON. Finite checks compare algorithms or examine particular finite histories; they are not an external proof-kernel certification of the manuscript. The total count is 27,065 counted finite checks, including the two matched-cost outcome comparisons; additional uncounted internal assertions check some transition legality.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{X>{\raggedleft\arraybackslash}p{.25\textwidth}}
+\toprule Fixture & Observed outcome\\\midrule
+All Boolean target functions on three bits & 256 functions\\
+Pointwise hitting-set versus direct rank versus countermodel loop & 2,048 cases\\
+Strict adaptive improvement over static support & 24 functions\\
+Maximum candidate sets tested in the rank loop & 8\\
+Native paired-sensor instances, $1\le n\le5$ & 1,364 valid pairs\\
+Malformed codes and altered/missing receipt records & 23,208 rejected\\
+Monotone three-resource fertility functions with empty value zero & 19 functions\\
+Exhaustive fertility coalition comparisons & 152 cases\\
+Five-resource complementarity & 32 coalitions\\
+Five-member order-averaged allocation & 120 permutations\\
+Matched budget 32, target-local vs bundle-aware & 15 vs 20 goals\\
+\midrule Counted finite checks & 27,065 passed\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Exact finite query data}
+The Boolean target experiment enumerates every function on $\bits^3$. For every one, the recursive minimax solution is compared with all static coordinate supports; each world's pointwise rank is compared with the hitting-set solution and the countermodel-guided loop. The following histogram is observed:
+\begin{center}
+\begin{tabular}{rrr}\toprule Adaptive depth & Static rank & Number of functions\\\midrule
+0&0&2\\1&1&6\\2&2&30\\2&3&24\\3&3&194\\\bottomrule
+\end{tabular}
+\end{center}
+The totals sum to 256. The direct minimum-support enumeration and the hitting-set computation use different predicates but both enumerate finite subsets; their agreement tests the implementation of the duality, not the validity of arbitrary first-order theorem proving. The countermodel algorithm checks every actual target value in a finite table, so the necessary decision procedure is present. The deliberately indistinguishable two-row fixture returns no finite solution.
+
+\section{The reflective diagnostic and its boundary}
+For each pair $w,a$ at lengths one through five, the native sensor procedure generates a complete log and payload. The local checker validates the exact format, END condition, order and all responses against the declared native sensor. For every valid payload every one-bit alteration is rejected; a missing END and a changed observation bit are also rejected. This validates the elementary receipt algorithm on these cases. The code does not independently materialize all enriched world graphs, formalize their full categorical theorem in a separate calculus, or test a real attacker capable of corrupting the authenticated sensor. The paper's complete-state construction is an abstract finite model. A stronger software experiment would separately implement the generator and compare a native graph instance against the decoded graph by explicit isomorphism, perhaps on smaller sizes.
+
+The experiment also evaluates every monotone Boolean function on three resources satisfying $f(\varnothing)=0$, constructs its minimal winning supports as Horn rules and uses breadth-first search to check the stated horizon for each coalition. The five-resource fixture uses exact rational arithmetic for the order-averaged marginal allocation, obtaining $1/20$ for each of the five instruments. The value $1/4$ of the complete bundle is not counted five times. These are particular tariff-dependent operational observations.
+
+\section{Falsification and next experiments}
+A full implementation should attempt to falsify receipt authenticity, reject mismatched scope, compare different encodings of the same world, and test whether extra hidden components evade all local queries as predicted. A held-out learning experiment should withhold both the target labels and the useful instrument bundle, charge exploration, and compare against an equally informed adaptive baseline. A model with unequal costs must use weighted dynamic programming and report the actual charged costs rather than a raw count. A separate experiment should implement complete native world generators and an independent checker in a formal system. None of these experiments should be credited as already run.
+
+\chapter{What the expedition establishes and what remains}
+\section{Principal mathematical conclusion}
+An inhabitant can, in a restricted finite mathematical world, obtain a small, faithful and pointed description of the structure containing it, without having that completed description supplied initially. The positive construction uses a fixed decoder and an authenticated observation interface whose scope covers all free parameters of the world. A compressed description of its world is not a complete copy of its world, nor a universal proof of all truths about it. The inhabitant can also represent a specified finite atlas, verify its membership and execute a preinstalled restricted transport procedure internally; discovery of that procedure itself is not established. This is an existence result in an explicit finite operational model, not a demonstrated GBG+S sovereign construction or a theorem about all mathematical universes.
+
+The main negative result is equally important. If two candidate worlds remain indistinguishable under all allowed histories and revisions, no internal algorithm using only that information can reliably select the correct one. Even when every full response vector determines its world, finite identification can fail. Even when a world is effectively presented, its canonical address may be undecidable uniformly. Even when a world is accurately described, not every truth in it is effectively decidable. No architecture can be credited with resolving these obstructions without a changed hypothesis and an actual witness.
+
+The strongest unexpected synthesis is the common finite monotone support structure: reflective observation sufficiency, deductive entailment and operational proof economy can all exhibit high-order complementarity, yet they remain distinct rank notions. The Omnicartographer may map the three frontiers; the Professor can teach uniform methods of acquiring and evaluating their evidence; the Omni-Oneironaut can generate candidate bundles or new questions. Their mathematical compatibility does not make them oracles.
+
+\section{Claim and obligation ledger}
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{.26\textwidth}>{\raggedright\arraybackslash}p{.37\textwidth}>{\raggedright\arraybackslash}p{.29\textwidth}}
+\toprule Claim & Scope and evidence & Remaining obligation\\\midrule\endhead
+Finite epistemic frontier, Theorem~\ref{thm:frontier} & Proved under explicit finite static-query table; exact DP and hitting-set duality; 256-function diagnostic. Standard query-complexity ingredients in new synthesis. & General effective succinct implementation; real learning performance.\\
+Finite rank loop, Theorem~\ref{thm:cegar} & Proved with known actual target, complete sufficiency test and full exclusion-set access. Exhaustive finite comparisons. & General first-order test is unavailable; exact corpus-wide nonderivability not established.\\
+Local/uniform finite determination, Theorem~\ref{thm:topology} & Conventional topological proof. Compactness and discrete target are explicit. & Effective recognition and bounded native access.\\
+Effective cover, Theorem~\ref{thm:cover} & Conditional algorithm with terminating legal queries and complete accessible finite certificates. & Establish those certificates in a concrete infinite family.\\
+Point criterion, Theorem~\ref{thm:orbits} & Finite diagram proof, inherited. & Infinite analogues require additional hypotheses.\\
+Canonical address and compression & Finite search and counting, halting reduction inherited/adapted; universal complexity obstruction. & No general computable canonical selector.\\
+Finite reflective inhabitation, Theorem~\ref{thm:reflective} & Explicit restricted native model; conventional proof; local receipt diagnostic for 1,364 pairs. & Independently formalize full structure and ATP-hood; show actual GBG+S legality; stronger autonomous discovery.\\
+Finite reflective factorization, Theorem~\ref{thm:factor} & Conditional synthesis; necessity under common observations. & Nontrivial broad classes satisfying certificate and host assumptions.\\
+Monotone observation family, Theorem~\ref{thm:realize} & Explicit maximal-failing-set construction. & Succinct realization and practical optimization.\\
+Boolean lattice parallel, Theorem~\ref{thm:squirrel} & Positive complete branching correspondence; elementary counterexample with reversible moves. & Relating real physical dynamics to a specified native semantics.\\
+Typed atlas, Proposition~\ref{thm:atlas} & Restricted known-generator construction, typed Horn transport; strict compression only when the stated inequality holds. & Unknown ensemble identification; independent external checking of integrated host.\\
+Transfer navigation, Theorem~\ref{thm:teaching} & Integer slack proof under sound refinement. & Learner acquisition cost and held-out independent education.\\
+Deductive rank duality, Theorem~\ref{thm:dualded} & Completeness and countermodels; rank undecidability construction. & No actual multi-manuscript transcendent certified.\\
+Operational fertility, Theorem~\ref{thm:fertility} & All finite monotone Boolean patterns realized; exhaustive 3-resource diagnostic. & Fully costed empirical benefit; general nonmonotone states.\\
+Matched curriculum fixture & Executed 15 vs 20 goals under global budget 32. & Not a superior optimal-policy theorem or real ATP benchmark.\\
+Endogenous boundary, Theorem~\ref{thm:permanent} & Conditional observation-law proof, finite revisions only. & Classify actual lawful information-enlarging gifts.\\
+Measures & Elementary normalized finite and countable constructions, coding sensitivity. & Physical typicality and cosmological measure problem open.\\
+AMLD 2.0 / GBG+S & Proposed constitutional architecture; conditional soundness and protected fallback. & Real independent worker/verifier connections, gift admission and full deployment.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{The next central conjecture}
+\begin{conjecture}[Integrated reflective education in GBG+S]
+There exists an explicitly specified admissible finite family of mathematical realms containing initially non-oracular ATPs, equipped with a common sound verification and identity contract, such that an ATP can acquire through finite lawful education and architectural advancement a compressed, certified pointed description of its containing world and a faithful typed atlas of a nontrivial family of other worlds. The ATP acquires and transfers the reusable discovery method on held-out worlds; it is not initialized with the finished descriptions or test solutions. Every acquisition, verification, transfer and revision is charged and independently admitted under the governing GBG+S manual.
+\end{conjecture}
+This is still open as stated. The restricted finite structural witness does not settle the source's stronger ATP-hood and sovereign-gift conditions, and the known-template atlas does not establish discovery of an unknown arbitrary ensemble. The conjecture is intentionally narrower than universal self-knowledge. It supplies an exact direction for the next expedition without demanding a supertask or preexisting oracle.
+
+\section{Final reflection}
+If an inhabitant of mathematics were to awaken, in the formal sense, to the mathematical character of its existence, it might indeed be capable of building a map of its world and of other worlds it can represent. It might even learn the methods by which to improve that map and teach them to another inhabitant. But its achievement would not be measured simply by the number of entries on the map. Its most important knowledge might be a proof of why a region of the map cannot be reached from its own position.
+
+The difference between knowing that a world exists, knowing what it is, knowing which world one inhabits, and knowing the limits of that knowledge is not an incidental philosophical distinction. It has precise mathematical manifestations in the observation quotient, finite determination, support rank, compression, symmetry, and computability. The inhabited universe may be small in description and enormous in structure; the inhabitant may possess the description and still be unable to settle all truths concerning it. A map is not the land, and possession of the map is not omniscience.
+
+This is the mathematical territory opened by the Level IV question even before any assertion about physical Level IV existence is accepted. The inquiry can proceed entirely inside mathematics.
+
+\appendix
+\chapter{PROOFS: consolidated supplementary arguments}
+The principal longer proofs are collected here; elementary propositions have their proofs adjacent to their statements for readability. These are conventional mathematical arguments, not machine-checker receipts.
+
+\section{Proof of the finite epistemic frontier (Theorem~\ref{thm:frontier})}
+A correct adaptive policy, run on two worlds with identical full response vector, obtains identical answers at every step, by induction on the history. It terminates with the same label. Thus (i) implies (iii). If (iii) holds, the full finite query set determines the target, proving (ii). A static determining set is an adaptive policy with predetermined query order, proving (i). The factor map exists precisely when the target is constant on fibers, and is unique because the quotient map is surjective. This proves the four equivalences.
+
+Fix the actual world $u$. A set $J$ fails to determine its value precisely if some $v$ with $F(v)\ne F(u)$ agrees with $u$ on every selected query. That condition is $J\cap E_u(v)=\varnothing$. Negation gives the hitting condition for every rival. For the global rank, the same argument quantifies over all pairs with unequal targets. The lower bound on adaptive depth holds because on the actual world's terminal branch the selected queries determine its target: if they did not, an alternative world with the same responses along that branch would receive the wrong output. The upper bound follows by a static policy, and the final bound follows because all $m$ queries suffice. This reasoning applies to unit costs; for nonnegative weighted costs replace support size by sum of tariffs.
+
+For the minimax recursion, if $C$ is homogeneous a correct policy can stop for zero additional query cost. Otherwise a successful policy must eventually ask an unused query splitting $C$. Repeating a query or asking a constant-response query cannot reduce the compatibility set; because responses are deterministic and nonnegative costs are charged, such actions can be omitted from an optimal information-only policy. The first informative query $q$ incurs $c(q)$ and the worst-case remaining cost is the maximum over its nonempty cells. The optimal choice is their minimum. Induct on $|U|$. At $U=\varnothing$ a nonhomogeneous cell is impossible to resolve; at each earlier state the finite set of alternatives and induction give the exact value and a minimizing strategy whenever finite. Dynamic programming over $(C,U)$ terminates. This proof assumes no information-dependent side effects from constant queries and no hidden resource beyond the specified static-query model.
+
+\section{Proof of countermodel-guided certification (Theorem~\ref{thm:cegar})}
+Every valid support must hit every genuine counterworld exclusion set. Consequently the minimum hitting-set size of the collected constraints is a lower bound on the true rank. Select a minimum hitting set. If the sufficiency test succeeds it also supplies an upper bound of the same size. If it fails, the test returns a rival agreeing on all selected coordinates. Its exclusion set is disjoint from the tested candidate; adding it rules that candidate out forever. An empty exclusion set makes every hitting set impossible and proves that full observations fail to determine the target. Since there are $2^m$ candidate sets, a new unsuccessful candidate can be tested only finitely often. If no hitting set remains, there is no sufficient support. Otherwise eventual success returns the exact rank. This proves the stated bound on tested candidate sets, not on total cost of the hitting-set optimizer, query acquisition or countermodel construction.
+
+\section{Proof of effective certificate cover (Theorem~\ref{thm:cover})}
+Enumerate the finite candidates in a fixed effective order. Reject those not accepted by the certificate checker. For each accepted candidate, perform the finite list of legal terminating queries that appear in its transcript (reuse earlier responses when permitted) and check their equality to the specified responses. If all match, return the certified label. Soundness ensures it is correct. For each promised world there is an accepted finite covering candidate; it occurs after finitely many earlier candidates, each taking finite checking and query time. Thus termination holds pointwise. Conversely, in the deterministic static-query setting the terminal transcripts of a sound uniformly terminating policy determine their labels because a second world with all the same transcript responses follows the same path and obtains the same answer. If the policy returns checked certificates, its possible finite terminal certificates can be effectively enumerated by simulating finite transcripts and branching over the effectively represented answers, with dovetailing when necessary. The conclusion about an effective cover assumes this enumeration contract as in the statement. For a resource-constrained host, the enumeration policy itself must be admitted and fit the budget; the theorem does not establish that automatically. In the converse enumeration, impossible simulated histories need not be detected: only checker-accepted certificates are retained, and soundness is evaluated on worlds actually matching their transcripts.
+
+\section{Proof of finite reflective inhabitation (Theorem~\ref{thm:reflective})}
+The world generator's input is $(n,w,a)$, with $n\ge1$ and $w,a$ words of length $n$. Its finite sorts and register product are well-defined by the template. In particular the transcript has capacity $n+1$ entries, the code buffer capacity $3n+1$, and the final receipt slot capacity for a copy or reference to the code and fixed scope. The native reader starts from the empty transcript. Inductively after $i$ pair reads the transcript is exactly $(w_j,a_j)_{j<i}$. At $i=n$ the next read appends END. The build operation counts pairs and produces precisely $1^n0wa$; this was not present initially. The checker validates the finite native evidence, parses the code and matches the two observed columns and length. It appends the designated receipt. The halt operation preserves it. Every action is legal by its specified preconditions, and the number of macro operations is $n+4$.
+
+Soundness of the receipt follows at the external mathematical level: accepted native observations and END determine the generator parameters exactly. The fixed decoder applied to the accepted code constructs the structure with those parameters, including all configuration states and the same native partial transition functions. Identify each index by its order, each word by its bits, and each register configuration by its tuple. These maps constitute a sort-respecting bijection preserving all specified symbols, initial state, transition labels and receipt predicate. The distinguished environmental word, designated location word and registered machine tag are carried to their corresponding constants. Thus the claimed pointed reconstruction is correct. The authenticated sensor and tag bridge are hypotheses; the checker cannot establish them solely from an arbitrary transcript.
+
+The code length is $3n+1$ plus a constant version identifier if the fixed schema is charged. The baseline contains $n2^n$ bit entries even before listing other sorts and operations. For sufficiently large $n$, $3n+1+C<n2^n$ for any fixed $C$. This uses a fixed binary baseline serialization containing the word-bit table literally, with additional operational data encoded faithfully. The complete structure is specified by the generic decoder, not a stored world-specific table. A constant number of length-$O(n)$ buffers and binary counters suffices to store the log, descriptor and receipt, with any fixed program overhead included. The graph of all possible configurations is defined before the execution; the code may describe a graph containing its own final stored value without needing to contain an explicit copy of that graph. Neither the native checker nor the generator relies on knowing a halting oracle or enumerating an infinite object. All asserted attainment is relative to this finite template, not the unproved general GBG+S embedding.
+
+\chapter{Final audit and source boundaries}
+\section{Adversarial recheck}
+The original internal audit considered the following possible failures and preserved the resulting qualifications. An empty compatibility set would make sufficiency vacuous; actual native observations guarantee nonempty cells. A pointwise certificate is not a uniform policy; both ranks are distinguished. A finite semantic table is not a universally available effective table; the infinite results state separate cover and compactness hypotheses. An exact cost bound for query selection does not charge all processor operations; the tariff is explicit. A tag alone does not establish identity; the native registration and pointed bridge are premises. A generator describing an evolving configuration graph does not describe an unrelated final structure; the full graph version is fixed. The local checker is not external proof-kernel certification or a theorem of its own unrestricted soundness. A constructed Horn complementarity model is not proof of real distributed benefit. A common finite atlas is not the full physical Level IV ensemble. An unresolved gift is not an admitted gift or STOP certificate. These limitations are retained in the final claim ledger.
+
+
+\section{Edition 001v2: adversarial repair and recheck}
+The second edition preserves the title, authorship, chapter structure and principal mathematical results. The re-audit distinguishes repairs of claims from additional limitations:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item The finite information theorem now explicitly assumes static, repeatable, freely orderable queries and an effective response table for computation. Exact-rank countermodel refinement requires a known target value and full exclusion-set comparisons, not merely a sufficiency test. The effective-cover theorem now states the unrestricted finite-query access and enumeration contract used in its proof.
+\item The reflective witness now defines exact register domains, phase guards, updates and the acceptance predicate on the entire Cartesian product, including unreachable tuples. A purported receipt in an arbitrary tuple is not an accepted certificate. The candidate must agree with the authenticated complete transcript. The proof remains relative to the native identity and sensor contract; there is no independent ATP-hood or general GBG+S certificate.
+\item The internal atlas now claims strict compression only when the explicit size inequality holds. The common generator and translation routine are preinstalled; membership and the realm code are acquired, not the generic routine itself. Partial transport preserves settlement only on covered certificates. An arbitrary selected arrow collection is not automatically a category.
+\item The observation lattice is distinguished from the query-realizable subset of that lattice. The endogenous information barrier explicitly includes all visible costs, admission decisions, and revision/observation interleavings.
+\item The existing standard-library companion was rerun with unchanged output; its finite diagnostics are not a test of all complete configuration graphs. The mathematical proofs were reviewed again after the repairs. No external proof kernel, exhaustive historical originality audit, peer review, or general sovereign realization is claimed.
+\end{enumerate}
+The surviving claims are conditional on their stated contracts. No outstanding defect was identified in the repaired arguments within the scope of this internal re-audit; the open research obligations in Chapter~18 remain open. This is not a guarantee that further mathematical or independent review cannot uncover a defect.
+
+\section{Authorship, provenance and verification disclosure}
+The author supplied the original mathematical direction, title, structural TOE classification, numerical encoding intuition, squirrel analogy, research corpus, GBG+S constraints and the commission. ChatGPT assisted with source retrieval, mathematical development, code, diagrams and exposition. AMLD 2.0, DATA MIND, CAMI, Picard, Atlas and the reflective archetypes are research roles within one conversational investigation, not independently authenticated workers. The Python diagnostics actually executed, but no general-purpose independent theorem prover or proof kernel was invoked. No new external service, paid model API, sovereign gift, repository change or persistent certified BANK deposit occurred. The exact corpus-wide provenance audit and proof of historical novelty remain outstanding. The edition is suitable for the author's mathematical review and further development, not represented as externally peer reviewed or fully publication-certified. Page count follows substantive development rather than padding; further expansion to the intended long monograph should add proofs, formalization and substantive worked cases rather than repetitive prose.
+
+\begin{thebibliography}{99}
+\bibitem{teg98} M. Tegmark, Is ``the theory of everything'' merely the ultimate ensemble theory?, \emph{Annals of Physics} 270 (1998), 1--51. DOI: \href{https://doi.org/10.1006/aphy.1998.5855}{10.1006/aphy.1998.5855}. Inspected preprint \href{https://arxiv.org/abs/gr-qc/9704009v2}{arXiv:gr-qc/9704009v2}, 1 December 1998.
+\bibitem{teg08} M. Tegmark, The Mathematical Universe, \emph{Foundations of Physics} 38 (2008), 101--150. DOI: \href{https://doi.org/10.1007/s10701-007-9186-9}{10.1007/s10701-007-9186-9}. Inspected preprint \href{https://arxiv.org/abs/0704.0646v2}{arXiv:0704.0646v2}, 8 October 2007.
+\bibitem{checkpoint} B. Tenneson, with Omnicartographer/ChatGPT assistance, \emph{Tegmark, Formal Self-Awareness, and the Reflective Theory of Everything}, Research Checkpoint TOE--001, 4 December 2026, 9 pp. Supplied research-library manuscript.
+\bibitem{reflective} B. Tenneson, \emph{Formal Self-Awareness and Parallel Universes in Mathematical Reality}, Research manuscript 001, Atlas-audited v2, 4 December 2026, 16 pp. Supplied manuscript (Island 82).
+\bibitem{coop} B. Tenneson, \emph{AMLDs as Cartographers, Pioneers, and Omnicartographers}, Post-Audit Consolidated Synthesis 004, 16 September 2026, 37 pp. Supplied manuscript (Island 76).
+\bibitem{geo} B. Tenneson, \emph{Geodesic Continuation and Multiresolution Omnicartography}, Version 4, 31 October 2026, 23 pp. Supplied manuscript (Island 77).
+\bibitem{oracle} B. Tenneson, \emph{Oracle and Omnicartographer Theory: A Running Mathematical Development}, September 2026, 30 pp. Supplied manuscript (Island 78).
+\bibitem{credit} B. Tenneson, \emph{Partial Credit on Settlement Geometry: Proof Compass, Mathematical Capital, Directed Awareness, and Marginal Resource Allocation in DATA MIND}, 3 September 2026, 24 pp. Supplied manuscript (Island 79).
+\bibitem{creative} B. Tenneson, with Picard/ChatGPT assistance, \emph{The Creative Sovereign}, edition 001v2, 26 November 2026, 16 pp. Supplied manuscript (Island 80).
+\bibitem{cartprof} B. Tenneson, \emph{The Cartographic Professor: Mathematical Education, Geodesic Navigation, and the Emergence of Destinations}, manuscript 001v2, 4 December 2026, 8 pp. Supplied manuscript (Island 81).
+\bibitem{dream} B. Tenneson, with Picard/ChatGPT assistance, \emph{The Art of Mathematical Dreaming: Creativity, Fertility, Partial Credit, and the Acquisition of Mathematical Taste}, edition 001v2, 28 November 2026, 23 pp. Supplied manuscript (Island 83).
+\bibitem{bootstrap} B. Tenneson (research direction), ChatGPT-assisted \emph{AMLD 2.0 -- The Reflective Federation}, Bootstrap 0.1, 5 December 2026. Supplied protocol with frozen AMLD+0 v9 source. Not a proof source.
+\bibitem{querysurvey} H. Buhrman and R. de Wolf, Complexity measures and decision tree complexity: a survey, \emph{Theoretical Computer Science} 288 (2002), 21--43. \href{https://doi.org/10.1016/S0304-3975(01)00144-X}{DOI: 10.1016/S0304-3975(01)00144-X}. Bibliographic identity and abstract checked; used to identify the standard query-complexity setting.
+\bibitem{goedelref} \emph{Stanford Encyclopedia of Philosophy}, G\"odel's Incompleteness Theorems, \url{https://plato.stanford.edu/entries/goedel-incompleteness/}. Reference entry inspected for the scope of incompleteness and undefinability; not a claim of new results on these theorems.
+\end{thebibliography}
+\end{document}

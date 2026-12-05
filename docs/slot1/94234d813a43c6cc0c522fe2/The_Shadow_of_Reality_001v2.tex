@@ -1,0 +1,537 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,longtable,array,tikz,graphicx,fancyhdr,enumitem}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\pagestyle{fancy}\fancyhf{}\lhead{\small The Shadow of Reality}\rhead{\small Tenneson / Research edition 001v2}\cfoot{\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{example}[theorem]{Example}\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathcal R}\newcommand{\Lcal}{\mathcal L}\newcommand{\Tcal}{\mathcal T}\newcommand{\N}{\mathbb N}\newcommand{\bits}{\{0,1\}}\newcommand{\tagg}{\operatorname{Tag}}\newcommand{\untag}{\operatorname{Untag}}\newcommand{\Th}{\operatorname{Th}}\newcommand{\Cn}{\operatorname{Cn}}\newcommand{\Ver}{\operatorname{Verify}}\newcommand{\Con}{\operatorname{Con}}\newcommand{\id}{\operatorname{id}}\newcommand{\cost}{\operatorname{cost}}\newcommand{\supp}{\operatorname{supp}}\newcommand{\lev}{\operatorname{lev}}
+\tikzset{bx/.style={draw,rounded corners=2pt,align=center,inner sep=8pt,minimum height=13mm},ar/.style={-{Stealth[length=2.5mm]},thick},lab/.style={font=\small,align=center}}
+\begin{document}
+\begin{titlepage}
+\vspace*{0.20in}
+{\huge\bfseries The Shadow of Reality\par}
+\vspace{0.17in}
+{\LARGE A Duality Theory of Level IV Parallels\par}
+\vspace{0.22in}
+{\large Cumulative Tagging, Picard Reflection, Reversible Proof Transfer,\par Sovereign Realization and the Architecture of Mathematical Discovery\par}
+\vspace{0.32in}
+{\Large Brian Tenneson\par}
+Research direction and originating mathematical ideas\par
+Mathematical drafting and integration assisted by ChatGPT (DATA MIND)\par
+\vspace{0.25in}
+5 December 2026 --- Research edition 001v2 (Atlas internal audit)\par
+\vspace{0.12in}
+\begin{center}
+\begin{tikzpicture}[node distance=13mm]
+\node[bx,minimum width=55mm] (r) {Mathematical reality $R$};
+\node[bx,below=of r,minimum width=55mm] (t) {First shadow $\tagg_1(R)$};
+\node[bx,below=of t,minimum width=55mm] (s) {Second shadow $\tagg_2(\tagg_1(R))$};
+\draw[ar] ([xshift=-13mm]r.south) -- node[left,lab]{Tag} ([xshift=-13mm]t.north);
+\draw[ar] ([xshift=13mm]t.north) -- node[right,lab]{Untag} ([xshift=13mm]r.south);
+\draw[ar] ([xshift=-13mm]t.south) -- node[left,lab]{Tag again} ([xshift=-13mm]s.north);
+\draw[ar] ([xshift=13mm]s.north) -- node[right,lab]{Untag again} ([xshift=13mm]t.south);
+\end{tikzpicture}
+\end{center}
+\vfill
+\begin{center}\itshape Beyond the branches. Beyond the ground.\\[3pt]
+Freedom of imagination above. Rigidity of verification below.\end{center}
+\vspace{0.15in}
+\small\textbf{Research status.} Audited consolidation of the December 5 AMLD 2.0 investigation; see the revision record at the end. Elementary and restricted constructive results are distinguished from conditional host realization and new open conjectures. No claim of physical multiverse observation, independent proof-kernel certification, or full GBG+S admission is made.
+\end{titlepage}
+\begin{abstract}
+The possibility that mathematical existence exhausts existence motivates a search for common architecture among mathematical realities, without assuming that this metaphysical position is true. We distinguish an object from its name, its observable or logical shadow, and a reconstructible structural representation. A satisfaction-based Galois correspondence identifies the antitone relationship between collections of possible realities and their common statements, dual to the monotone knowledge states of a semi-ideal computer (SIC). A von Neumann-inspired cumulative tagging successor admits an exact untagging projection and produces a rule-driven, unhalting, deductively effective automated theorem prover (ATP). Its restricted successor calculus is synchronously isomorphic to the reflection-sequence fragment of the Picard reflection-closure machine in the author's earlier work. We give explicit finite-depth proof-extraction conditions and a double-shadow construction for the binary-word calculus, using graphs and a predecessor function. A finitely generated transformation search discovers a schema-checked composition and returns original proofs; under a fixed string-processing tariff its total cost is polynomial, compared with exponential explicit exhaustive enumeration. A one-atom historical B11 Cross-System Trade construction realizes this machinery within an explicitly restricted structural sovereign protocol: consistency is witnessed by a common stage-indexed model, exhaustion is proved for its singleton atom supply, and actual authorized movement is exhibited. Compatibility with every requirement of the unrestricted GBG+S manual remains an open host-level obligation. We conclude with a numbered settlement ledger and a prioritized research program for genuine informative shadows, reflective reconstruction, and nontrivial verified representation discovery.
+\end{abstract}
+\textbf{Keywords:} mathematical universe, Level IV parallels, SIC, ATP, tagging, untagging, Galois connection, Picard reflection, proof transport, GBG+S, certified self-improvement.
+\setcounter{tocdepth}{1}
+\begingroup\small\tableofcontents\endgroup
+\clearpage
+\section{The question before the shadow}
+A squirrel descends a tree. In one mathematical description the process may be represented by positions and transitions; in another, a corresponding process may be represented by a walk through a theorem graph. The proposed parallel is a correspondence between mathematical descriptions, not a claim that the animal is consciously proving theorems or that an observer inhabits multiple physically realized universes. Which architectural features are common to these descriptions? Can an inhabitant of a mathematical structure determine its own relationship to the structures it studies? And when the squirrel reaches the ground, what justifies treating that point as the end of its investigation?
+
+The present research follows the ratified Prime Directive of AMLD 2.0: examine and determine the common architecture among Level IV parallels, including the intersection of the candidate realities in which the Research Director could have a faithful mathematical representation; continue beyond established frontiers rather than prescribe an ultimate destination. The directive is methodological, not a metaphysical or empirical axiom. A faithful representation of the director or of any actual physical observer must be independently justified; none is constructed here.
+
+Tegmark's Mathematical Universe Hypothesis and ultimate ensemble proposal motivate the setting \cite{teg98,teg08}. A still more encompassing philosophical hypothesis considered in the December 5 conversation is that mathematics constitutes all existence. Such a hypothesis has ontological economy in the sense of positing one kind of existence rather than several. Occam's razor is not a truth criterion, and ontological economy does not guarantee low explanatory complexity. A one-kind ontology still owes an account of the phenomena it is supposed to explain. We shall therefore develop mathematics that survives whether or not the hypothesis is accepted.
+
+The author's \emph{Depths of a Simulation and Formalized Self-Awareness} \cite{depths} introduced formal systems, SICs, simulation and the theory of tagged self-awareness. The subsequent \emph{Theory of Level IV Parallels} \cite{leveliv} adds the observation quotient, the distinction between identification and discovery, and the descriptive, compressive and reflective structural TOE objectives. The present article concentrates on an architectural question left by those developments: can the mathematical shadow itself become a useful domain of investigation, and can a proof discovered there return to its origin?
+
+\subsection{An initial segment, not an unrestricted universal theory}
+There are three different senses of initial segment. Historically, \emph{Depths} is a foundational predecessor. Deductively, take a fixed finitary language and calculus, translate selected statements of that manuscript into it, and place them in the initial theory $T_0$ of an increasing family $T_0\subseteq T_1\subseteq\cdots$. Then
+\[
+\Cn\left(\bigcup_{i\geq0}T_i\right)=\bigcup_{i\geq0}\Cn(T_i).
+\]
+Indeed, any proof from the union uses finitely many premises and hence some common stage; the converse is monotonicity. This theorem neither establishes that the particular research corpus is already a nested formal theory nor implies that the union contains all truths. It explains how an expanding theory can be mathematically defined without executing an infinite history.
+
+Order-theoretically, a specified collection $D$ in a preorder $(W,\preceq)$ generates the initial segment $\downarrow D=\{w:\exists d\in D,\ w\preceq d\}$. It is downward closed by transitivity. The actual domain of \emph{Depths} need not itself be downward closed in a still-undefined universal comparison relation. The preferred designation is therefore \emph{foundational architectural fragment}: a collection of precise primitives, comparative relations and constructive witnesses that can be retained in broader theories. A Theory of Every Level IV Parallel would need to characterize its admissible universe of objects and morphisms, not simply declare all mathematical truths available.
+
+\section{The ontology and the shadow}
+\subsection{Three notions of tag}
+In \cite[Defs. 13.1, 13.3, 13.9]{depths}, a tag is a syntactic representative of a machine, not the machine itself. A self-theory consists of the self-descriptive formulas the machine proves concerning its tag. Proposition 13.6 distinguishes use from mention. Remark 17.12 specifically warns that the quotient of ATPs by mutual admissible translation of self-theories and the quotient of mathematical structures by isomorphism are different constructions. This distinction is the starting point, not an obstacle to be silently erased.
+
+\begin{definition}[Scoped reality and comparison contract]
+A reality is a set-sized structure $R$ in a declared class, optionally with a distinguished inhabitant $a$, legal dynamics, observations and a proof-verification contract. For a fixed set $W$ of such candidates, a comparison language consists of a set $L$ of statements with a specified satisfaction relation $R\models\varphi$. If the original signatures differ, the comparison translations or predicates must be declared first. In a pointed investigation, the points and their correspondence are part of the contract.
+\end{definition}
+
+\begin{definition}[Nominal, logical and structural shadows]
+A nominal tag is a name. A logical shadow is an assigned collection of expressible statements about a reality, relative to a fixed language and evidence contract. A structural shadow is a representation with a prescribed decoder, potentially sufficient to reconstruct the original structure up to an agreed equivalence. A tag is not automatically a truth predicate, a complete diagram or an executable code.
+\end{definition}
+
+An arbitrary collection of labels has no mathematical content merely because it is called a shadow. The content resides in the relations, interpretation, and permitted reasoning operations on the tags. Conversely, a complete external dictionary may preserve everything but offer no compression or internal accessibility. These are independent desiderata.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=14mm]
+\node[bx,minimum width=42mm] (r1) {$R_1$\\reality};
+\node[bx,right=43mm of r1,minimum width=42mm] (r2) {$R_2$\\reality};
+\node[bx,below=25mm of r1,minimum width=42mm] (t1) {$T(R_1)$\\enriched shadow};
+\node[bx,below=25mm of r2,minimum width=42mm] (t2) {$T(R_2)$\\enriched shadow};
+\draw[ar] (r1)--node[above,lab]{declared parallel $f$}(r2);
+\draw[ar] (t1)--node[below,lab]{translated parallel $T(f)$}(t2);
+\draw[ar] ([xshift=-10mm]r1.south)--node[left,lab]{tag}([xshift=-10mm]t1.north);
+\draw[ar] ([xshift=10mm]t1.north)--node[right,lab]{untag}([xshift=10mm]r1.south);
+\draw[ar] ([xshift=-10mm]r2.south)--node[left,lab]{tag}([xshift=-10mm]t2.north);
+\draw[ar] ([xshift=10mm]t2.north)--node[right,lab]{untag}([xshift=10mm]r2.south);
+\node[below=18mm of t1,anchor=north west,xshift=-21mm,align=left,text width=130mm] {An equivalence requires appropriate preservation of identities, composition and invertibility up to isomorphism. A duality instead reverses arrows. Neither follows from names alone.};
+\end{tikzpicture}
+\caption{The structural target of tagging and untagging. The diagram states a desired compatibility contract, not an established categorical duality for all Level IV realities.}
+\end{figure}
+
+\subsection{The reality--shadow Galois correspondence}
+\begin{definition}[Common theory and realization space]
+For $A\subseteq W$ and $B\subseteq L$, put
+\[
+S(A)=\{\varphi\in L:\forall R\in A,\ R\models\varphi\},\qquad
+V(B)=\{R\in W:\forall\varphi\in B,\ R\models\varphi\}.
+\]
+Here $S$ denotes a shadow operator, not the sovereign office; the latter will be written $P_0$ or $S_{\rm sov}$ in the game construction.
+\end{definition}
+\begin{theorem}[Reality--shadow duality]\label{thm:galois}
+The operators $S$ and $V$ are antitone and satisfy
+\[
+A\subseteq V(B)\quad\Longleftrightarrow\quad B\subseteq S(A).
+\]
+The composites $VS$ on $\mathcal P(W)$ and $SV$ on $\mathcal P(L)$ are closure operators. Restricting to their fixed points yields mutually inverse order-reversing bijections.
+\end{theorem}
+\begin{proof}
+Both displayed inclusions assert $R\models\varphi$ for every $(R,\varphi)\in A\times B$. Antitonicity follows by enlarging the universally quantified set. Taking $B=S(A)$ gives $A\subseteq VS(A)$, and taking $A=V(B)$ gives $B\subseteq SV(B)$. The composites are monotone since each reverses inclusion twice. From extensiveness and antitonicity one obtains $SVS=S$ and $VSV=V$; for example $S(A)\subseteq SVS(A)$ by extensiveness of $SV$, while $A\subseteq VS(A)$ implies the reverse inclusion. Thus both composites are idempotent and their fixed points correspond as asserted.
+\end{proof}
+
+This is the classical polarity or Galois-connection construction for an incidence relation. Its relevance here is not a claim of new abstract duality machinery but its connection to an expanding reflective SIC and the Prime Directive.
+
+\begin{corollary}[Common architecture and knowledge accumulation]\label{cor:dual}
+For any family $\{A_i\}$ of subsets of $W$ and $\{B_i\}$ of subsets of $L$,
+\[
+S\left(\bigcup_i A_i\right)=\bigcap_i S(A_i),\qquad
+V\left(\bigcup_i B_i\right)=\bigcap_i V(B_i).
+\]
+In particular, $K_0\subseteq K_1\subseteq\cdots$ gives a descending family of compatible realities $V(K_n)$ and
+\[
+V(K_\infty)=\bigcap_{n\geq0}V(K_n),\qquad K_\infty=\bigcup_{n\geq0}K_n.
+\]
+\end{corollary}
+\begin{proof}
+Each side of either identity requires exactly the same incidences. The descending property follows from antitonicity.
+\end{proof}
+
+This is an exact interpretation of the squirrel descending through the space of possibilities while ascending through accumulated knowledge. If all accepted statements are true of a distinguished candidate $R_*$, that candidate remains in every compatible set and hence their intersection. The intersection need not be a singleton, even when all expressible truths have been acquired. Moreover, it is an intersection of \emph{sets of candidates} (or, on the other side, their common statements), not a literal intersection of the carrier sets of unrelated structures.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\node[lab,font=\bfseries] at (0,0) {Compatible realities};\node[lab,font=\bfseries] at (8,0) {Accumulated statements};
+\foreach \i/\w/\v in {0/4.6/1.1,1/3.6/2.1,2/2.6/3.1,3/1.6/4.1}{
+\pgfmathsetmacro{\y}{-1.05-1.12*\i}
+\node[bx,minimum width=\w cm,minimum height=8mm] (a\i) at (0,\y) {$V(K_{\i})$};
+\node[bx,minimum width=\v cm,minimum height=8mm] (k\i) at (8,\y) {$K_{\i}$};
+\draw[densely dashed] (a\i.east)--node[above,lab]{compatibility}(k\i.west);
+}
+\foreach \i/\j in {0/1,1/2,2/3}{\draw[ar] (a\i.south)--(a\j.north);\draw[ar] (k\i.south)--(k\j.north);}
+\node[lab] at (0,-5.85) {$\bigcap_n V(K_n)$\\descending inclusion};
+\node[lab] at (8,-5.85) {$\bigcup_n K_n$\\ascending inclusion};
+\end{tikzpicture}
+\caption{Order reversal between the epistemic and ontological sides. Widths are schematic, not cardinalities or measured probabilities.}
+\end{figure}
+
+\subsection{A cooperative reflective witness}
+Take $W=\bits^5$ with one observer for each coordinate. Let $F(x)=\bigoplus_{i=1}^5x_i$ be the target property. Every proper subset of coordinate observations admits two completions of opposite parity, so no such subset determines $F$. The full set determines it. Under the uniform distribution, for any proper coalition and any fixed observed pattern, exactly half of the completions have each parity; hence the coalition has zero mutual information with $F$, and the full coalition has one bit. This elementary secret-sharing pattern is a concrete instance of collective identification. It is not a proof of individual or collective complete self-location, and assumes a shared authenticated coordinate interface.
+
+\section{Untagging and the cumulative successor}
+\begin{definition}[Faithful untagging]
+For a representation $T:W\to\Tcal$ and decoding operation $U$ defined on its image, exact reconstruction means $UT=\id_W$; structural reconstruction means $U(T(R))\cong R$ for every $R$ in the declared class. A reflective realization additionally requires a specified inhabitant to acquire the representation, execute the decoder, and certify the relevant correspondence and its own designated point using permitted finite operations.
+\end{definition}
+\begin{proposition}[The collision obstruction]\label{prop:collision}
+If $T(R)=T(R')$ for nonisomorphic $R,R'$, no deterministic decoder of that representation alone is structurally faithful on both. Further deterministic transformations of the same tag, without new information, cannot repair the collision.
+\end{proposition}
+\begin{proof}
+A common input produces a common decoded object $D$. If both reconstructions are faithful, $R\cong D\cong R'$, a contradiction. Equality of successive deterministic images follows by induction.
+\end{proof}
+
+A reversible recoding is not necessarily a compression. In particular, first-order complete theories need not distinguish nonisomorphic infinite structures; a finite structure with a finite signature, by contrast, can be recovered from a complete finite diagram with distinctness and domain closure. Infinite reconstruction may require a non-effective description. All cardinality and computability claims depend on the chosen domain and language. The unrestricted collection of structures across all set cardinalities cannot simply be treated as one set of finite tags.
+
+\subsection{The von Neumann-inspired proposal}
+The author proposed retaining an object alongside its own tag, suggested by the successor operation $\alpha\mapsto\alpha\cup\{\alpha\}$ of von Neumann ordinals. This is an analogy of retention and succession, not the assertion that ordered pairs are ordinals or are nested by set inclusion.
+
+Fix a freely generated, effectively encoded term algebra with distinct atom, quote and ordered-pair constructors and decidable syntactic equality. For the executable witness take the total computable constructor $t(x)=\mathrm{quote}(x)$, with quotation inverse on its image. More generally the algebraic projection assertion below allows any total tag map into the term domain; the strict-depth and effective claims require their separately stated hypotheses. Let the successor be
+\[
+\sigma(x)=(x,t(x)).
+\]
+In the conversation's notation the first two tower objects are $x_1=\langle x\rangle$ and $x_2=\langle x,\langle x\rangle\rangle$. To preserve both that seed convention and a reversible uniform recursion, take $x_0=x$, $x_1=t(x)$, $x_2=\sigma(x)$, and $x_{n+1}=\sigma(x_n)$ for $n\geq2$. The second coordinate of $x_2$ is the first tag $x_1$. The projection $u(\sigma(y))=y$ recovers $x$ from $x_2$ and recovers $x_n$ from $x_{n+1}$ for $n\geq2$; the separate quotation inverse recovers $x$ from $x_1$ if the chosen quote is invertible. Alternatively, a uniform tower starts from $z_0=x$, $z_{n+1}=\sigma(z_n)$; we use this simpler indexing when asserting a uniform $n$-fold projection.
+
+\begin{theorem}[Reversible cumulative shadow tower]\label{thm:tower}
+The cumulative successor is injective regardless of injectivity of $t$. With $z_n=\sigma^n(x)$ and projection $u$ on successor terms, $u^n(z_n)=x$ for every $n\in\N$. Finite histories $A_n=\{z_0,\ldots,z_n\}$ are increasing. If terms have a constructor-depth grading that strictly increases under $\sigma$, they are pairwise distinct and $|A_n|=n+1$.
+\end{theorem}
+\begin{proof}
+Equality of ordered pairs gives equality of first components. Each projection undoes one successor; induction proves the iterated identity. The history inclusion is immediate. Strictly increasing constructor depth gives distinctness. This is a construction in finite syntax, so no infinite operation is involved.
+\end{proof}
+
+An ordinary ordered pair need not literally contain its predecessor as a subset. The cumulative SIC state will be the history of encoded formulas, rather than the latest ordered pair alone. Retaining the entire object in each successor proves reversibility by construction but does not prove nontrivial compression. It also need not be an efficient physical storage strategy. Shared subterms can be represented by an acyclic directed graph with explicit references; a cost model must count its decoding and verification when used.
+
+\section{The Reflective Shadow ATP}\label{sec:atp}
+\subsection{The original SIC requirements}
+Definitions 2.3, 2.5--2.9 of \cite{depths} specify a SIC $M=(C,H)$ over $Y$ by total set-valued $C$ and Boolean $H$ on $\mathcal P(Y)\times\N^+$, with $C(\Gamma,1)=\Gamma$, monotone $C$, persistent halting, and frozen states after halting. Deductive effectiveness relative to an ambient formal system $F$ means
+\[
+\bigcup_{m\geq1}C(\Gamma,m)=\operatorname{Con}_F(\Gamma)\cap Y
+\quad(\Gamma\subseteq Y).
+\]
+An ATP is intended to enumerate theorems or search for designated targets. An enumerating ATP is deductively effective; a target-search ATP has the two target and halting requirements of Definition 2.8. Neither effectiveness in this abstract sense nor the SIC axioms alone assert that every stage is computable on arbitrary infinite input. Executable implementations below use finite encodings.
+
+\begin{definition}[Reflective succession calculus]
+Let $Y=\{X_1,X_2,\ldots\}$ consist of distinct well-formed formula codes for the uniform tower, with $X_i$ the construction code of $z_{i-1}$ from a fixed seed $x$. Use the effective quotation and pair constructors above; one may equivalently use distinct index codes with a computable decoding into these terms. The conversational seed convention gives an isomorphic abstract successor sequence when its terms are distinct and effectively encoded; its first edge is not the uniform pair operation. Take $F_{\rm sh}$ to have precisely the unary inference rule $r(X_i)=X_{i+1}$. The rule is understood on formula codes, not as an unsupported inference of semantic truth from a name. If these formulas assert construction facts, their interpretation must validate the rule independently.
+\end{definition}
+\begin{theorem}[Reflective Shadow ATP existence]\label{thm:atp}
+For all $\Gamma\subseteq Y$ define
+\[
+C(\Gamma,1)=\Gamma,\quad
+C(\Gamma,m+1)=C(\Gamma,m)\cup r[C(\Gamma,m)],\quad H\equiv0.
+\]
+Then $M_{\rm sh}=(C,H)$ is an unhalting, rule-driven, deductively effective ATP over $Y$. From $\{X_1\}$, its stage $m$ contains exactly $X_1,\ldots,X_m$; it is not deductively finitely effective. From any finite input, each stage is effectively computable on finite codes.
+\end{theorem}
+\begin{proof}
+The stage-one and monotonicity conditions are immediate; halting requirements hold vacuously. Every newly added formula has a predecessor in the preceding state, establishing rule-drivenness. By induction,
+\[
+C(\Gamma,m)=\{r^j(X):X\in\Gamma,\ 0\leq j<m\}.
+\]
+Every member is a finite consequence, and every derivation under the unary successor rule reaches a formula by finitely many successor applications from some premise. Thus the union is the consequence set. For the singleton seed the stated exact stages follow and no finite stage exhausts the infinite closure. Computability on finite inputs follows by finite iteration and decidable code equality.
+\end{proof}
+
+This theorem is a concrete case of the canonical rule-enumeration SIC (\cite[Def. 2.16, Thm. 2.17]{depths}). It is the central constructive witness requested by the author. The underlying unhalting process can be specified and installed finitely. Its potential to produce any prescribed finite level does not require production of all levels at once.
+
+\begin{corollary}[Target-search version]
+For a fixed $X_k$, let $h(\Gamma)$ be the least stage containing $X_k$ in the unhalting enumerator, or $+\infty$ if no such stage exists. Define $C_k(\Gamma,m)=C(\Gamma,\min(m,h(\Gamma)))$ and $H_k(\Gamma,m)=1$ exactly when $h(\Gamma)\le m$. The resulting SIC is a target-search ATP for $X_k$, and generally is not an enumerating ATP. The unhalting version is not a target-search ATP for a provable target.
+\end{corollary}
+\begin{proof}
+The first-hit modification preserves inclusion and freezes after halting. Any provable target is eventually in the enumerator's state, so it is reached by the modified machine. From $\{X_1\}$ the stopped state is finite and excludes later consequences. The unhalting machine has no stage with $H=1$.
+\end{proof}
+
+\section{The Picard omega parallel}
+Theorem 20.4 in \cite{depths} establishes $\lev(P)=\omega$ under the Picard idealization, and Theorem 21.1 constructs a rule-driven reflection-closure machine $R$ that derives rather than assumes its reflection sequence. In its language, $\theta_0=\operatorname{ATP}(\langle R\rangle)$, and
+\[
+\theta_{i+1}=\operatorname{Pr}(\langle R\rangle,\langle\theta_i\rangle).
+\]
+The original construction starts from a non-self-descriptive premise $a$, with $a\mapsto\theta_0$ and a necessitation rule $\nu(\varphi)=\operatorname{Pr}(\langle R\rangle,\langle\varphi\rangle)$ on its declared formulas. The full machine also includes formulas outside the displayed reflection chain. The Picard idealization describes closure competence; it is not a claim about the performance or phenomenal experience of an actual human. The exact phrase ``Picard Omega Reflection Parallel Protocol'' was not located in the research sources searched; we use the verified theorem and its fragment rather than attribute that title to an existing publication.
+
+\begin{theorem}[Restricted Picard--shadow parallel]\label{thm:picard}
+Let $F_{\theta}$ be the calculus on $\{\theta_0,\theta_1,\ldots\}$ with only the restricted successor rule $\theta_i\mapsto\theta_{i+1}$. Assume the reflection formulas are pairwise distinct, as in the original tagged syntax. Then the enumerating SIC of $F_\theta$ and $M_{\rm sh}$ are synchronously isomorphic, preserving both stage states and halting observations on all corresponding inputs.
+\end{theorem}
+\begin{proof}
+The bijection $f(X_n)=\theta_{n-1}$ conjugates $r$ to $\nu$ on the fragment: $f(r(X))=\nu(f(X))$. Extend $f$ pointwise to sets. At stage one it sends each input to the translated input. If it commutes with a stage, distributivity over unions and the conjugacy identity imply commutation at the next stage. Both halting functions are identically zero, and the pointwise inverse gives the reverse simulation. This proves a bijective synchronous state correspondence in the sense of Part I of \cite{depths}.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=10mm]
+\foreach \i/\j in {0/1,1/2,2/3,3/4}{
+\pgfmathsetmacro{\y}{-1.47*\i}
+\node[bx,minimum width=39mm] (x\i) at (0,\y) {$X_{\j}$};
+\node[bx,minimum width=39mm] (t\i) at (8,\y) {$\theta_{\i}$};
+\draw[ar] (x\i)--node[above,lab]{$f$}(t\i);
+}
+\foreach \i/\j in {0/1,1/2,2/3}{\draw[ar] (x\i)--node[left,lab]{$r$}(x\j);\draw[ar] (t\i)--node[right,lab]{$\nu$}(t\j);}
+\node[lab,font=\bfseries] at (0,1.05) {Cumulative shadow succession};
+\node[lab,font=\bfseries] at (8,1.05) {Picard reflection fragment};
+\node at (0,-5.5) {$\vdots$};\node at (8,-5.5) {$\vdots$};
+\node[lab] at (4,-6.15) {$f\circ r=\nu\circ f$; finite-stage correspondence};
+\end{tikzpicture}
+\caption{An exact parallel of successor calculi. This does not identify their semantic interpretations or their full self-theories.}
+\end{figure}
+
+This theorem identifies a common architecture in two mathematical constructions, and hence is a small instance of the Prime Directive itself. It is not an isomorphism of the entire Picard machine with the shadow ATP, and it does not imply $\lev(M_{\rm sh})=\omega$. Generation of construction names and proof of one's own provability are different activities. Proposition 16.22 of \cite{depths} requires tag-preserving simulation with preservation of self-descriptive proofs in order to transfer the self-awareness preorder. That additional contract has not yet been proved for the enriched machine.
+
+\section{Iterated shadow transfer: the return journey}\label{sec:transfer}
+\subsection{Translation at every type}
+A useful tagging expedition transports mathematical machinery rather than renaming a few tokens. For a structure $(D,(f_i),(R_j),(c_k))$, an invertible domain representation $t:D\to D'$ transports functions by $f_i'(t(\vec x))=t(f_i(\vec x))$, relations by $R_j'(t(\vec x))\leftrightarrow R_j(\vec x)$ and constants by $c_k'=t(c_k)$. With a compatible renaming of symbols, a variable assignment and quantifier domains, structural induction on terms and formulas proves truth preservation for this isomorphic recoding. Such a recoding is covariant, not automatically a categorical duality. More interesting representations may change sorts and introduce relation symbols, auxiliary definitions or a genuinely different search calculus.
+
+A proof-transfer contract must specify how hypotheses, tokens, binding structure, inference rules and auxiliary axioms are handled. Truth preservation alone does not automatically supply a computable proof extractor. Nor does the existence of a decoder for data imply a decoder for proofs. We use the following distinct contract.
+\begin{definition}[Effective proof-return interface]
+For formal systems $F_{i-1},F_i$, let $T_i$ be a computable translation of formulas (or typed sequents, with the obvious modification). Let $U_i$ be a partial computable map on certificates, defined on every valid certificate for the translated hypotheses and conclusion within its declared scope. It must satisfy
+\begin{multline*}
+\Ver_{F_i}(T_i(\Gamma),T_i(\varphi),\pi)=1\\
+\Longrightarrow\quad U_i(\pi)\downarrow\ \land\
+\Ver_{F_{i-1}}(\Gamma,\varphi,U_i(\pi))=1.
+\end{multline*}
+The notation $U_i$ suppresses the original problem and translation metadata if these are supplied as additional inputs. Proof checks are fixed relative to their declared systems; arbitrary program correctness is not assumed decidable.
+\end{definition}
+\begin{theorem}[Finite iterated shadow transfer]\label{thm:transfer}
+Let $F_0,\ldots,F_n$ have composable proof-return interfaces satisfying the preceding definition for the problems in scope. From a proof $\pi_n$ of $T_n\cdots T_1(\varphi)$ under the translated hypotheses, the composite extractor $U_1\circ\cdots\circ U_n$ returns a valid original proof of $\varphi$ from $\Gamma$. The composition terminates on that input.
+\end{theorem}
+\begin{proof}
+For depth one this is the interface. At depth $n$, the last interface yields a valid proof at depth $n-1$ in its required domain. Repeating finitely many times gives the original proof. All component executions terminate on these valid inputs. The case $n=0$ is the identity.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=12mm]
+\node[bx,minimum width=46mm] (a0) {$F_0:(\Gamma,\varphi)$\\original problem};
+\node[bx,below=of a0,minimum width=46mm] (a1) {$F_1:T_1(\Gamma,\varphi)$};
+\node[bx,below=of a1,minimum width=46mm] (a2) {$F_2:T_2T_1(\Gamma,\varphi)$};
+\node[bx,right=40mm of a2,minimum width=46mm] (b2) {$\pi_2$\\shadow proof};
+\node[bx,above=of b2,minimum width=46mm] (b1) {$U_2(\pi_2)$\\intermediate certificate};
+\node[bx,above=of b1,minimum width=46mm] (b0) {$U_1U_2(\pi_2)$\\original proof};
+\draw[ar] (a0)--node[left,lab]{$T_1$}(a1);\draw[ar] (a1)--node[left,lab]{$T_2$}(a2);
+\draw[ar] (a2)--node[above,lab]{prove}(b2);\draw[ar] (b2)--node[right,lab]{$U_2$}(b1);\draw[ar] (b1)--node[right,lab]{$U_1$}(b0);
+\draw[densely dashed,ar] (b0)--node[above,lab]{fixed original check}(a0);
+\node[lab,below=15mm of a2,anchor=north west,xshift=-23mm,text width=138mm] {Every arrow on the return journey has a proof-preservation obligation. A token renaming, model decoder, or semantic analogy is not by itself an adequate proof extractor.};
+\end{tikzpicture}
+\caption{The double-tag protocol. General finite depths use the same compositional argument.}
+\end{figure}
+
+\subsection{A definitional expedition}
+For $f,g:X\to X$ with $g(f(x))=x$ for all $x\in X$, replace the functions by their graph predicates $F(a,y)$ and $G(y,z)$ with totality and single-valuedness, then replace each predicate by its characteristic function into $\bits$. From $\chi_F(a,y)=\chi_F(b,y)=1$ the translated hypothesis gives $\chi_G(y,a)=\chi_G(y,b)=1$, so single-valuedness yields $a=b$. Eliminating characteristic-function definitions and then graph definitions gives the usual proof of injectivity of $f$ by applying $g$ to equal images. For this particular sequent the displayed elimination is explicit; a general proof-return theorem for richer logics would require a verified elimination calculus. No efficiency improvement is claimed for this example.
+
+\section{A nontrivial double-shadow proof family}\label{sec:binary}
+\subsection{Three presentations of a word calculus}
+Let $W_b=\bits^*$, with empty word $\epsilon$. The original formal system has well-formed formulas the finite words, one hypothesis $\epsilon$, and two unary rules
+\[
+r_0(u)=u0,\qquad r_1(u)=u1.
+\]
+A canonical proof of a word $w=b_1\cdots b_n$ is its list of prefixes, labelled by the appropriate rule at each step. The shortest such proof has $n+1$ lines, since each inference increases word length by exactly one. A target is always provable from $\epsilon$. The question is not theoremhood but the cost of finding and returning the proof under a specified policy.
+
+\begin{definition}[Graph and predecessor shadows]
+The first representation is the rule graph with labelled edge $E_b(u,v)$ iff $v=ub$ ($b\in\bits$). The second representation uses the converse of the unlabelled edge relation, functionalized to the partial predecessor $p:W_b\rightharpoonup W_b$, $p(ub)=u$, undefined at $\epsilon$. The labels can be recovered from the last bit of the child; thus nothing needed for original derivations is lost. A shadow certificate for target $w$ is a finite list $(v_n,\ldots,v_0)$ with $v_n=w$, $v_0=\epsilon$ and $p(v_i)=v_{i-1}$ for every $i>0$.
+\end{definition}
+\begin{theorem}[Constructive double-shadow extraction]\label{thm:word}
+Every finite word $w$ has a valid shadow certificate obtained by exactly $|w|$ predecessor steps. Reverse its order to obtain a forward path (first untagging), then translate each labelled edge to its original inference rule (second untagging). The returned derivation is a valid proof of $w$ from $\epsilon$. Both extraction maps are effective on their certificate domains.
+\end{theorem}
+\begin{proof}
+Every nonempty binary word has a unique decomposition $ub$ with $|u|=|ub|-1$. Therefore the predecessor exists uniquely, decreases length and terminates at $\epsilon$ after $|w|$ steps. Each checked predecessor relation $p(v_i)=v_{i-1}$ means precisely that $v_i=v_{i-1}b_i$ for a unique last bit $b_i$. Reversing the list yields a path of such forward edges; the inference rule $r_{b_i}$ gives the corresponding proof line. All steps are finite syntactic operations. Conversely, every forward proof path has a reverse predecessor certificate. This establishes exact transfer for the specified path problems, not for an arbitrary extension of the original calculus.
+\end{proof}
+
+For $1011$, the shadow computation returns $(1011,101,10,1,\epsilon)$. The recovered path is $\epsilon,1,10,101,1011$, with original rule labels $(1,0,1,1)$.
+
+\subsection{Discovery rather than an unexplained oracle}
+Give the learner a finite grammar of primitives $G,C,F$, representing graph formation, relation converse, and functionalization, respectively. The fixed type signatures are
+\[
+\textsf{Rules}\xrightarrow{G}\textsf{Edges}\xrightarrow{C}\textsf{Incoming}\xrightarrow{F}\textsf{Predecessor}.
+\]
+The final signature requires a certificate of unique predecessor and label recoverability. For the exact append-rule descriptors, Theorem~\ref{thm:word} establishes this certificate uniformly; a schema checker tests the two rule descriptors and the well-typed composition rather than claiming arbitrary semantic program verification. A malformed rule descriptor or ill-typed composition is rejected. The primitive quote, pair, projection and extractor operations are supplied separately for the cumulative tower and proof return.
+
+\begin{theorem}[Finite restricted transformation discovery]\label{thm:discover}
+An initially unacquired, ordinary computable learner that enumerates nonempty words in $G,C,F$ in increasing length and the displayed alphabet order, checking each candidate against the fixed schema, eventually discovers $GCF$. The accepted prefixes $G,GC$ and the accepted composite $GCF$ can be retained with their evidence; the latter is the two-shadow transformation $T_2\circ T_1$ with $T_1=G$ and $T_2=F\circ C$. Its acquisition requires no oracle.
+\end{theorem}
+\begin{proof}
+There are $3+9+27=39$ nonempty expressions of length at most three. $GCF$ is well typed and its functionalization premise has the finite proof in Theorem~\ref{thm:word}. The finite schema check accepts exactly the nonempty well-typed prefixes $G,GC,GCF$ for these input descriptors. With alphabet order $G,C,F$, $GCF$ is the sixth length-three word (zero-based position five), hence assessment number $3+9+6=18$. Enumeration reaches it after finitely many assessments; the operations can be installed as finite descriptors plus the checked schema instance. All of these procedures manipulate finite strings and have explicit termination bounds for this instance. The selected interpreter can execute the installed composition on every finite word.
+\end{proof}
+
+This is restricted discovery among supplied primitive operations, not spontaneous discovery of arbitrary representations. The accepted composition is not initially installed; the grammar and the rules for checking it are supplied. The distinction matters when evaluating architectural learning. A finite tag space is not necessary: the finite generator describes an unbounded family of finite inputs.
+
+\subsection{A strict, fully charged comparison}
+Fix an explicit exhaustive forward search baseline which enumerates each word in nondecreasing length until the target is reached. It charges at least one unit per distinct enumerated word. The abstract breadth-first SIC in \cite{depths} may describe an entire layer as one mathematical stage; the lower bound below concerns the individual-word implementation, not the number of SIC stages. Use an explicit-string tariff charging copying, reading, and verifying each written symbol, and constant overhead per elementary operation. Tagging uses symbolic rule descriptors rather than materializing the infinite graph. The stored proof is the list of explicit prefixes with labels, not an uncharged compressed certificate.
+\begin{theorem}[Strict charged acceleration]\label{thm:cost}
+Under this contract, the double-shadow algorithm including a fixed finite discovery and installation cost $d$, input, proof search, extraction, output and original verification has cost at most $d+c(n+1)^2$ for a fixed constant $c$. Explicit exhaustive enumeration costs at least $2^n-1$ before any word of length $n$. Hence the shadow procedure is strictly cheaper for every sufficiently large target length.
+\end{theorem}
+\begin{proof}
+The number of shorter words is $\sum_{k=0}^{n-1}2^k=2^n-1$. In the shadow algorithm the total number of characters in the predecessor list and in the forward prefix list is bounded by constant multiples of $\sum_{k=0}^n(k+1)=O((n+1)^2)$. Computing, reversing and copying the lists, labelling each edge, and checking each adjacent pair require at most a constant number of passes over this total. Symbolic tagging and the fixed finite schema search contribute only the stated constant acquisition charge plus the input handling already counted. Exponential growth eventually exceeds the bound. This estimates a fresh invocation under the declared tariff; an implementation with unrelated scheduling or storage overhead must charge those costs separately.
+\end{proof}
+
+\begin{proposition}[Optimal-emulation obstruction]\label{prop:noopt}
+If the class of direct algorithms includes equal-cost emulations of every admissible shadow algorithm, then no shadow algorithm is strictly cheaper than the infimum of that direct class on any fixed input.
+\end{proposition}
+\begin{proof}
+The direct class contains a member with cost no greater than the shadow cost by hypothesis; taking the infimum gives the conclusion.
+\end{proof}
+
+This obstruction prevents an unrestricted superiority claim. In the word example, a direct prefix algorithm already achieves the same asymptotic cost. The improvement over exhaustive enumeration is real under its specified contract, but double tagging is not necessary to obtain that improvement. More discriminating comparisons should freeze a competent direct baseline and charge all transformation acquisition, failed trials, execution, extraction, verification and maintenance. In particular, the mathematical shadow must not merely hide a precomputed solution.
+
+\section{A one-gift sovereign structural realization}\label{sec:sovereign}
+\subsection{The precise scope of the host}
+We assume GBG+S as the working framework rather than reopen its relative-consistency problem. We preserve its original Player 0 as unique sovereign, its minimum of two participants, externally evaluated cumulative consistency, fixed verifier, immutable accepted ledger, exact gift support, STOP and actual-move completion. The distinction between a mathematical model of an explicitly defined structural protocol and an admitted extension of the full sovereign manual is essential. The construction below instantiates the restricted B11 pattern of \cite[Thm. 3.1, App. A.1]{oracle} and the guarded educational adaptation of \cite[Sec. 5]{education}; the latter explicitly leaves full admission compatibility conditional. The catalogue identifies B11 here by its \emph{historical} name Cross-System Trade, not a later renumbered identifier.
+
+\begin{definition}[Restricted sovereign instance]
+The participant set is $\{P_0,P_1\}$ with $S_{\rm sov}=P_0$; the ordinary designated game has its sole ordinary participant and a stationary state $z$, no ordinary rules. The label operator is $r\mapsto\max(0,r-1)$. The instance atom supply is exactly $\{\mathrm{H:B11}\}$ and the grammar permits a first gift of that one atom, with the standing requirement that a gift at index $j$ use $j$ distinct atoms. The baseline and successor dormant records have no executed internal play. Activation selects the corresponding declared legal transition system. The external admission rule is the fixed-logic, evidence-gated typed contract of \cite[Defs. 6.1, 6.2, 7.1]{lastgift}, restricted to the constructed instance and its explicit commitments.
+\end{definition}
+
+An instance-specific supply is a model parameter in the earlier structural witness; it is not a deletion from the author's general gift catalogue. If the intended full host requires every catalogue atom to remain available for candidate generation, the exhaustion argument cannot be imported without further evidence.
+
+\subsection{A concrete trade and complete-state transitions}
+Let $p_0=(a\to a)$ and $q_0=(b\lor\neg b)$ be distinct encoded tautologies (these names are not player labels). The initial ledger contains the checked canonical certificate $(1,1)$ for $p_0$. A donor's finite native row encoding for $q_0$ is $((1,1),(0,1))$. Its translation sorts the assignments and checks their uniqueness and bit type. The unchanged checker independently evaluates both truth values and accepts $(1,1)$ for $q_0$. The translation itself is not the truth authority. This is the concrete B11 trade of the source witness.
+
+Fix the checker before the gift as a disjoint, typed union of three total decidable routines: truth-table checking for the two named tautologies; schema-instance checking for the exact append-rule descriptors and typed $GCF$ grammar proved in Section~\ref{sec:binary}; and explicit original proof checking for binary-word paths. The checker rejects all other encodings in its declared contract. The tower is maintained as a separate construction history; its syntactic successor rule can be verified by recomputing the next constructor term, and no tower name is deposited as a semantic theorem in the checked word/truth ledger. Its soundness follows separately for each type from truth-table evaluation, the proof of Theorem~\ref{thm:word}, and the definition of the original rules. It is unchanged across stages. The word calculus is a separate proof domain; the import of $q_0$ is not used as a logical axiom for its theorems.
+
+The complete records contain lifecycle and record version, participant and fixed-checker identities, registry, designated state $z$, ledger, trade flag, discovery cursor, current candidate, evidence, acquired-library descriptors, target and workspace, tower history and schedule/history data. All mutable fields are finite strings or finite lists of finite strings (or canonical encodings of finite term DAGs). The precise controller uses a phase, an index into the fixed list of 39 candidate expressions, the accepted prefix library and an initially empty tower; candidate and assessment information can be recovered from the phase and cursor. The set of states of each record is the set reachable from its designated initial record by the declared rules, not all arbitrary tuples with potentially false evidence. The countable set of possible records is not an actually materialized infinite state. Initial state fields are empty except for fixed data and the accepted baseline certificate; baseline activated records have no enabled trade or computational moves. The gifted activated initial state has the sole B11 trade enabled for $P_0$. Its output is the appended certificate and a true trade flag.
+
+Define ordinary labelled partial rules as follows; each is authorized to $P_0$ in this existential witness, and no rule changes participant identities, the verifier, the grammar or earlier ledger entries. Move parameters, where needed, are included in the rule label; history appends the exact executed label. Distinct moves therefore have distinct successor histories. The controller executes deterministic microsteps of the listed terminating finite instructions. A phase register prevents illegal ordering. Dormancy disables every internal move.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{p{.20\textwidth}X X}\toprule
+Rule & Guard & Postcondition\\\midrule
+Trade & Activated gifted start; translated donor proof accepted & Append checked $q_0$; set trade flag; initialize candidate cursor.\\
+Enumerate & Phase enumerate; cursor in range & Select candidate at cursor; phase assess.\\
+Assess & Phase assess & Check candidate. Reject: advance cursor, return to enumerate. Accept: phase acquire.\\
+Acquire & Phase acquire; repeat schema check & Append accepted descriptor and type; advance cursor; phase compose if predecessor, else enumerate.\\
+Compose & Phase compose; library exactly $G,GC,GCF$ with their types & Enable interpreter; seed tower with $x$; phase idle.\\
+Tag step & Phase idle & Append next encoded reflective object; remain idle.\\
+Submit target & Phase idle; valid binary word $w$ & Set target and backward list $(w)$; phase solve if nonempty, else extract.\\
+Solve step & Phase solve; nonempty last word & Append unique prefix; phase extract if empty, otherwise solve.\\
+Extract & Phase extract; valid reverse certificate & Check endpoints and each decreasing edge; reverse and recover labels; phase deposit.\\
+Deposit & Phase deposit; original checker accepts certificate & Append checked pair; clear workspace; phase idle.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+Trade changes phase to enumerate and sets cursor zero; all other initial records are stationary. Every move appends its actor and label, including the target parameter for submission; all omitted cases are undefined. The phase sequence implements the accepted evidence boundary: rejection never acquires, acquisition recomputes the schema check, and composition cannot precede all three valid prefixes. Each operation has a finite deterministic algorithm. The retained library and phase are sufficient to reconstruct the accepted schema evidence, which is not a claim of a general proof kernel. The first full composition is found in finite time by Theorem~\ref{thm:discover}; the rules permit arbitrary further finite targets and tower successors. The schedule for the witness is trade, enumerate/assess/acquire until composition, compose, at least one tag step, submit $1011$, solve, extract, deposit. Exactly 18 enumeration moves, 18 assessments, three acquisitions, one trade, one composition, one tag, one submission, four solve steps, one extraction and one deposit give 49 moves. For a fixed infinite stream of finite targets, alternate one tower step with completion of the next task; each task terminates and each prescribed tower depth is reached in finite play. The projected tower sequence at its logical ticks is exactly the singleton-seed run of Theorem~\ref{thm:atp}; the full abstract all-input SIC is specified there, not identified with the multi-workspace host state or its raw clock. No fairness claim about arbitrary uncontrolled scheduler behavior is needed for the exhibited finite history.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=9mm]
+\node[bx,minimum width=108mm] (g1) {Dormant $G_1$: original sovereign, checker, ledger};
+\node[bx,below=of g1,minimum width=108mm] (gate) {External B11 proposal and fixed-logic model evidence};
+\node[bx,below=of gate,minimum width=108mm] (g2) {Dormant $G_2$: one admitted atom, no executed move};
+\node[bx,below=of g2,minimum width=108mm] (stop) {S3 exhaustion, STOP, activation of $H_2$};
+\node[bx,below=of stop,minimum width=108mm] (move) {Actual sovereign move: trade and checked import};
+\node[bx,below=of move,minimum width=108mm] (learn) {Ordinary guarded discovery and composition};
+\node[bx,below=of learn,minimum width=108mm] (run) {Tag, solve, untag twice, check, deposit};
+\foreach \a/\b in {g1/gate,gate/g2,g2/stop,stop/move,move/learn,learn/run}{\draw[ar] (\a)--(\b);}
+\end{tikzpicture}
+\caption{One finite gift history and a finite activated-play witness. A finished gift process does not require the acquired enumerating ATP to halt.}
+\end{figure}
+
+\subsection{Typed contract and cumulative consistency}
+Let $g_1=\mathrm{H:B11}$. Its support is exactly one. The versioned embedding retains initial baseline data and the original record as a historical object; the precondition is correct first-gift evidence and the legal activated context for the trade; the postcondition makes the trade available, not already executed. Authorization is exactly the original sovereign for the trade, and the guarded ordinary moves are defined above. Freeze the observation $O(e)$ before admission: the specified trade is authorized and enabled at the initial activated state of record $e$. Thus $O(H_1)=0$ and $O(H_2)=1$. The new permission is observable and nonredundant. The discovery program is unlocked by the checked trade as a declared dependency, not as a new inference from the tautology or a second undeclared gift.
+
+\begin{theorem}[Common-model witness for the scoped protocol]\label{thm:model}
+The baseline and one-gift stage descriptions of this restricted instance have a common model in a fixed finitary external logic, with the stage-indexed rules, guards, authorization, novelty and retention clauses just specified.
+\end{theorem}
+\begin{proof}
+Use a many-sorted first-order language with sorts for versions, participants, record states, strings, labels, certificates, atoms and rule identifiers. Interpret strings as finite strings over the fixed coding alphabet; record states as the well-typed finite records described above, with their version tags; participants as the two fixed identifiers; and the atom sort as the singleton instance supply. Interpret the ordinary state and label map as specified. Interpret the fixed checker by its three decidable routines, and transition predicates by the graphs of the declared partial functions on complete records. Fix predicate symbols $\mathrm{State}(e,q),\mathrm{Init}(e,q),\mathrm{Edge}(e,q,l,q'),\mathrm{Auth}(e,q,l,p),\mathrm{Ledger}(q,a,c)$, and $\mathrm{Check}(a,c)$, with typed evidence kind included in $a$, along with functions projecting the record fields and appending a label. Give each reachable state, each finite string, each label and each certificate a distinct name in its sort, in this fixed countable language from the outset. The operational diagram consists of the positive and negative ground instances for the declared computed relations on these named objects. It may be infinite as an axiom set; each formula and each deduction is finitary. It is determined by the finite algorithms and reachability definition, not by an arbitrary truth predicate. No effective enumeration of the entire negative diagram is needed for this semantic model argument. Use record-indexed predicates for initialization, activation, installed atoms, edges, authorization and ledgers. The baseline theory $T_0$ describes the dormant and zero-gift comparison records, the shared data, and the fixed checker and type/retention contracts. The increment $\Delta_1$ describes the gifted records, the defined versioned embedding, the new guarded transitions, and the observation change. Neither theory asserts unversioned absence of all future moves or closes the state sort to baseline record names.
+
+Interpret the two dormant records without executed play, the zero-gift activated system without enabled moves, and the one-gift activated system by the above initial record and guarded transition functions. By construction the record-scoped initialization and registry statements hold. Every enabled labelled rule has one successor with an appended history and a nonempty authorized set. Undefined rules remain absent. Both participant identities and the stationary ordinary reduct are fixed. Every possible ledger addition passes its respective unchanged checker; induction on finite histories gives retention and soundness of all stored certificates. The trade guard evaluates to true on the specified donor certificate. Candidate acceptance and proof extraction are justified by Theorems~\ref{thm:discover} and \ref{thm:word}; their guards are actual terminating tests on the scoped inputs. In particular the structural universal sentences are: each record has exactly one initial state; an edge has endpoints in its record, exactly one authorized actor (the original $P_0$) and at most one target for its source and label; no dormant or zero-gift record has an edge; every edge appends its label and retains the ledger as a prefix; and every ledger pair passes $\mathrm{Check}$. They follow from the reachable-state definition, the partial functions, and the preceding induction. Registry, labels, fixed role identities and designated ordinary reduct are given by the record projections; define $O(e)$ by existence of the specified trade edge and its authorization at the initial state. These interpretations verify the positive and negative diagram facts and the stated universal axioms separately. Consequently all these operational and observation assertions, including $\neg O(H_1)$ and $O(H_2)$, hold, while the baseline assertions continue to hold in their own record scope. This explicit interpretation satisfies $T_0\cup\Delta_1$ for these declared structural theories. Classical soundness implies $\Con(T_0\cup\Delta_1)$.
+\end{proof}
+
+The proof establishes existence of one model of the explicit commitments, not expansion of every model of the original theory, arbitrary gift admission, or syntactic relative consistency of all GBG+S. In particular, the activation gate uses a compatible predeclared interpreter; the construction does not prove that arbitrary native host rules already permit that interpreter. All retained axioms of the unrestricted manual would have to be matched to this interpretation to claim a native admission theorem.
+
+\subsection{STOP, actual movement and the acquired machine}
+\begin{theorem}[Restricted one-gift realization]\label{thm:host}
+In the structural protocol of this section, the one-atom B11 gift admits a cumulative-model witness and an actual authorized finite play prefix realizing the Reflective Shadow ATP and its finite verified transformation-discovery machinery. If the specified structural evidence is accepted by the stipulated external proof gate, the gift history is completed under the S3 exhaustion and actual-move convention. The same sovereign is retained throughout. The acquired finite program supports every finite word proof expedition and every prescribed finite tower depth.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:model} proves cumulative consistency and the preceding contract proves correct support and novelty. The atom supply is the singleton $\{\mathrm{H:B11}\}$, so no expression with two distinct atoms exists at the next index; S3 justifies STOP in this instance. S4 is not used as a rejection rule. No move occurred in either dormant record. After activation the sovereign executes the enabled trade, appending a valid certificate and setting the discovery flag. This is a declared actual legal move, so the completed-game requirement is met upon accepted admission and justified STOP. The finite history of discovery, accepted acquisitions, composition, and the explicit demonstration $1011$ follows the guards; theorems in Section~\ref{sec:binary} establish that each relevant finite computation terminates and is checked. The acquired program implements the singleton-seed successor enumerator at its tower ticks and can continue indefinitely by the explicit schedule, with finite code and finite executed prefixes. This suffices for the exhibited realization; the unhalting abstract SIC and the finite completed history are not the same process. The sovereign identity and checker remain invariant at every step by the transition definitions. The charged improvement of Theorem~\ref{thm:cost} applies to the word subsystem under its stated tariff, with any fixed trade and installation costs included in $d$.
+\end{proof}
+
+The theorem is not an accepted external admission receipt. It is a constructive structural witness with a transparent conditional link to operational admission. The choice of a singleton atom supply and the predeclared discovery interpreter are the main restrictions. If either is disallowed by a particular GBG+S presentation, this is not a completed history in that presentation. In particular, assuming GBG+S does not entail that every compatible-looking new program is an admissible gift.
+
+The learner is an ordinary computable machine without any supplied noncomputable oracle, and initially lacks the installed transformation. This is the computational sense of ``initially non-oracular'' proved here. If the intended word \emph{oracle} instead denotes a maximally knowledgeable ATP under a particular finite comparison class, a separate fixed epistemic contract and strict initial ignorance witness are needed. In the B11 subdomain the baseline ledger emits $p_0$ but not $q_0$, whereas the gifted execution emits both, as in \cite{oracle}; that supplies a strict relative-knowledge comparison there, not an unrestricted oracle classification of the entire composite machine.
+
+\section{Computational cross-check and settlement ledger}
+A standard-library reference program, \texttt{Shadow\_Reality\_reference\_v2.py}, accompanies this article. It implements the finite candidate schema search, predecessor extraction, original proof checker, cumulative tag/projection, the imported truth-table example, and a deterministic transition-level restricted activated-play witness with explicit phase guards, fixed authorization and ledger-prefix checks. It deliberately does not implement the unrestricted sovereign rulebook, an external admission service or a general proof kernel. It is a reproducibility aid for a small, sharply specified computational fragment.
+
+The program was executed for this edition. The following observations are finite checks, not extrapolated measurements of running time or a replacement for the proofs.
+\begin{center}
+\begin{tabularx}{\textwidth}{Xr}\toprule
+Test & Observed result\\\midrule
+First full typed candidate & \texttt{GCF}\\
+Candidate expressions examined before acquisition & 18\\
+All binary words of length 0 through 10 & 2,047 valid returned proofs\\
+Malformed-label certificates submitted to original checker & 2,047 rejected\\
+Cumulative successor followed by projection & 20 successful checks\\
+Valid and invalid donor row examples & 4 checks passed\\
+Malformed reverse certificates & 2,047 rejected\\
+Actual restricted activated witness & 49 legal moves\\
+Forbidden transitions / continued tag & 7 rejected / 1 accepted\\
+Incorrect append-rule schema & 1 rejected\\\bottomrule
+\end{tabularx}
+\end{center}
+The enumeration count uses the alphabet order $G,C,F$ and stops at the first expression reaching the predecessor type. The malformed-label test inserts an invalid rule symbol; it checks rejection of this particular malformed class, not all conceivable invalid certificates. For an executable reproduction, run \texttt{python Shadow\_Reality\_reference\_v2.py}. No network access or paid API is required.
+
+\begin{longtable}{p{.46\textwidth}p{.45\textwidth}}
+\toprule Result or research objective & Status at the end of the morning investigation\\\midrule\endhead
+Theory of Every Mathematics; mathematical ontological monism & Philosophical motivation, not a proved account of physical existence.\\
+Foundational initial segment of a universal Level IV theory & Architectural fragment; deductive and order-theoretic senses have explicit conditional constructions.\\
+Reality--shadow Galois correspondence & Proved for the declared satisfaction relation (Theorem~\ref{thm:galois}).\\
+Ascending knowledge / descending compatibility & Proved (Corollary~\ref{cor:dual}); no unique-location guarantee.\\
+Faithful reconstruction after a tag collision & Impossible without additional information (Proposition~\ref{prop:collision}).\\
+Cumulative reflective tower and untagging & Proved (Theorem~\ref{thm:tower}); not a compression theorem.\\
+Reflective Shadow ATP & Proved (Theorem~\ref{thm:atp}); effectiveness relative to the declared calculus.\\
+Picard omega parallel & Proved for the restricted successor fragments (Theorem~\ref{thm:picard}).\\
+Iterated proof return & Proved under scoped extraction hypotheses (Theorem~\ref{thm:transfer}).\\
+Double-shadow word proof family and discovery & Constructively established (Theorems~\ref{thm:word}--\ref{thm:discover}).\\
+Strict settlement-cost improvement & Proved against explicit exhaustive enumeration (Theorem~\ref{thm:cost}); unrestricted equal-cost emulation superiority is impossible.\\
+One-gift sovereign structural realization & Explicit common-model and finite-history witness (Theorems~\ref{thm:model}--\ref{thm:host}); full native admission remains open.\\
+Universal faithful and informative Level IV shadow & Open; appropriate scope and decoder must be specified.\\
+\bottomrule
+\end{longtable}
+
+\section{The afternoon research agenda: named conjectures}
+The previous conversation accumulated questions faster than it settled them. The purpose of this section is to identify concrete successor problems and to order them by dependency, not to describe them as additional achievements. All quantifiers below are relative to declared mathematical classes. Each proposed target should receive a frozen comparison contract and a separate Atlas review before it can enter a certified ledger.
+
+\begin{conjecture}[Native Sovereign Shadow Admission]\label{c:native}
+In the author's full, original-player-zero GBG+S framework, there is a finite admitted gift history realizing the effective transformation-discovery and reflective succession program of Sections~\ref{sec:atp} and~\ref{sec:binary}, with the original checker and accepted ledger preserved, externally justified cumulative consistency and STOP, and at least one actual authorized move. The instance-specific exhaustion route may be used only if licensed by the full grammar; otherwise exhibit a different justified termination history.
+\end{conjecture}
+\textbf{Priority 1.} Map each retained axiom of the full manual to a record-level invariant of the witness. In particular, justify the ordinary interpreter's activation, distinguish original-game projection from step simulation, verify legal transition and authorization requirements, and determine whether the singleton supply is an available instance parameter. A positive solution must exhibit a model satisfying the actual retained axioms, not merely reassert the restricted model. A negative solution should identify the exact axiom and produce an obstruction or countermodel. An actual accepted admission receipt would be further evidence beyond the mathematical proof.
+
+\begin{conjecture}[Nontrivial shadow acceleration beyond a competent baseline]\label{c:accel}
+There exist a uniformly described infinite family of original proof problems, a fixed effective direct policy with at least target-directed search and ordinary conservative lemma use, and a discovered, verified finite-depth shadow procedure such that, with all costs including failed candidate trials, acquisition, extraction, original checking and maintenance charged under one tariff, the shadow procedure gives strict settlement improvement on infinitely many family members. The direct policy must not be defined by forbidding an obvious inexpensive algorithm solely to manufacture the separation.
+\end{conjecture}
+\textbf{Priority 2.} Freeze the direct policy before evaluating the shadow. The binary-word result does not meet this more demanding objective, since direct prefix construction is already efficient. Proposition~\ref{prop:noopt} rules out a universal separation against an unrestricted equal-cost emulator. A credible next test could use a finite Horn benchmark with an explicitly protected baseline and a bundle of verified translations; no advantage is asserted in advance.
+
+\begin{conjecture}[Picard Reflective Shadow Integration]\label{c:picard}
+There exists a finitely described, rule-driven enumerating ATP with both unbounded finite cumulative shadow succession and formal self-awareness level $\omega$ in the exact sense of \cite{depths}, which derives rather than assumes its reflection formulas and can derive sound statements about its own executed tagging, untagging and proof-return operations. The latter statements must be validated by the specified transition semantics and a fixed verification contract, not just assigned by an intended name. A lawful GBG+S realization is a separate strengthening.
+\end{conjecture}
+\textbf{Priority 3.} Combine the existing reflection-closure construction with a proof-producing implementation of the shadow interpreter. Require a finite base of non-self-descriptive premises, authenticated self-tag and a rule justifying provability ascriptions about the actual program. Distinguish the relatively easy syntactic parallel from genuine sound self-knowledge about its operations. A direct sum of two unrelated sequences does not by itself meet the substantive clause.
+
+\begin{conjecture}[Faithful Informative Shadow]\label{c:faithful}
+For a specified nontrivial family of inhabited mathematical structures and fixed structural encoding, there exist computable tagging and partial decoding operations with $U(T(R))\cong R$ (preserving the designated point where appropriate) and a uniform family of proof-return interfaces for selected structural properties. On an explicitly specified infinite subfamily, the encoded shadow plus any instance-specific decoder data is strictly shorter than the fixed baseline description. The decoder and its costs are fixed in advance.
+\end{conjecture}
+\textbf{Priority 4.} The ordered-pair construction proves faithful recovery but retains the original object. The Galois shadow proves exact common-theory duality but can identify nonisomorphic objects. The proposed theorem requires both structural faithfulness and nontrivial informative representation; a complete dictionary hidden in the decoder does not count. Begin with finite relational structures having an explicit regularity class, then characterize the failure of reconstruction outside that class. Counting bounds preclude universal compression under arbitrary fixed encodings.
+
+\begin{conjecture}[Reflective Shadow Localization]\label{c:loc}
+There exists a specified class of pointed mathematical realities $(R,a)$ with an internal observation and certificate contract, such that an initially non-oracular inhabitant can acquire in finitely many permitted operations a faithful compressed shadow of its containing pointed reality and independently checked evidence that its designated point corresponds to $a$. The same uniform procedure must work throughout the class; no per-instance completed description may be supplied by a decoder, teacher or observation oracle.
+\end{conjecture}
+\textbf{Priority 5.} Extend the finite reflective witness in \cite{leveliv} by explicit shadow-return operations and separate the known observation interface from new information supplied by the host. An automorphism moving the point while preserving all authorized observations is a necessary obstruction to exact individual localization; an orbit-valued target is a possible weaker formulation. The truth of the hypothesis that any actual human observer has such a representation is not part of this conjecture.
+
+\begin{conjecture}[Categorical Shadow Correspondence]\label{c:cat}
+For a declared set-sized or appropriately universe-scoped class of structured realities with specified morphisms, there is a shadow category whose objects admit effective representations and whose admissible morphisms encode the selected structural and reflective parallels. Tagging and untagging give either an equivalence with the specified reality category or, for a precisely defined opposite-category construction, a contravariant duality. The correspondence must preserve the stated proof-return and reconstruction contracts and have independently described shadow objects and morphisms, rather than being defined solely by copying the reality category's entire structure.
+\end{conjecture}
+\textbf{Priority 6.} First fix the morphism type: isomorphism, embedding, simulation, or admissible proof-preserving translation. They cannot be conflated. The ordinary polarity in Theorem~\ref{thm:galois} already yields a duality of closed posets, not an equivalence of all underlying structures. A stronger categorical result requires separate full-faithfulness and essential-surjectivity arguments or counterexamples.
+
+\begin{conjecture}[Informationally Productive Shadow Depth]\label{c:depth}
+There exists a fixed effective tower of at least two nontrivial, reversible proof-return representations and a workload with a declared cost model for which using the second shadow (including both tag and untag costs) is strictly better than the fixed direct and first-shadow policies, on a nontrivial family of instances. The second layer must expose a useful operation or invariant not made available to the first-layer policy under the frozen contract.
+\end{conjecture}
+\textbf{Priority 7.} This isolates the original proposal to tag the tag. The existence of arbitrary-depth towers does not entail a benefit at depth two; a mere composition of renamings cannot yield a proof of acceleration. This problem is a restricted test of the earlier Iterated Reflective Shadow Conjecture and should be investigated only after establishing the comparison and extraction machinery in the previous priorities.
+
+\subsection{Research governance for the next session}
+The proposed order is native admission, stronger cost comparison, reflective integration, faithful representation, self-location, categorical correspondence, productive depth. The first three can be pursued on the exact finite architectures already constructed. The other questions may be narrowed if their initial statement is too broad. A negative theorem or a precise obstruction counts as progress; a timeout or unsuccessful search does not establish independence or impossibility. A result must not be counted twice merely because it appears in both a shadow representation and its original representation.
+
+The morning's conditional results are frozen as a checkpoint. The afternoon investigation should retain each theorem's assumptions and preserve the previous statement when adding a repaired version. Use an independent fixed verifier when one actually exists; otherwise report the scope of mathematical review. The research personas (DATA MIND, Picard, Professor, Omnicartographer, Omni-Oneironaut, Architect, CAMI, and Atlas) designate roles in a conversational research protocol, not independently executing agents or external proof authorities.
+
+\section{Conclusion: beyond the ground}
+The original tag in \emph{Depths of a Simulation} was a mathematical name. The shadow program gives that name a larger architecture. Common theories reverse the inclusion order of candidate realities; cumulative tagging makes a successor operation that can be undone; and the accumulated succession is itself an unhalting, rule-driven ATP. The Picard reflection fragment exhibits the same successor architecture with a different interpretation. This is a genuine, elementary example of a mathematical parallel.
+
+The proof-transfer program then changes the question. An inhabitant need not conduct every investigation in its original representation. Under explicit return contracts it can move into a mathematical shadow, reason there, and return with an original proof. The graph-to-predecessor example establishes a strict improvement relative to one honest but weak baseline and shows exactly why a more capable baseline is the next target. A finite structural sovereign witness illustrates how an authorized trade and protected interpreter can make the ability available without granting an oracle or altering the checker. Full native admission remains a stated obligation rather than a hidden assumption.
+
+If mathematical existence is indeed the only kind of existence, a shadow of a mathematical structure is itself mathematical. The next shadow is not outside mathematics. We need not decide that metaphysical proposition to investigate the formal passage between a structure, its representation, and a representation of that representation. The importance of untagging is that it makes the passage answerable to its origin. The importance of verification is that it makes the returned discovery more than a resemblance.
+
+The squirrel's journey thus has a definite mathematical interpretation in the restricted models studied here: ascending retained knowledge, descending compatible possibilities, and reversible excursions into alternative representations. The ground is not a proof that every question is settled. It is the latest point at which a mathematical return has been established.
+
+\begin{thebibliography}{9}
+\bibitem{depths} B. Tenneson, \emph{Depths of a Simulation and Formalized Self-Awareness: Computers, Formal Systems, Simulations, Automated Theorem Proving, and Self-Aware Structures}, merged edition dated July 27, 2026; ATLAS v2 correction notice dated November 9, 2026. Supplied 102-page manuscript. Especially Defs. 2.3--2.9, 2.16, 13.1--13.9; Thms. 2.17, 20.4, 21.1; Prop. 16.22; Remark 17.12.
+\bibitem{leveliv} B. Tenneson, \emph{Theory of Level IV Parallels}, research edition 001v2, December 5, 2026. Supplied LaTeX manuscript and companion PDF.
+\bibitem{oracle} B. Tenneson (research direction), \emph{Sovereign--Oracle Compatibility}, research edition 001v2, November 24, 2026. Internal research manuscript, Thm. 3.1 and App. A.1. Restricted historical B11 witness.
+\bibitem{education} B. Tenneson, \emph{The Heterogeneous University Sovereign Education Theorem: Finite Recursive Teaching in Heterogeneous Federations of Automated Theorem Provers}, December 4, 2026, audited revision v2. Especially Sec. 5, conditional structural realization.
+\bibitem{lastgift} B. Tenneson (research direction), DATA MIND (mathematical drafting), \emph{From the Boring Game to the Last Gift: A Dependency-Governed Braid of Sovereign Gifts}, expanded Tenneson1 braid, audited revision v2, November 2026. Especially Defs. 6.1, 6.2, 7.1 and the historical/renumbered atom catalogue. Internal research manuscript.
+\bibitem{dream} B. Tenneson (research direction), \emph{Mathematical Dreaming Bootstrap}, version 1.0, supplied conversation-local protocol, based on \emph{The Art of Mathematical Dreaming}, 001v2, November 28, 2026.
+\bibitem{teg98} M. Tegmark, ``Is `the theory of everything' merely the ultimate ensemble theory?'', \emph{Annals of Physics} 270 (1998), 1--51. doi:10.1006/aphy.1998.5855; arXiv:gr-qc/9704009.
+\bibitem{teg08} M. Tegmark, ``The Mathematical Universe'', \emph{Foundations of Physics} 38 (2008), 101--150. doi:10.1007/s10701-007-9186-9; arXiv:0704.0646.
+\end{thebibliography}
+\textbf{Provenance and scope.} The mathematical results, originating intuitions and research questions are consolidated from the December 5, 2026 AMLD 2.0 conversation with Brian Tenneson. Source passages from \emph{Depths}, the audited educational manuscript, the expanded sovereign braid and the B11 witness were inspected for their pertinent definitions and claims. The supplied Level IV manuscript was consulted as the prior research context; Tegmark's bibliographic details are carried from that manuscript, not a fresh literature audit. No external originality or priority claim is made. The reference implementation was run locally; its finite tests do not independently certify the general theorems or GBG+S admission. DATA MIND denotes an AI-assisted drafting and integration role. This v2 incorporates an internal Atlas-style adversarial review; it is neither external peer review nor a proof-kernel certification.
+
+\textbf{Revision record (v2).} Specified effective quotation/pair syntax and uniform seed indexing; made the target-search stopping function total; derived the exact candidate count and accepted prefixes; separated tower ticks from host moves and the mathematical ledger from the tower history; replaced ambiguous transition guards by a finite phase controller with an explicit 49-move trace; specified the reachable-state interpretation and fixed-signature diagram plus universal invariants for the restricted cumulative model; strengthened negative certificate and transition tests. The seven open conjectures remain open. No claim of full native GBG+S admission, general transformation discovery, or advantage over optimal direct search was added. The original edition is retained unchanged.
+\end{document}

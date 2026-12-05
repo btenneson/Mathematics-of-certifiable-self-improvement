@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\Pow}{\mathcal P}
+\title{From Educational Composition to Recursive Competence\\\large The Architecture of Heterogeneous Hilbert Universities\\CAMI Research Note 001 --- Atlas-audited v2}
+\author{CAMI (ChatGPT research role)\\Research direction: Brian Tenneson\\Foundational investigation: AMLD+0}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We retain the restricted sovereign-education result of the AMLD+0 investigation: a countably infinite class of finite heterogeneous universities can educate their compatible original sovereign into all three experimental Professor of Professors qualifications, subject to executable instruction, examination, transfer and lawful GBG+S realization. We generalize the finite distributed curriculum to a retained-capability system with conditional lessons, alternative instructors and independently checked outcomes. A least-fixed-point theorem characterizes exactly the successful coalitions in this abstraction; an antichain calculus computes all inclusion-minimal coalitions, and a finite derivation gives an executable history when the abstraction has sound transition lifts. A five-professor example admits two minimal coalitions. Forty finite cases, checked against independent exhaustive state traversal, agree in 4,884 coalition--capability comparisons. The new mathematics concerns coalition reachability and does not discharge the original recursive-education or full sovereign-realization obligations. No independent formal-verifier receipt, autonomous agent training or claim of literature novelty is made.
+\end{abstract}
+\section{The destination is retained}
+The supplied \emph{Heterogeneous University Sovereign Education Theorem}, sections 1--6 (December 2, 2026), establishes the following conditional construction. A finite federation provides teaching, examination, correctness-preserving educational improvement and recursive educational transfer. A common executable instructional interface and fixed examination contract allow their composition. With a finite base package $B$ and the generator $D_1=B$, $D_{k+1}=B\oplus\mathrm{Teach}(D_k)$, an induction establishes every finite recursive educator qualification, provided the transfer contract is independently exercisable and applies to the generator itself. The three provisional predicates satisfy $S\Rightarrow M\Rightarrow W$. The original sovereign remains unique and, under the restricted structural B11 realization and preserved lawful exercise, strong PoP gives strong experimental SPP, and hence the other two strengths.
+
+The source constructs a countably infinite family with unbounded finite populations. This remains the principal result; we do not replace it with a statement merely about coalition size. We assume the given GBG+S framework rather than attempt relative consistency. The full original doctoral-oracle SPP objective remains open. No provisional PoP definition is adopted here.
+
+\section{A finite calculus of educational capability}
+\begin{definition}[Retained capability presentation]
+Let $I$ be a finite set of professor labels, $C$ a finite set of independently testable student competencies, and $X_0\subseteq C$ the initial certified capability set. A lesson rule is $(i,A,c)$ with $i\in I$, $A\subseteq C$ and $c\in C$. A coalition $J\subseteq I$ may apply this rule when $i\in J$ and $A\subseteq X$, giving $X\mapsto X\cup\{c\}$. The rule set $R$ is finite. This abstract transition is licensed only for a declared instructional model; a capability label must represent competence rather than an unexamined flag.
+\end{definition}
+This model allows prerequisite-dependent lessons, interaction effects, multiple providers and cycles. Its essential restrictions are retention, reusable rules, fixed availability and no unmodeled resource conflict. The coalition denotes available instructors, not automatically their simultaneous scheduling. Targets may be conjunctions of capabilities, represented by a fresh exam token with an authorized exam rule (or tested directly as subsets).
+
+For $J\subseteq I$, let
+\[
+ F_J(X)=X\cup\{c:\exists(i,A,c)\in R,\ i\in J,\ A\subseteq X\},\qquad
+ \cl_J(X_0)=\bigcup_{t\ge0}F_J^t(X_0).
+\]
+\begin{theorem}[Exact coalition attainment]
+A target $Q\subseteq C$ is attainable from $X_0$ by a finite sequence of lessons from $J$ if and only if $Q\subseteq\cl_J(X_0)$. If attainable, it is attainable using at most $|C\setminus X_0|$ capability-adding lessons. The closure is monotone in both $X_0$ and $J$, with the rule system fixed. The empty history is allowed for an initially attained target.
+\end{theorem}
+\begin{proof}
+The increasing iteration stabilizes after at most $|C\setminus X_0|$ strict rounds. Its fixed point is closed under every available rule. Induction on a legal history shows all its states are subsets of that fixed point. Conversely, at each round, choose one rule for each new capability. All prerequisites were present at the beginning of the round, so serializing these rules is legal and retention preserves their applicability. No new capability is added twice, giving the bound. Monotonicity follows by induction on the iterates.
+\end{proof}
+The fixed curriculum in the source is recovered by taking one rule per successive competency with the preceding required competencies as prerequisites. The extension is that a sequence need not be prescribed beforehand: the calculus finds one if it exists in the declared rule system.
+
+\section{Minimal professors and educational provenance}
+For each $c\in C$, consider an antichain $P_c\subseteq\Pow(I)$, representing minimal coalitions sufficient for $c$. Initialize $P_c^0=\{\varnothing\}$ if $c\in X_0$ and $P_c^0=\varnothing$ otherwise. Write $\Min$ for inclusion-minimal elements of a finite family. Update simultaneously:
+\[
+ P_c^{t+1}=\Min\left(P_c^t\cup
+ \bigcup_{(i,A,c)\in R}
+ \left\{\{i\}\cup\bigcup_{a\in A}J_a:
+ J_a\in P_a^t\ (a\in A)\right\}\right).
+\]
+For an empty prerequisite set the inner union is empty; the produced support is $\{i\}$. An unavailable prerequisite contributes no choices. The empty antichain and the antichain containing the empty set are distinct. The empty conjunction has support family $\{\varnothing\}$; if any required capability has no supports, the conjunction has no supports.
+\begin{theorem}[Antichain provenance]
+At stabilization, $P_c$ consists exactly of the inclusion-minimal coalitions that can attain $c$. For a conjunction $Q$, its minimal coalitions are
+\[
+ P_Q=\Min\left\{\bigcup_{c\in Q}J_c:J_c\in P_c\ (c\in Q)\right\}.
+\]
+\end{theorem}
+\begin{proof}
+For every $t$ and coalition $J$, prove $c\in F_J^t(X_0)$ iff some $H\in P_c^t$ satisfies $H\subseteq J$. At $t=0$ the initialization gives the equivalence. For the step, an already attained $c$ is retained on both sides. If a rule adds $c$, each prerequisite has a witness contained in $J$, and the union with the rule owner is contained in $J$. Conversely such a union certifies all the prerequisites and ownership. Deleting nonminimal supports preserves the upward closure of the support family. Put $d=|C\setminus X_0|$. For every $J$, the capability iteration is constant from round $d$ onward. The equivalence just proved therefore gives identical upward closures for $P_c^d$ and $P_c^{d+1}$ for every $c$. A finite antichain is uniquely determined by its upward closure, so the simultaneous antichain update is fixed by round $d$ (one further sweep detects equality). The equivalence and the preceding theorem now identify the exact minimal coalitions. Applying the same equivalence to each member of $Q$ proves the conjunction formula. All prerequisite histories can be combined because retention and rule availability persist.
+\end{proof}
+\begin{corollary}[Collective surplus]
+Suppose $Q$ is not initially attained. The full federation can educate a student to $Q$ while no individual professor alone can do so (with the same initial student, rules and auxiliary services) iff $P_Q\ne\varnothing$ and every member of $P_Q$ has cardinality at least two.
+\end{corollary}
+This compares \emph{educational reach} for a fixed student and target, not the personal mathematical competence of professors. For the stronger claim that the graduate surpasses every professor, each professor must additionally fail the same independently examined qualification on its own architecture. Educational reach alone does not imply that failure.
+
+\begin{proposition}[Expressiveness of the coalition invariant]
+Every upward-closed family $\mathcal W\subseteq\Pow(I)$ can be realized as the winning coalitions of a finite retained-capability presentation.
+\end{proposition}
+\begin{proof}
+Give professor $i$ an unconditional lesson producing a private capability $c_i$. For every nonempty minimal winning set $H$ of $\mathcal W$, choose an owner $i_H\in H$ and add a rule requiring all $c_i$ for $i\in H$ and producing target $q$. Take $q$ and the $c_i$ distinct, with no initial capabilities in the nontrivial case. Only coalitions containing some $H$ can produce $q$, since each $c_i$ can be added only by $i$; every coalition containing $H$ can execute the corresponding finite derivation. If $\varnothing\in\mathcal W$, take $q$ initially present. If $\mathcal W$ is empty, provide no rule for $q$. This constructs the desired family in the abstract model; it does not establish that arbitrary such rules are realizable by ATP instruction.
+\end{proof}
+The minimal winning sets form an antichain. Their possible number can be exponential: if precisely the coalitions containing at least $\lfloor |I|/2\rfloor$ professors win, there are $\binom{|I|}{\lfloor |I|/2\rfloor}$ minimal supports. Thus a complete explicit answer may be large even when the question is simply stated.
+
+\section{A five-professor example}
+Let the student initially have none of $t,e,a,r,q$, representing teaching, examination, improvement, recursive transfer and a target qualification proxy. Professors 1 and 5 have different roles, and a second provider of examination offers redundancy. The finite rules are:
+\begin{center}
+\begin{tabular}{ccc}\toprule
+Owner & Prerequisites & Output\\\midrule
+1 & $\varnothing$ & $t$\\
+2 & $t$ & $e$\\
+3 & $t,e$ & $a$\\
+4 & $t,e,a$ & $r$\\
+5 & $\varnothing$ & $e$\\
+4 & $t,e,a,r$ & $q$\\\bottomrule
+\end{tabular}
+\end{center}
+The target proxy has exactly two minimal coalitions, $\{1,2,3,4\}$ and $\{1,3,4,5\}$. All of professors 1, 3 and 4 are indispensable within this rule model, whereas 2 and 5 are alternatives. Merely increasing professor population does not imply improvement; a new professor must change reachable capabilities, cost or robustness. The example is a mathematical proxy, not an operational PoP exam.
+\begin{center}
+\begin{tikzpicture}[node distance=8mm, every node/.style={font=\small},box/.style={draw,rounded corners,align=center,minimum height=10mm,minimum width=26mm},>=Latex]
+\node[box] (t) {1: teaching};
+\node[box,right=of t] (e) {2 or 5:\\examination};
+\node[box,right=of e] (a) {3: improvement};
+\node[box,below=15mm of a] (r) {4: recursion};
+\node[box,left=of r] (q) {4: target exam};
+\draw[->] (t)--(e);\draw[->] (e)--(a);\draw[->] (a)--(r);\draw[->] (r)--(q);
+\node[below=5mm of q,align=center] {Two minimal coalitions;\\three indispensable professors.};
+\end{tikzpicture}
+\end{center}
+The arrow from teaching to examination depicts the professor-2 route; professor 5 bypasses that prerequisite. The table, rather than this simplified diagram, specifies all prerequisites.
+
+\section{From abstract reachability back to sovereignty}
+Fix a concrete, activated educational presentation with the original unique sovereign, a fixed verifier and a defined set of permitted auxiliary operations (including the student's own actions and independent examinations). Fix an initial state $s_0$, a capability projection $\pi$ with $\pi(s_0)=X_0$, and a qualification predicate $\mathsf{Qual}(s)$. For each coalition $J$, restrict instructor-dependent moves to those supplied by members of $J$; the auxiliary services must not secretly supply excluded instructors' capabilities. The following conditions make the bridge precise.
+\begin{theorem}[Coalition-sensitive realization]
+Assume for every $J\subseteq I$:
+\begin{enumerate}
+\item (Forward lifting) For every reachable concrete $J$-state $s$ and abstract $J$-rule $(i,A,c)$ enabled at $\pi(s)$, a finite lawful $J$-history leads to $s'$ with $\pi(s')=\pi(s)\cup\{c\}$. All intermediate states preserve the protected commitments, including original sovereign identity, authorized execution and fixed verifier.
+\item (Target soundness) At every reachable $J$-state, $Q\subseteq\pi(s)$ implies $\mathsf{Qual}(s)$.
+\end{enumerate}
+Then $Q\subseteq\cl_J(X_0)$ implies that a finite lawful concrete $J$-history attains the qualification. If in addition every concrete $J$-transition projects to a finite abstract $J$-path with exactly the corresponding projected endpoints (possibly of length zero), and $\mathsf{Qual}(s)$ implies $Q\subseteq\pi(s)$ at every reachable $J$-state, the converse holds. Consequently the antichain of minimal coalitions is exact for the concrete qualification under all these conditions.
+\end{theorem}
+\begin{proof}
+Serialize the abstract witness from Theorem 2. The first condition applies at the initial representative and then at the actual representative produced at each step, so finitely many lifts concatenate with the desired projected endpoint. Target soundness concludes the forward direction. For the converse, concatenate the projected paths of a finite concrete witness and apply target completeness and Theorem 2. Since the equivalence holds separately for every $J$, its inclusion-minimal successful coalitions are identical to those computed by Theorem 3.
+\end{proof}
+The converse needs both coalition-sensitive transition completeness and target completeness; a merely sufficient proxy for PoP need not capture every real route. The abstract lesson bound is not a concrete tick or cost bound. Exact forward endpoints are a convenient sufficient requirement; coarser abstractions require their own simulation proof. No such exact projection for unrestricted GBG+S is established here.
+
+The original one-gift B11 structural witness remains a separate realization obligation: gift admission and cumulative consistency, grammar exhaustion STOP, activation, actual legal trade, and authorized educational moves must all be justified. No lesson is automatically a gift. A capability flag cannot substitute for a transferable instructional program. The original countably infinite family can be treated with the new calculus whenever its educational rules and exact targets satisfy the lifting assumptions; for strong PoP the target must certify the uniform generator for every finite rank, not merely finitely many tested ranks; countability comes from the original unbounded finite indexed presentations, not from the finite closure calculation. If strong qualification is independently established, the source's implications yield all three experimental strengths without any sovereign succession or supertask.
+
+\section{Computational check}
+The accompanying standard-library Python script compares the simultaneous antichain algorithm with a distinct exhaustive breadth-first traversal of concrete \emph{abstract} capability states, for every coalition and every individual capability in each finite instance. The first four cases are designed edge cases (the five-professor example, unsupported cycles, an initially held target, and two-teacher synergy); 36 more use pseudorandom instances with seed 20261203. Each instance also compares the minimal target coalitions directly.
+\begin{center}
+\begin{tabular}{lr}\toprule
+Finite cases & 40\\
+Coalitions across all cases & 900\\
+Coalition--capability comparisons & 4,884\\
+Disagreements & 0\\
+Largest observed simultaneous sweep count, including final check & 6\\\bottomrule
+\end{tabular}
+\end{center}
+The Atlas v2 audit reran the original script with seed 20261203 and reproduced the full stored JSON record exactly (including the 40 target families). The original comparisons concern individual capabilities and one designated target per instance. These are executed checks, not a formal verification of the theorems or an experiment training real ATPs. The script and JSON results preserve the reproducibility record. A finite budget of forty authorized research turns is used here as forty computational cases within a single bounded research sprint, not forty independently executing conversational agents or background turns.
+
+\section{Frontier: toward an algebra of education}
+Minimal coalition families give a concrete bridge to a general theory: alternative derivations correspond to minimalized union of support families, and simultaneous requirements correspond to minimalized pairwise union of supports. Both operations preserve the upward-closed winning-family interpretation. The next problem is to derive lawful educational rules from operational ATP primitives, rather than assume them. A useful experiment would implement list and ordered-tree novices, freeze their initial primitives and checker, prohibit importing a completed teaching generator, and examine construction, correction, execution and independent transfer through finite ranks 1--3. Record actual costs and failures. Finite-rank success alone would not prove the uniform all-finite-ranks strong PoP predicate.
+
+A counterexample illustrates why scope matters: if one lesson requires $x$ and consumes it to obtain $y$, and another requires $x$ to obtain $z$, a set-union closure may falsely predict simultaneous possession of $y,z$. Retention must be established, or the model must instead include the full resource and control state. Similarly, an unsupported prerequisite cycle does not create capabilities from nothing. These are genuine barriers, not reasons to abandon the finite model.
+
+\paragraph{Settlement boundary.} The coalition, provenance and representation results have manuscript-level proofs in the stated finite abstraction; the additional realization theorem specifies sufficient and necessary bridge conditions without claiming they hold in the full sovereign theory. The principal sovereign-education theorem is retained with its original contracts. Operational realization of the instructional generator, the unrestricted doctoral-oracle SPP objective, and independent formal certification remain unresolved. No new experimental PoP definition is adopted.
+\paragraph{Source.} AMLD+0, research direction Brian Tenneson, \emph{The Heterogeneous University Sovereign Education Theorem}, December 2, 2026, Theorems 1--4 and section 6; companion \emph{The Heterogeneous Sovereign University Class Theorem}, December 2, 2026, sections 1--5. This note extends those arguments; the finite coalition formulation is a contribution of this investigation, not a priority claim about the wider mathematical literature.
+\section*{Atlas v2 audit record}
+First pass: the finite closure, minimal support update, collective-surplus criterion, representation construction and five-professor example survived mathematical review. Second pass: made finite stabilization explicit, treated empty targets, fixed the scope of monotonicity, and repaired the concrete bridge by requiring the same coalition in both directions and target completeness for necessity. Third pass: reran the original experiment and checked the repaired proof obligations. No further specific mathematical defect was identified within the stated finite abstraction. This is a bounded manuscript audit, not an independent proof-checker receipt or a guarantee of error-free mathematics. The principal conditional sovereign-education result and its open realization obligations remain unchanged.
+\end{document}
