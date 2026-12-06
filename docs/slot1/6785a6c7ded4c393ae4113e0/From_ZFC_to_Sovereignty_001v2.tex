@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,hyperref,tikz,microtype}
+\usetikzlibrary{arrows.meta,positioning}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ZFC}{\mathrm{ZFC}}
+\newcommand{\GBG}{\mathrm{GBG}}
+\newcommand{\XYZ}{\mathrm{XYZ}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\Seq}{\operatorname{Seq}}
+\newcommand{\PFun}{\operatorname{PFun}}
+\newcommand{\Auth}{\operatorname{Auth}}
+\newcommand{\Pair}{\operatorname{Pair}}
+\newcommand{\Core}{\mathrm{GBG}^{+}_{\mathrm{core}}}
+\newcommand{\N}{\omega}
+\title{From ZFC to Sovereignty\\\large First-Order Foundations and Relative Consistency of Generalized Board Games}
+\author{Brian Tenneson\\\small Research draft prepared with ChatGPT (AMLD 2.0) assistance}
+\date{December 6, 2026 \quad\textbullet\quad Draft 001v2}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit first-order set-theoretic formalization of the minimal XYZ, generalized board game (GBG), and board-player (GBG+) structures of Tenneson's September 26 foundation. Finite witnesses, including a GBG+ with genuine ordinary and board-player moves, establish that the corresponding expansions of ZFC are conservative over ZFC and consistent relative to ZFC. We distinguish model existence, syntactic consistency, and structural projection, and repair an empty-rule edge case in the canonical passive extension. A proposed sovereignty-neutral constitutional core separates lawful board action from the scope of board authority. No sovereign gifts, oracle, or consistency theorem for the full GBG+S theory are assumed or proved. This is a research draft with explicit mathematical arguments, not an independently machine-checked certificate.
+\end{abstract}
+\tableofcontents
+\section{Scope and provenance}
+The source is \emph{Generalized Board Games and GBG+: A Self-Contained Formal Foundation with the Board as a Player} (September 26, 2026), especially Definitions 3.1--3.2, 4.1, 5.1, 12.1, 13.1 and Axioms 5.2--5.4 and 13.2--13.6 \cite{source}. Remark 16.6 explicitly distinguishes its structural relative-consistency result from a future syntactic theorem in a chosen logic. We address the latter for a specified first-order reconstruction of the minimal theories. The source remains unchanged. Optional packages in Sections 18--24 are not axioms of our minimal theories. The AMLD 2.0 bootstrap \cite{amld} supplies the research protocol, not mathematical premises.
+
+Our conventions make several aspects of the source precise: finite strings are finite sequences of symbols; arities are positive finite ordinals recorded with each rule; rules of a fixed arity are extensional graphs; terminal status is a set of states, with no transitions out of terminal states in the chosen convention; authorization is a relation on applicable moves. The source does not supply a fully formal terminal predicate, so we declare this convention rather than claim a unique transcription. The particular witnesses also satisfy the stronger convention that terminal states are exactly dead ends. The source's rule-completeness condition is represented by exhaustive declared transitions and terminal status, not by a claim about an external physical board. A concrete implementation must separately establish that its encoding captures every rule-relevant distinction.
+
+\section{Logical language and definitional machinery}
+Use classical first-order logic with equality in the single-sorted language $L_\in=\{\in\}$. Its variables range over sets, not classes. ZFC denotes the usual axioms including Separation and Replacement schemas. The following are syntactic abbreviations, not new set-theoretic axioms. Bounded quantifiers are abbreviations, e.g. $\forall u\in a\,\phi$ means $\forall u(u\in a\to\phi)$. In particular, $a\subseteq b$ abbreviates $\forall u\in a\,(u\in b)$.
+
+We use Kuratowski ordered pairs. A first-order formula $\Pair(p,a,b)$ is
+\[
+ \exists u\exists v\bigl[\forall t(t\in u\leftrightarrow t=a)\land
+ \forall t(t\in v\leftrightarrow(t=a\lor t=b))
+ \land\forall t(t\in p\leftrightarrow(t=u\lor t=v))\bigr].
+\]
+A fixed-length tuple is an iterated ordered pair with a fixed right-nested convention. Membership $(a,b)\in R$ means $\exists p(\Pair(p,a,b)\land p\in R)$. Tuples and finite sets appearing below denote their unique ZFC constructions; each term can be eliminated by existentially binding its value and asserting the defining formula. $\exists!$ abbreviates existence and uniqueness. The empty set is specified by $\forall t(t\notin e)$, and $a\cup\{a\}$ by $\forall t(t\in b\leftrightarrow(t\in a\lor t=a))$. Write $\operatorname{Ind}(I)$ for $0\in I\land\forall a\in I\,(a\cup\{a\}\in I)$. The symbol $\omega$ denotes the unique inductive set contained in every inductive set; Infinity and Separation give its existence. Natural numbers are the finite von Neumann ordinals. The notation $i<j$ for natural numbers means $i\in j$; $n+1=n\cup\{n\}$.
+
+\begin{definition}[Partial and total functions]
+For sets $D,E,R$, let
+\begin{align*}
+\PFun(R,D,E)\;:\!\!\iff{}&
+ \forall p\in R\;\exists d\in D\;\exists e\in E\;\Pair(p,d,e)\\
+ &\land\ \forall d\in D\;\forall e,e'\in E\,
+ (((d,e)\in R\land(d,e')\in R)\to e=e'),\\
+\Fun(R,D,E)\;:\!\!\iff{}&\PFun(R,D,E)\land
+ \forall d\in D\;\exists e\in E\;(d,e)\in R.
+\end{align*}
+The notation $R(d)=e$ means $(d,e)\in R$ in a context where $R$ is functional. The expression $d\in\dom R$ means $\exists e\,(d,e)\in R$. A bijection satisfies $\Fun$ and the additional condition $\forall e\in E\;\exists!d\in D\;(d,e)\in R$.
+\end{definition}
+
+\begin{definition}[Finite sequences and arity]
+$\Seq(s,n,X)$ abbreviates $n\in\omega\land\Fun(s,n,X)$. The notation $X^n$ denotes the set satisfying $\forall s(s\in X^n\leftrightarrow\Seq(s,n,X))$; it exists by Power Set and Separation. $X^{<\omega}$ denotes the set satisfying $\forall s(s\in X^{<\omega}\leftrightarrow\exists n\in\omega\;\Seq(s,n,X))$, existing by Replacement and Union. We write $[a]$ for the unique function with domain $1$ and value $a$ at $0$. $[a,b]$ has domain $2$ and values $a,b$ in order. These are sequence encodings, not ordered-pair encodings.
+\end{definition}
+
+All predicates below are finite first-order formulas when these abbreviations are expanded. No quantification over arbitrary predicates or functions as logical objects is required; functions are sets of ordered pairs. The defining properties of all auxiliary set constructions are expressible in $L_\in$.
+
+\section{The XYZ and GBG predicates}
+\begin{definition}[XYZ]
+A typed finitary rule on $Y$ is a pair $q=(k,R)$ with
+\[
+ \operatorname{Rule}(q,Y)\iff\exists k\in\omega\setminus\{0\}\;\exists R\;
+ (q=(k,R)\land\PFun(R,Y^k,Y)).
+\]
+The arity tag prevents the same empty graph at different arities from becoming ambiguous. The XYZ predicate is
+\[
+ \XYZ(f)\iff\exists X,Y,Z\bigl(f=(X,Y,Z)\land X\ne\varnothing
+ \land Y\subseteq X^{<\omega}\land\forall q\in Z\,\operatorname{Rule}(q,Y)\bigr).
+\]
+This retains the source's alphabet, well-formed finite strings, and finitary partial rules (Definition 3.2). It does not demand a recursive grammar or decidable rule application; these are additional hypotheses if desired.
+\end{definition}
+
+For a unary rule $q=(1,R)$ define
+\[
+ \operatorname{Step}(q,s,t)\iff\exists R\,(q=(1,R)\land([s],t)\in R).
+\]
+For a label map $\rho$ put $\operatorname{Move}(\rho,\mu,s,t)$ iff $\exists q((\mu,q)\in\rho\land\operatorname{Step}(q,s,t))$. Put $\operatorname{App}(\rho,\mu,s)\iff\exists t\,\operatorname{Move}(\rho,\mu,s,t)$.
+
+\begin{definition}[GBG]
+The predicate $\GBG(g)$ holds if there exist game coordinates $f,s_0,A,\rho,T$ and XYZ coordinates $X,Y,Z$ such that $g=(f,s_0,A,\rho,T)$ and $f=(X,Y,Z)$, and the following conjunction holds:
+\begin{align*}
+ &\XYZ(f),\qquad s_0\in Y,\qquad \rho:A\overset{\sim}{\longrightarrow}Z,\\
+ &\forall q\in Z\;\exists R\,(q=(1,R)\land\PFun(R,Y^1,Y)),\\
+ &T\subseteq Y,\qquad \forall s\in T\;\forall\mu\in A\;\neg\operatorname{App}(\rho,\mu,s).
+\end{align*}
+Here $T$ is an auxiliary terminal-status coordinate. An ordinary source quadruple is recovered by forgetting it. The map $\rho$ is a bijection onto extensional unary rules; distinct labels must not have identical rule graphs. Rule completeness is internal: for each $(s,\mu)$ the declared relation gives zero or one successor, and the terminal status of that successor is fixed by $T$. No hidden dependence on a history is admitted in this representation.
+\end{definition}
+
+The existence of a tuple satisfying these formulas is not inferred from its name. Section 5 constructs one. This predicate implements the source's GBG-1 (internal rule completeness), GBG-2 (move-rule exactness) and GBG-3 (distinguished start). It does not require every state to be reachable.
+
+\begin{definition}[Player-indexed presentation]
+Write $J_n=\{i\in n+1:i\ne0\}$, $I_n=n+1$ for $n\in\omega\setminus\{0\}$. For a game $g$ with fields as above and a player set $J$, define
+\begin{align*}
+\operatorname{Authorization}(g,J,B)\iff{}&
+ \forall p\in B\;\exists s\in Y\;\exists\mu\in A\;\exists i\in J\,\\[-2pt]
+ &\qquad(p=(s,\mu,i)\land\operatorname{App}(\rho,\mu,s))\\
+ &\land\forall s\in Y\;\forall\mu\in A\,
+ (\operatorname{App}(\rho,\mu,s)\to\exists i\in J\,(s,\mu,i)\in B).
+\end{align*}
+This relation is equivalent to the source's authorization map to nonempty subsets of $J$. Write $\operatorname{Legal}(g,B,i,s,\mu)$ for $(s,\mu,i)\in B$. A player-indexed GBG code is $d=(g,n,B)$ with $\GBG(g)$, $n\in\omega\setminus\{0\}$, and $\operatorname{Authorization}(g,J_n,B)$.
+\end{definition}
+
+\section{Minimal GBG+ in first-order logic}
+\begin{definition}[GBG+]\label{def:plus}
+A code $h=(d,H,B^+,p,F)$ satisfies $\GBG^+(h)$ if its fields satisfy the following conjunction (all coordinates are existentially bound in the predicate):
+\begin{enumerate}
+\item[+]\textbf{1.} $d=(g,n,B)$ is a player-indexed GBG code.
+\item[+]\textbf{2.} $p=0\in I_n$ is the designated board-player; the distinguished-player predicate on $I_n$ is precisely $i=p$. The ordinary players are $J_n$.
+\item[+]\textbf{3.} $\GBG(H)\land\operatorname{Authorization}(H,I_n,B^+)$. The legal enlarged moves are those declared by its rules and $B^+$.
+\item[+]\textbf{4.} All permitted board actions are the triples $(s,\mu,t)$ satisfying $\operatorname{Legal}(H,B^+,0,s,\mu)\land\operatorname{Move}(\rho_H,\mu,s,t)$. There is no additional external action relation. If an action-occurrence relation $O$ is included, require every $(i,s,\mu,t)\in O$ to satisfy the corresponding legal and move predicates. This is an exhaustive operational convention, not an assertion about actions outside the mathematical model.
+\item[+]\textbf{5.} $\Fun(F,I_n,I_n)$, $(0,0)\in F$, and $\forall i\in J_n\;\exists j\in I_n\,(i=j+1\land(i,j)\in F)$.
+\end{enumerate}
+In item 4, the board-action relation can alternatively be added as a uniquely defined field, with its membership biconditional to the displayed formula. It is redundant once all permitted actions are defined by the transition system. The source's non-sovereignty clause excludes undeclared interventions; it does not expressly forbid all legally declared meta-rules. Item 5 is precisely $F(i)=\max(0,i-1)$.
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=6mm, every node/.style={font=\small}, box/.style={draw,rounded corners=1pt,minimum width=4.4cm,minimum height=8mm,align=center}]
+\node[box] (z) {Classical FOL + ZFC};
+\node[box,below=of z] (x) {XYZ: finite strings, typed rules};
+\node[box,below=of x] (g) {GBG: start, unary move labels};
+\node[box,below=of g] (p) {GBG+: board player, authorization, $F$};
+\draw[->] (z)--(x);\draw[->] (x)--(g);\draw[->] (g)--(p);
+\node[box,below=12mm of p,dashed] (s) {Future GBG+S: not assumed};
+\draw[->,dashed] (p)--node[right,font=\scriptsize]{separate obligation} (s);
+\end{tikzpicture}
+\end{center}
+
+\section{Explicit finite witnesses}
+\begin{theorem}[Existence of XYZ and GBG]\label{thm:gbg}
+$\ZFC\vdash\exists f\,\XYZ(f)$ and $\ZFC\vdash\exists g\,\GBG(g)$, with an ordinary legal move and two reachable states.
+\end{theorem}
+\begin{proof}
+Take $X=\{0,1\}$, $a=[0]$, $b=[1]$, and $Y=\{a,b\}$. Put
+\[
+ R=\{([a],b)\},\quad q=(1,R),\quad Z=\{q\},\quad f=(X,Y,Z).
+\]
+Let $A=\{0\}$, $\rho=\{(0,q)\}$, $s_0=a$, and $T=\{b\}$. The graph $R$ is functional from a subset of $Y^1$ to $Y$. The finite strings belong to $X^{<\omega}$, and $a\ne b$ by their distinct values at $0$. The label map is a bijection. No rule is applicable at $b$, and the only move is from $a$ to $b$. Thus $g=(f,a,A,\rho,T)$ satisfies the GBG conjunction. Pairing, Union, Infinity and Separation suffice for the displayed finite constructions (the background theory is ZFC). Set $n=1$ and $B=\{(a,0,1)\}$. This authorizes the only ordinary move and gives a player-indexed presentation $d=(g,1,B)$.
+\end{proof}
+
+\begin{theorem}[Nonvacuous finite GBG+ witness]\label{thm:plus}
+$\ZFC\vdash\exists h\,\GBG^+(h)$. A witness has exactly two players and admits a completed finite history with an actual move by each player.
+\end{theorem}
+\begin{proof}
+Use $d$ from Theorem~\ref{thm:gbg}. Define $a_i=[0,i]$, $b_i=[1,i]$ for $i\in\{0,1\}$, $X^+=\{0,1\}$ and $Y^+=\{a_0,a_1,b_0,b_1\}$. The four sequences are distinct. Define two unary rules with graphs
+\begin{align*}
+ R_o&=\{([a_0],b_0),([a_1],b_0)\}, & q_o&=(1,R_o),\\
+ R_e&=\{([a_0],a_1)\}, & q_e&=(1,R_e).
+\end{align*}
+Both graphs are partial functions of the required type, and they are unequal. Set $Z^+=\{q_o,q_e\}$, $A^+=\{0,1\}$, $\rho^+=\{(0,q_o),(1,q_e)\}$, $T^+=\{b_0,b_1\}$, and
+\[
+ H=((X^+,Y^+,Z^+),a_0,A^+,\rho^+,T^+).
+\]
+The initial state is in $Y^+$, the label map is bijective, the rules are unary, and the terminal states have no successors. Let
+\[
+ B^+=\{(a_0,0,1),(a_1,0,1),(a_0,1,0)\},\qquad
+ F=\{(0,0),(1,0)\}.
+\]
+Then $h=(d,H,B^+,0,F)$ satisfies all five GBG+ clauses: the designated ordinary game exists; exactly player $0$ is distinguished; every applicable move has precisely the authorization indicated; the board has only the declared administrative move; and $F$ is the required predecessor-with-floor map on $I_1=\{0,1\}$. The history $a_0\to a_1\to b_0$ uses the board action and then the ordinary action. Its final state is terminal. Every required set is explicitly finite and can be constructed and checked in ZFC.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}, state/.style={draw,circle,minimum size=10mm,inner sep=1pt}]
+\node[state] (a) at (0,1.8) {$a_0$};
+\node[state] (aa) at (0,0) {$a_1$};
+\node[state,double] (b) at (6,1.8) {$b_0$};
+\node[state,double,dashed] (bb) at (6,0) {$b_1$};
+\draw[->] (a)--node[above]{$P_1:0$} (b);
+\draw[->] (a)--node[left]{$P_0:1$} (aa);
+\draw[->] (aa)--node[below right]{$P_1:0$} (b);
+\node[below=4mm of bb,font=\footnotesize] {unreachable};
+\end{tikzpicture}
+\par\smallskip\small Figure 1. Explicit enlarged game; double circles denote terminal states.
+\end{center}
+
+\section{Syntactic relative consistency and conservativity}
+Define three theories in separate expansions of $L_\in$ by a single fresh constant each:
+\begin{align*}
+ T_X&=\ZFC+\XYZ(c_X),\\
+ T_G&=\ZFC+\GBG(c_G),\\
+ T_+&=\ZFC+\GBG^+(c_+).
+\end{align*}
+The ZFC schemas in these presentations are the original $L_\in$ schemas. Allowing the new constants as parameters in schema instances is equivalent, by universal closure and instantiation. Consistency here means the absence of a finite first-order derivation of a contradiction in a fixed effective sound and complete classical proof calculus. The claims are metatheorems, not assertions that ZFC proves its own consistency.
+\begin{lemma}[Witness extension]\label{lem:witness}
+If $T\vdash\exists x\,\phi(x)$, for an old-language formula $\phi$, and $c$ is fresh, then $T+\phi(c)$ is conservative over $T$ for old-language sentences.
+\end{lemma}
+\begin{proof}
+Let $\sigma$ be an old-language sentence provable in $T+\phi(c)$. The deduction theorem yields $T\vdash\phi(c)\to\sigma$ (viewed in the enlarged language). Replace the fresh constant throughout a finite proof by a variable not occurring in it, renaming bound variables when necessary. Since the old axioms do not contain $c$, generalization (using the fresh variable and renaming it afterwards) yields $T\vdash\forall x(\phi(x)\to\sigma)$. Existential elimination in classical first-order logic together with $T\vdash\exists x\,\phi(x)$ gives $T\vdash\sigma$. The converse is immediate. Equivalently, every model of $T$ can be expanded by interpreting $c$ as a witness; soundness and completeness then imply the same result.
+\end{proof}
+\begin{theorem}[Relative consistency and conservativity]\label{thm:con}
+The theories $T_X,T_G,T_+$ are conservative over ZFC for $L_\in$ sentences. In particular, in the metatheory,
+\[
+ \boxed{\Con(\ZFC)\ \Longrightarrow\ \Con(T_X)\land\Con(T_G)\land\Con(T_+).}
+\]
+Each converse implication holds as well, since each expanded theory contains ZFC.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:witness} to the three existential theorems of Section 5. If any expanded theory proved a contradiction, it would prove the old-language sentence $\exists x(x\ne x)$, so conservativity would give a contradiction in ZFC. Conversely every ZFC derivation is still available in each expanded theory.
+\end{proof}
+\noindent\textbf{Scope.} The result is about the specified expansions of ZFC, not a claim that the informal original manuscript is itself a fully specified proof calculus. The separately named sovereignty-neutral interface below is not GBG+S Core 1.0. A theory consisting only of one of the displayed witness axioms in the expanded language is a subtheory of the corresponding $T$, hence inherits its relative consistency. No assertion about all optional packages follows. Existence of a single structure is different from existence of an expansion over every prescribed ordinary game; we address the latter for the passive construction next.
+
+\section{Structural passive extension: a repaired general construction}
+The source's Theorem 16.2 gives a section/projection pair. Its stated construction always adds an administrative rule $\varepsilon$ with domain restricted to states having at least one ordinary legal move. With extensional rule graphs and a bijective label map, there is a degenerate case: if the underlying game has no applicable moves anywhere and has an ordinary empty rule, the new empty rule equals its lifted graph. The bijection then fails. This does not affect Theorem~\ref{thm:plus}, whose two graphs are nonempty and distinct. The following repair preserves the desired general extension statement.
+\begin{theorem}[Passive section with guarded administrative rule]\label{thm:pass}
+Every player-indexed GBG under the present formalization has a passive minimal GBG+ extension with structural projection $U(E(d))=d$. If at least one ordinary move is applicable somewhere, include the administrative rule of the source. Otherwise omit it. Ordinary move sequences, terminal status, and ordinary ply counts are preserved under history projection. Maximal histories, taken to mean infinite paths or finite paths ending at a dead end, project to maximal histories.
+\end{theorem}
+\begin{proof}
+For an arbitrary alphabet $X$, enlarge it using disjoint tagged copies of $X$ and two new marker symbols. Encode $(s,i)$ by the finite string obtained by tagging every symbol of $s$ with $0$ and appending a unique marker for $i\in\{0,1\}$. This injective map, written $e(s,i)$, exists by finite sequence operations and Replacement. Use $Y^+=\{e(s,i):s\in Y,\ i\in 2\}$ and the lifted initial state $e(s_0,0)$. For each ordinary label $\mu$, lift the rule to the graph of the transition $e(s,i)\mapsto e(t,0)$ whenever $\operatorname{Move}(\rho,\mu,s,t)$. Lift labels by a disjoint tag, and retain ordinary authorization. Distinct original rule graphs give distinct lifted graphs: a pair of input and output distinguishing them is recovered by restricting to input bit zero and decoding. Put $T^+=\{e(s,i):s\in T, i\in 2\}$.
+
+If any ordinary move is applicable, adjoin one new disjoint label whose rule sends $e(s,0)$ to $e(s,1)$ precisely when at least one ordinary move is applicable at $s$. Its graph is nonempty and differs from every ordinary lifted graph because its outputs have bit one rather than zero. Assign its authorization exclusively to player $0$. Otherwise add no administrative rule. Distinct ordinary labels have distinct lifted rule graphs, including the possible single empty graph. Every rule is partial and unary; the authorization relation is exhaustive. The predecessor map on $I_n$ is total. All five GBG+ clauses follow.
+
+Define $U$ by returning the designated ordinary presentation $d$. Since $d$ is retained, $U(E(d))=d$ exactly. Project a history by deleting administrative moves, decoding states, and retaining ordinary labels. Every retained step is an ordinary step and terminal status is unchanged by the administrative step. No administrative step is allowed at a dead end; at most one can occur consecutively. Consequently an infinite enlarged history projects to an infinite ordinary history, and an enlarged dead end projects to an ordinary dead end. This proves maximality preservation under the stated convention. If terminal states are exactly dead ends, this is also the source's terminal-based maximality convention. Conversely, every ordinary history lifts by using only bit-zero states. The result does not assert that an arbitrary active GBG+ admits such a history projection.
+\end{proof}
+\noindent The map notation $E,U$ describes definable operations on codes, not quantification over proper classes as sets. For the finite witness in Section 5, the guarded construction includes the administrative move. The repair is explicit and changes the original construction only in the no-applicable-move case.
+
+\section{Sovereignty-neutral core: proposed constitutional interface}
+The source's Axiom 13.5 combines board legality with a heading of non-sovereignty. Its Axiom 24.2 prohibits undeclared meta-sovereignty but explicitly permits declared higher-level rules. We propose preserving the extensional lawfulness requirement while leaving the allowed powers open. This is a proposal for a future revision, not a claim that the full sovereign theory has been encoded.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small},box/.style={draw,minimum height=10mm,align=center,minimum width=48mm}]
+\node[box] (c) at (0,0) {Sovereignty-neutral core};
+\node[box] (n) at (-3.1,-2) {Ordinary board-player\\packages};
+\node[box,dashed] (s) at (3.1,-2) {Future sovereign\\constitutional packages};
+\draw[->] (c)--(n);\draw[->,dashed] (c)--(s);
+\end{tikzpicture}
+\end{center}
+\paragraph{Core-4 (proposed).} Every action of Player Zero is a legal transition under the governing constitutional system. The admissible powers of Player Zero are precisely those specified by the adopted constitutional rules. The core asserts neither that additional sovereign powers exist nor that they are prohibited. If the system distinguishes object-level and constitutional transitions, both must be explicitly typed in the encompassing transition system.
+
+\paragraph{E-2 (proposed optional replacement).} A change in a state space, rule set, authorization structure, player interface or terminal condition must be represented by a transition authorized by an already governing constitutional rule. The transition records the prior and successor configurations and its authorization. A rule does not establish its own initial authorization merely by being proposed.
+
+\paragraph{Status of the player-label operator.} Retain the exact predecessor map in the historical GBG+ predicate. A proposed neutral core may instead omit this axiom and treat the predecessor map as an optional geometry package. In a precisely specified version, delete the $F$ coordinate and clause 5; the reduct of the finite witness then proves existence of a neutral core code. Alternatively retain the field and require only a total label map. These two variants are distinct definitions; the first is the recommended candidate. Neither change by itself grants sovereign power.
+
+\begin{proposition}[Consistency of the proposed neutral core]
+Let $\operatorname{Core}(k)$ be the first-order predicate on quadruples $k=(d,H,B^+,p)$ given by clauses 1--4 of Definition~\ref{def:plus}, with clause 4 read as exhaustive transition legality. Then $\ZFC\vdash\exists k\,\operatorname{Core}(k)$. The theory $T_{\mathrm{core}}=\ZFC+\operatorname{Core}(c_{\mathrm{core}})$ for a fresh constant is conservative over ZFC and consistent relative to ZFC.
+\end{proposition}
+\begin{proof}
+Delete the $F$ coordinate from the explicit code in Theorem~\ref{thm:plus}. The remaining four clauses are unchanged. Apply Lemma~\ref{lem:witness}. This proves only the neutral minimal interface, not any later rule for constitutional evolution.
+\end{proof}
+
+\paragraph{Other optional packages.} Scheduler legality (21.1) selects ordinary enabled players; future sovereign scheduling may require a separately declared enabling transition. Verified origin (22.1) restricts trusted items to ordinary-player sources; a sovereign may be admitted as a source only under an explicit verifier and provenance contract. Certification (18.1--18.2), memory (19.1--19.2), handoff (20.1--20.2) and lawful mutation (24.1) need not be discarded simply to permit sovereignty. These are design notes, not newly adopted axioms. No optional package is silently imported into $T_+$.
+
+\section{What a later sovereign consistency proof must establish}
+A sovereign theory must specify the actual gift syntax, admission semantics, cumulative consistency, unique sovereign office, STOP rule, completed-history condition and the governing relation between object and constitutional levels. Our proposed proof obligations are as follows; their exact wording remains subject to the authoritative sovereign specification.
+\begin{enumerate}
+\item Freeze the source sovereign axioms and explicitly choose which neutral core clauses are retained, weakened or replaced. Identify $S=P_0$ and preserve uniqueness if the authoritative specification requires it.
+\item Fix the language and the semantics of gift histories, including how finite cumulative gift sets are evaluated. Distinguish a gift's mathematical consistency from authorization to issue it. Avoid a circular appeal to the target theory's own consistency.
+\item Specify STOP, including rejection of cumulatively inconsistent gifts and the distinction between zero-move histories and completed games. Exhibit a genuinely legal nonempty completed history if required. No supertasks are needed for the present finite models.
+\item Construct a model of every adopted sovereign axiom together, not merely one model per axiom. The model must witness any required nontrivial power, not evade it through a passive board if the axioms demand active sovereignty.
+\item State and prove the exact relative-consistency direction for the specified theories. In particular, $\Con(T_+)\Rightarrow\Con(T_S)$ does not follow from a vocabulary extension, an informal structural projection, or a consistency claim for a weaker surrogate.
+\end{enumerate}
+\noindent The finite witnesses above deliberately contain no gifts or sovereign-specific powers. The proposed neutral constitutional language has not been identified with the historical GBG+S manual. The formal theory of that manual is a separate task.
+
+\section{Audit and conclusion}
+\begin{center}
+\begin{tabular}{@{}p{.56\linewidth}p{.36\linewidth}@{}}
+\toprule Obligation & Status\\\midrule
+First-order definitions for minimal XYZ, GBG, GBG+ & Explicit, with stated conventions\\
+Finite witnesses with actual legal moves & Proved mathematically\\
+Relative consistency and conservativity of specified ZFC expansions & Proved mathematically\\
+General passive extension with empty-rule repair & Proved for stated formalization\\
+Optional GBG+ packages, complete historical results & Not fully formalized here\\
+Full sovereign theory, its consistency & Not established\\
+Independent proof-assistant verification & Not performed\\\bottomrule
+\end{tabular}
+\end{center}
+The main conclusion is a first-order set-theoretic foundation that has no dependency on a sovereign extension. Its consistency is relative to ZFC and its specified constant expansions are conservative. The structural passive extension is a different, stronger construction in a different sense: it works over every ordinary presentation, not just one existential witness. The sovereign-neutral interface is proposed separately, so a future change in sovereign powers does not retroactively change the minimal GBG+ result. No mathematical proof of the full GBG+S consistency claim is inferred from these results.
+
+\begin{thebibliography}{9}
+\bibitem{source} Brian Tenneson. \emph{Generalized Board Games and GBG+: A Self-Contained Formal Foundation with the Board as a Player}. September 26, 2026. Supplied manuscript, 17 pages, file \texttt{GBG\_and\_GBG\_Plus\_Formal\_Foundations\_004 (5).pdf}.
+\bibitem{amld} Brian Tenneson. \emph{AMLD 2.0---The Reflective Federation}. Bootstrap 0.1, December 5, 2026. Supplied research protocol, not a mathematical premise.
+\end{thebibliography}
+\section*{Revision record and companion result (v2)}
+The original scope is retained. The predicate for a GBG+ over a specified ordinary game can be used in a nested conservative extension: in $T_G$, take $g=c_G$, choose one ordinary player and authorize that player for every applicable move, use $H=g$, add board-player $0$ without permitted moves, and take $F(0)=F(1)=0$. This witnesses the existential extension over $c_G$ itself; Lemma~\ref{lem:witness} applies with $c_G$ as an old-language parameter. This short construction is independent of the stronger history-preserving passive section above. The December 6 companion articles define a different, restricted gift protocol called GBG+S Core 1.0, and give a conservative-extension argument for that particular protocol. The present article does not claim an unrestricted sovereign consistency theorem, an emergence result, or identity between that Core and the sovereignty-neutral four-clause interface in Section 8. Internal re-review is not independent formal verification.
+\end{document}

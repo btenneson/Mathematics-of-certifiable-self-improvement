@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tabularx,array,tikz,hyperref,fancyhdr,microtype}
+\usetikzlibrary{arrows.meta,positioning}
+\hypersetup{hidelinks,pdftitle={Beyond Sovereignty},pdfauthor={Brian Tenneson; AI-assisted mathematical exposition}}
+\pagestyle{fancy}\fancyhf{}\lhead{Beyond Sovereignty}\rhead{Research edition 001v2}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{definition}[theorem]{Definition}\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\GBG}{\mathrm{GBG}}\newcommand{\Sov}{\mathrm{GBG{+}S}}\newcommand{\Bank}{\mathsf{BANK}}\newcommand{\bits}{\{0,1\}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Beyond Sovereignty}\par\vspace{5pt}
+{\large Architectural Advancement and Mathematical Inhabitation\\in Generalized Board Games}\par\vspace{10pt}
+Brian Tenneson\par
+{\small Research direction and originating ideas; AI-assisted mathematical development and exposition: ChatGPT (AMLD 2.0 research protocol)}\par
+6 December 2026 --- Research edition 001v2
+\end{center}
+\begin{abstract}
+We separate the mathematical capacity to modify an operational architecture from the constitutional office of sovereign. A fixed generalized board game (GBG) can represent versioned, revisable operational rules, including a certificate-gated installation of new capabilities by an ordinary participant. We prove a trace-preserving representation theorem for declared transition systems, a finite-table corollary, and an invariant theorem for protected architectural change. An explicit finite inhabitant learns an initially inaccessible bit after a lawful sensor installation, reconstructs a pointed two-coordinate realm, and executes a nonidentity tagged transport preserving its restricted certificates. The example requires neither a sovereign office nor a pre-supplied completed realm description; it does require a supplied candidate library, sensor interface, checker and tag map. A dependency analysis of Level IV Parallels, reflective self-awareness, the Shadow of Reality, the Omnicartographer, the Cartographic Professor, the Creative Sovereign and the Ontonaut distinguishes host-neutral mathematics from genuinely sovereign realization obligations. The results are conventional written arguments, not independent proof-kernel certificates. No physical multiverse claim, unrestricted sovereign consistency proof or general autonomous discovery theorem is made.
+\end{abstract}
+\section{The question behind sovereignty}
+The sovereign research program gives a distinguished office the ability to acquire powers through lawful gifts. But does a mathematical inhabitant need to hold that office to acquire or exercise a new operational capability? In particular, can an Ontonaut learn to see more of its mathematical world without becoming Player Zero?
+
+The question is about necessity, not whether sovereignty is philosophically interesting. We distinguish three assertions: a mathematical operation exists; an ordinary inhabitant can execute it within a specified host; the full sovereign manual licenses a particular gift history realizing it. None of these assertions automatically implies the other two. Our aim is to construct an ordinary GBG witness and preserve the stronger questions as separate research obligations.
+
+The original GBG axioms concern complete states, the bijection of canonical move labels with partial unary rules, and a distinguished initial state \cite{gbg}. They do not require a sovereign. A rule that changes the \emph{stored representation} of an operational rule table need not change the fixed transition system that interprets that representation. This is the central distinction of this article.
+
+\newpage
+\section{The two levels of a revisable mathematical inhabitant}
+\begin{definition}[Complete configuration]
+Let $I$ be a nonempty set of ordinary participant identifiers. A complete configuration $x$ contains the operational state $s$, a versioned architecture $R$, a knowledge ledger $K$, and the other information needed to determine legal effects, including authorization and history if applicable. A fixed external contract $V$ specifies the admissibility and certificate checks. The ambient set $X$ consists of such configurations, and $x_0\in X$ is its distinguished initial configuration.
+\end{definition}
+The complete mathematical state need not be visible to any participant. An observation map $o_i:X\to O_i$ specifies what participant $i$ can actually see. A policy for $i$ may depend only on its permitted observations, private registers and authenticated history. We distinguish the fixed ambient transition relation from the currently enabled local instruction set.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[>=Latex, every node/.style={font=\small},box/.style={draw,rounded corners=2pt,minimum width=10.7cm,minimum height=1.15cm,align=center}]
+\node[box] (a) {Ordinary inhabitant: configuration $(s,R,K)$\\Observe, compute, propose a revision};
+\node[box,below=12mm of a] (b) {Fixed external gate $V$\\Authorization, sound certificate, retained commitments};
+\node[box,below=12mm of b] (c) {Revised configuration $(s',R',K')$\\New local operations; unchanged external contract};
+\draw[->,thick] (a)--node[right]{proposal and evidence}(b);
+\draw[->,thick] (b)--node[right]{accept}(c);
+\draw[->] (b.west) -- ++(-0.65,0) |- node[pos=.2,left]{reject} (a.west);
+\draw[dashed,rounded corners] ([xshift=-1.0cm,yshift=0.5cm]a.north west) rectangle ([xshift=.5cm,yshift=-.5cm]c.south east);
+\end{tikzpicture}
+\caption{The rule set used by the inhabitant is data inside an unchanged host. Verification does not confer sovereign office. Rejection can be recorded without changing the active architecture.}
+\end{figure}
+
+\begin{definition}[Declared labelled host]
+A host is $(X,x_0,E)$, where $E\subseteq X\times I\times L\times X$ for a set of action labels $L$. Each tuple $(x,i,\ell,y)$ denotes an authorized atomic event. If an action has multiple possible outcomes, these are separate events, not an assertion that the participant can choose the outcome. An optional cost map $w:E\to\mathbb R_{\ge0}$ assigns a charge to each event.
+\end{definition}
+A verified upgrade is a declared event in this relation, not a license to add arbitrary edges to $E$. The architecture may contain programs for proposing future operations, but the interpreter and verification contract still govern execution. An effective host requires additional algorithmic properties; set-theoretic existence alone is insufficient.
+
+\newpage
+\section{A representation theorem without sovereign office}
+\begin{theorem}[Labelled trace representation]\label{thm:rep}
+Every set-sized declared labelled host with a distinguished initial configuration has a GBG representation with an external event decoding map. Every finite original legal history lifts uniquely to a represented legal history beginning at the represented initial state, and every represented legal history projects to an original legal history. Participant labels and event costs are preserved by decoding. No sovereign office is required.
+\end{theorem}
+\begin{proof}
+Let $H$ be the set of finite composable event histories starting at $x_0$, including the empty history $\epsilon$. Write $t(h)$ for the terminal configuration of $h$, with $t(\epsilon)=x_0$. This is a set by separation from $E^{<\omega}$. Choose an alphabet containing a distinct symbol for every $h\in H$, together with a nonempty dummy symbol if needed. Encode $h$ as the single-symbol string $[h]$; its decoded complete configuration is $t(h)$ together with its history.
+
+For every $h\in H$ and event $e=(t(h),i,\ell,y)\in E$, declare the partial unary function
+\[
+ r_{h,e}:\{[h]\}\longrightarrow \{[h^\frown e]\},\qquad
+ r_{h,e}([h])=[h^\frown e].
+\]
+Two such rules with different domains differ as functions. With the same domain, different events give different extended histories and hence different ranges. Thus the canonical labels $(h,e)$ are in bijection with the declared functions. No other moves are legal. The distinguished start is $[\epsilon]$. The complete-state, move-rule and distinguished-start axioms hold. Induction on history length proves the two trace directions, with the next rule uniquely fixed by $h$ and $e$. Decoding assigns actor $i$, original action $\ell$, and cost $w(e)$ to the step. Cost sums therefore agree whenever a cost map is supplied.
+\end{proof}
+This history lift is needed when distinct authorized events have the same source and destination. Without it, two singleton-domain rules could be the same partial function and violate the canonical-label bijection. The representation is structural; it does not turn an adversarial branch into a controlled action. If a policy is transported, it must use only the decoded permitted information, not the full GBG state code. An arbitrary alphabet is allowed by the original XYZ specification. For countably coded hosts, a finite alphabet and standard injective integer encoding suffice. The construction need not be computable for an arbitrary set-sized $E$.
+
+\begin{corollary}[Finite operational models]
+A finite host (finite event set and finite configuration set) with a finite horizon has a finite history-lift GBG representation. An arbitrary finite host admits a finite-state event-faithful representation by retaining the most recent event as a state coordinate (and using a separate initial marker), with no imposed horizon.
+\end{corollary}
+\begin{proof}
+For a finite horizon, the set of histories is finite. In the second construction, use states $(x,e_{\rm last})$ with $e_{\rm last}$ ending at $x$, plus $(x_0,\bot)$. A step labelled $e=(x,i,\ell,y)$ leads to $(y,e)$. At a fixed source, distinct events give distinct targets; singleton-domain functions again give the required bijection. Starting at the marked initial state, the sequence of decoded events is exactly a legal original history. Unlike the first construction, the complete previous history is not stored in the state. Any contract requiring unbounded immutable records must retain the history lift or use a separate ledger.
+\end{proof}
+
+\newpage
+\section{Certified architectural advancement}
+\begin{definition}[Protected revision contract]
+A revision proposal is a candidate architecture $R'$ and evidence $d$. A fixed gate $V(x,R',d)$ authorizes installation only if the declared checks succeed. An installation transition changes the active version and records the event; it may not silently change the assessment question, prior certified records or the external verifier. A rejected proposal may be logged without changing the active version.
+\end{definition}
+Fix a semantic invariant $J(x)$ expressing the required properties of a configuration. For example, $J$ may require that every entry of $K$ is true in its declared scope, and that prior entries are not overwritten. Such a requirement needs an actual semantic interpretation, not merely a flag in the program.
+
+\begin{theorem}[Protected finite advancement]\label{thm:inv}
+Suppose $J(x_0)$ holds. Suppose every ordinary action preserves $J$, and every authorized revision event whose source satisfies $J$ preserves $J$ under the fixed gate. Then every reachable configuration satisfies $J$. If the legal successor operations, including revision, rejection, logging and any environmental response supplied to the execution, are effectively realizable on the chosen coded domain, a given finite sequence of those event choices can be executed effectively. This does not imply that a participant can choose an environmental outcome or discover a successful history. These claims hold without a sovereign.
+\end{theorem}
+\begin{proof}
+Induction on the number of events proves preservation. The base is the hypothesis; each next event (including rejection and logging) is either an ordinary event or an authorized revision, and the respective premise gives the induction step. For effectiveness, a finite succession of the specified effective procedures is effective (for a partial procedure, restrict the claim to completed terminating calls). Apply Theorem~\ref{thm:rep} to obtain the GBG representation.
+\end{proof}
+This theorem does not prove the soundness of an arbitrary verifier. In the finite example below, soundness is established directly. In a general proof system it must be supplied by a proof of the verification contract. Changes to local deductive rules may demand a consequence-preservation theorem, an interpretation, or a new explicitly scoped theory. One cannot infer preservation merely from a successful installation.
+
+\begin{proposition}[An information barrier]
+Let two candidate realms require different correct answers to a fixed question. Assume the ordinary participant has the same initial accessible information in both, and for each common observation history and permitted action, the next observable response and authorization are the same in both realms. Then no deterministic observation-based policy can return the correct answer on both. A randomized policy cannot be correct with probability one on both under the corresponding common observation law.
+\end{proposition}
+\begin{proof}
+Inductively the deterministic policy has the same action and observation history in the two realms. If it halts, its output is identical, so at least one answer is wrong. For randomized policies couple the internal randomness and observations identically under the common law. The output distribution is the same, and cannot assign probability one to two distinct answers.
+\end{proof}
+A revision that genuinely enlarges the observation interface can invalidate the common-law hypothesis; a revision merely relabelling the same observations cannot. This explains why an Ontonaut may need a new sensor rather than sovereignty. It also identifies a limitation: a host that supplies no distinguishing information cannot be made informative merely by renaming or reprogramming its ordinary participant.
+
+\newpage
+\section{An ordinary inhabitant learns and navigates a realm}
+We now construct a finite, deliberately restricted example. The inhabitant is not initially given the actual realm code. It has access to a finite candidate library, a fixed admission gate, and a predeclared way to activate a second sensor. There is no sovereign, no board-player and no gift-index protocol. The mathematical observer defining the model knows the realm; the inhabitant does not.
+
+For each $b=(b_1,b_2)\in\bits^2$, let $\mathcal R_b$ have domain $\{1,2\}$, two named constants $c_1,c_2$, and a unary predicate $B$ with $B(c_i)$ true exactly when $b_i=1$. Its distinguished point is $c_1$. The four realms are pairwise nonisomorphic because the constants are fixed. A complete code for a pointed realm in this fixed template is $(b_1,b_2,1)$. This reconstructs the declared two-coordinate structure, not the entire host that executes the program.
+
+The complete state contains a fixed hidden parameter $b$ and a finite phase counter; the inhabitant's accessible registers are $(v,t_1,t_2,K,\lambda)$, where $v\in\{0,1\}$ is the sensor version, $t_i\in\{*,0,1\}$ are authenticated observations, $K$ is an append-only list of scoped facts, and $\lambda$ is a representation tag (initially $0$). The symbol $*$ means unobserved. Initially $v=0$, $t_1=t_2=*$, $K$ is empty and the phase is the first-read phase. The six operations below occur in the listed order, exactly once each; after Tag the fixture halts. The code/tag and certificate fields are uniquely determined by the transcript, so the reachable host is finite. The checker is a declared host procedure, not information accessible to the ordinary participant beyond its specified results. The ordinary participant can read coordinate 1 but cannot read coordinate 2. The fixed host always includes the following operations, with their indicated guards.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}lX X@{}}\toprule
+Operation & Guard & Effect \\\midrule
+Read 1 & $t_1=*$ & Store authenticated $b_1$ in $t_1$.\\
+Propose $d_0$ & After first read, before installation & Candidate retains the old sensor mask; reject as redundant.\\
+Propose $d_1$ & After $d_0$ rejection, $v=0$ & Install version 1 if the gate verifies the allowed mask extension.\\
+Read 2 & $v=1$, $t_2=*$ & Store authenticated $b_2$ in $t_2$.\\
+Certify & Both observations present & Append the two signed bit facts and pointed code if the receipt agrees with authenticated observations.\\
+Tag & Certified, $\lambda=0$ & Enter tagged representation $\lambda=1$ via the fixed map.\\
+\bottomrule\end{tabularx}
+\end{center}
+For clarity, proposal guards include an ordinary phase counter recording the listed order; the host updates it on each event. Candidate descriptors are the two masks $d_0=\{1\}$ and $d_1=\{1,2\}$. The checker tests that the old read permission is retained, the new mask is exactly $\{1,2\}$, the fixed identity and checker are unchanged, and the installation changes only the mask, version and phase/record. This is a finite, explicitly decidable check of the declared installation. It does not check an arbitrary synthesized sensor. The read operations already have their authenticated native semantics in the host; installation enables Read 2 but does not invent its semantics.
+
+The certification gate accepts a candidate pair $(a_1,a_2)$ and distinguished index 1 only when $t_i=a_i$ for both coordinates and both transcripts came from the authorized native read rules. The tag map is $f(c_i)=(1,i)$ from the original domain to a disjoint tagged copy; the predicate and named constants are transported by $f$. Tagged records refer to the original receipt and $f$, not to a fabricated new observation. All recorded facts are versioned by representation.
+
+\newpage
+\subsection{The finite witness and its limits}
+\begin{theorem}[Sovereignty-free sensor advancement and transport]\label{thm:example}
+In the preceding host, one ordinary observation-based policy succeeds on all four possible realms. It acquires the correct pointed realm code at the fifth event and completes the tagged transport at the sixth (including one rejected proposal), and preserves the truth of its restricted certificate facts. Before the upgrade, coordinate 2 is not uniformly identifiable from the allowed reads. No sovereign office is required.
+\end{theorem}
+\begin{proof}
+Use the uniform policy Read 1, propose $d_0$, propose $d_1$, Read 2, Certify using $(t_1,t_2,1)$, Tag. The rejected $d_0$ is redundant; $d_1$ passes the finite gate, since it is exactly the permitted extension and makes Read 2 available. Native reads return $b_i$ by definition, so $t_i=b_i$ when certification occurs. The certification equality test accepts the unique correct pair. The named coordinates, bit predicate and distinguished point determine $\mathcal R_b$ up to pointed isomorphism; hence the receipt is sound in this finite model. The bijection $f$ preserves each constant and the bit predicate. Each positive or negative bit fact and the distinguished point therefore transfers truthfully to the tagged copy. The tag changes the domain representation and is not the identity map. Earlier accepted records are unchanged. Without Read 2, the two choices $(b_1,0)$ and $(b_1,1)$ agree on all available read observations, so the information barrier applies to uniform identification of the second bit using those reads. The finite host has a fixed initial configuration for each $b$, and Theorem~\ref{thm:rep} gives its GBG representation; the policy is the same in all four hosts.
+\end{proof}
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[>=Latex,node distance=8mm, every node/.style={font=\small},block/.style={draw,rounded corners=2pt,align=center,minimum width=6.3cm,minimum height=.85cm}]
+\node[block](a){Unknown realm $(b_1,b_2)$\\Read 1: $(b_1,*)$};
+\node[block,below=of a](b){Try $d_0$: no new capability\\Reject; old architecture preserved};
+\node[block,below=of b](c){Try $d_1$: checked sensor extension\\Read 2: $(b_1,b_2)$};
+\node[block,below=of c](d){Certify pointed realm code\\Append authenticated facts};
+\node[block,below=of d](e){Transport by $c_i\mapsto(1,i)$\\Tagged representation};
+\foreach \x/\y in {a/b,b/c,c/d,d/e}{\draw[->,thick](\x)--(\y);}
+\end{tikzpicture}
+\caption{A finite ordinary-participant witness. Discovery of the actual bits is native; discovery of the sensor design and tag map is not claimed.}
+\end{figure}
+This is an example of architectural acquisition, not the full Ontonaut Emergence Conjecture. The two-bit description is not claimed to be nontrivially compressed, the tagged realm is isomorphic rather than a new nonisomorphic universe, and the participant is not shown to be an ATP or to learn or teach a general discovery method. These restrictions are material. They prevent the witness from being mistaken for the stronger Level IV or Ontonaut results.
+
+\newpage
+\section{Re-examining the existing research corpus}
+The following is a dependency analysis of named passages and statements, not a wholesale verification of the source proofs. The original hypotheses are not altered. In particular, the revised edition of \emph{Theory of Level IV Parallels} explicitly separates its fixed finite native graphs from the unproved legal sovereign history (Section 14.1) \cite{level}. Its Theorem 8.1 is a finite reflective-inhabitation result under a given sensor and checker contract; Conjecture 18.1 requires integrated reflective education, genuine ATP-hood, held-out transfer and full sovereign admission. The representation theorem can host the former graph, but does not settle the latter.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+Source & Host-neutral or conditional mathematical content & Sovereign or stronger obligation \\\midrule
+Level IV Parallels, v2 \cite{level} & Finite native reflective model (Thm. 8.1); observation and certificate conditions. & Conj. 18.1: full admitted education and ATP transfer.\\
+Formal Self-Awareness, v2 \cite{self} & Observation-fiber obstruction (4.1), categorical compression (7.1), address results (8.1--8.2). & Conj. 11.2: integrated attainment in GBG+S; lawful proof horizons require their own hypotheses.\\
+Shadow of Reality, v2 \cite{shadow} & Tagged transformations, proof transport, restricted stage-indexed witness. & Conj. 10.1: native sovereign shadow admission; original singleton-atom construction is scoped.\\
+Omnicartographer \cite{omni} & Typed BANK, proof horizons, route and handoff mathematics; abstract ATP architecture. & Any added claim about sovereign realization needs a separate interpretation.\\
+Cartographic Professor, v2 \cite{prof} & Proof terrain and learning/certification contracts. & The source explicitly does not realize all GBG+S obligations.\\
+Creative Sovereign, v2 \cite{creative} & Revision graphs, operational macro separation, information and effective-model barriers. & Conj. 7.1: lawful reciprocal oracle emergence under GBG+S; a graph alone is insufficient.\\
+Ontonaut synthesis \cite{onto} & Conditional joint identifiability, compositional reachability and costed route results. & Native ATP acquisition, genuinely new atlas discovery, transferable education and full host admission.\\\bottomrule\end{tabularx}
+\end{center}
+
+The common pattern is that a result about a specified graph, structure, observation map or verification contract can often be stated without a sovereign symbol. A stronger theorem asserting that a native inhabitant acquires that very graph or contract may still require substantial constructive work. The source papers frequently make this distinction themselves. No inference is made that every paper mentioning GBG+S is already independent of it.
+
+\newpage
+\section{A method for transferring a theorem, not just a graph}
+\begin{definition}[Host-neutral dependency certificate]
+For a source theorem $A$, specify (i) its exact statement and proof premises; (ii) the operational objects actually used by those premises; (iii) a GBG realization of those objects; (iv) an interpretation preserving their meanings, authorization, observations, costs and certificate semantics wherever used; and (v) the proof that the interpreted premises hold. Record whether the conclusion is unchanged, restricted, conditional or unresolved.
+\end{definition}
+\begin{proposition}[Conditional transfer principle]
+Suppose a source argument proves $P$ from premises $H_1,\ldots,H_m$ in a fixed mathematical background, and suppose its nonlogical terminology is interpreted in a specified ordinary GBG model. If the interpretation preserves each inference and each interpreted premise is established, then the interpreted conclusion follows in that model's mathematical description. If the interpreted premises are merely assumed, the transfer is conditional.
+\end{proposition}
+\begin{proof}
+Translate the finite derivation line by line. A premise translates to an established assumption or theorem; each inference translates to a valid inference by hypothesis. Induction on the derivation yields the interpreted conclusion.\end{proof}
+This is a sufficient method, not a claim that a translation exists for every source. In particular, properties expressed using the distinguished sovereign office, actual admission under the original grammar, or changes outside a fixed effective interpreter cannot be removed by the trace representation theorem alone.
+
+\section{Four roles and a new research question}
+An \emph{architect} proposes or executes permitted changes to an operational architecture. A \emph{professor} teaches a transferable capability under a stated learning and verification contract. An \emph{Ontonaut} is an inhabitant whose research task involves authenticated self-location and certified navigation of a specified ensemble of mathematical realities. A \emph{sovereign} holds a distinguished constitutional office. These roles may overlap, but their definitions should not identify them by fiat.
+
+\begin{conjecture}[Ordinary-GBG Ontonaut attainment]\label{conj:onto}
+There exists an effectively presented ordinary GBG host, with no distinguished sovereign, and a finite family of pointed mathematical realms containing initially non-oracular ATPs, such that an ATP acquires through finite permitted education and architectural advancement a certified, nontrivially compressed description of its own realm and a typed atlas containing a nonisomorphic realm. It discovers and executes a nontrivial certificate-preserving bridge under a fixed sound verification contract, and transfers a reusable discovery method to another admissible ATP on held-out instances. The complete descriptions, bridge and held-out answers are not supplied to the learner at initialization.
+\end{conjecture}
+The finite example in Theorem~\ref{thm:example} discharges only a small subset of these obligations. In particular it supplies its template, sensor candidates and transport map. The conjecture needs a precise reference class for non-oracular status, a fixed compression baseline and charged decoder, a definition of certificate preservation for nonisomorphic structures, a specification of the available discovery operations, and an explicit teaching test. Any negative result must preserve those definitions rather than replace the conjecture with a weaker one.
+
+\newpage
+\section{Foundational consequences and research priorities}
+All constructions in this article are set-theoretic. The ordinary GBG named in the September foundation can be constructed from two states and a single partial unary rule. For the precise ZFC-based witness-constant formalization of ordinary GBG used in the foundational update \cite{core}, the additional names for our explicitly constructed finite host and its GBG representation can be introduced by conservative witness extensions. This is an ordinary manuscript-level application of fresh-constant elimination: a witness whose existence is already provable cannot add an old-language theorem. No unrestricted GBG+S consistency premise is needed for the explicit construction. This is not a proof that the original sovereign program is unnecessary, nor a formal checker receipt for the previous Core article.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{.39\textwidth}X@{}}\toprule
+Claim & Status in this article \\\midrule
+Labelled declared host represented in GBG & Written proof (Thm. \ref{thm:rep}); no effectiveness or unrestricted realizability claim.\\
+Protected finite advancement & Conditional invariant theorem (Thm. \ref{thm:inv}); requires actual sound transition contract.\\
+Finite sensor acquisition and tagged transport & Explicit restricted construction (Thm. \ref{thm:example}).\\
+All earlier sovereign research transfers & Not established; theorem-by-theorem dependency analysis required.\\
+Ordinary-GBG Ontonaut attainment & Open Conj. \ref{conj:onto}.\\
+Full unrestricted GBG+S consistency & Outside scope.\\
+Independent proof-kernel certification & Not performed.\\\bottomrule\end{tabularx}
+\end{center}
+
+The first research priority is to translate the actual finite graph of Level IV Parallels Theorem 8.1 into an ordinary GBG using the labelled trace construction, retaining every observation and receipt hypothesis. The second is to realize a meaningful internal architecture revision without a sovereign: replace the supplied sensor library by a restricted, enumerated program language with an explicit checker and charged search. The third is to establish a nonisomorphic bridge preserving a specified fragment of statements rather than assuming all truth transfers across different structures. The fourth is to test educational transfer independently of any assumption of oraclehood, using held-out worlds and an immutable assessment contract.
+
+\textbf{Conclusion.} The existence of sovereignty is not necessary for the structural representation of revisable operational systems. Nor is it necessary for the particular finite advancement and navigation witness constructed here. The stronger claims of the existing program, especially native discovery of capabilities and full sovereign realization, remain distinct mathematical questions. We propose an ordinary-GBG research route in parallel with the sovereign program, leaving the earlier publications as they stand. The Ontonaut may be an architect, professor or sovereign, but need not be defined as any of those merely to begin its mathematical journey.
+
+\section*{Provenance and verification}
+The cited source versions were consulted for their stated scopes and dependency boundaries. This note adds conventional written proofs and a new explicit restricted model; it does not independently verify the source corpus or claim external priority. AMLD 2.0 is used as an AI-assisted research protocol, not an independently executing federation. No source document or website has been modified. No proof-kernel verification or autonomous discovery experiment was performed for this article.
+\newpage
+\begin{thebibliography}{10}
+\bibitem{gbg} B. Tenneson, \emph{Generalized Board Games and GBG+: A Self-Contained Formal Foundation with the Board as a Player}, 26 September 2026, especially Axioms 5.2--5.4 and the XYZ definition. Research manuscript, file \texttt{GBG\_and\_GBG\_Plus\_Formal\_Foundations\_004}.
+\bibitem{core} B. Tenneson (research direction), ChatGPT (AI-assisted drafting), \emph{A Foundational Update to Sovereign Logic: GBG+S Core 1.0, Relative Consistency, and the Status of Earlier Research}, 6 December 2026, Sections 3--6. Research manuscript.
+\bibitem{level} B. Tenneson, \emph{Theory of Level IV Parallels}, v2, December 2026, especially Chapter 8, Section 14.1, and Conjecture 18.1. Consulted file \texttt{Theory\_of\_Level\_IV\_Parallels(1)v2(2).pdf}.
+\bibitem{self} B. Tenneson, \emph{Formal Self-Awareness and Parallel Universes in Mathematical Reality: Reflective Theories of Everything, Certified Self-Discovery, and the Geometry of the Metaworld}, 4 December 2026, research edition 001v2, Theorems 4.1, 7.1, 8.1--8.2, Conjecture 11.2.
+\bibitem{shadow} B. Tenneson, \emph{The Shadow of Reality: A Duality Theory of Level IV Parallels}, 5 December 2026, research edition 001v2, Sections 8--10.
+\bibitem{omni} B. Tenneson, \emph{AMLDs as Cartographers, Pioneers, and Omnicartographers}, Post-Audit Consolidated Synthesis 004, 16 September 2026. Consulted PDF \texttt{AMLD\_Omnicartographer\_Post\_Audit\_Consolidated\_Synthesis\_004 (3)(1).pdf}.
+\bibitem{prof} B. Tenneson, \emph{The Cartographic Professor}, research edition 001v2, December 2026, especially the host and verification qualifications.
+\bibitem{creative} B. Tenneson, \emph{The Creative Sovereign}, research edition 001v2, December 2026, especially the conditional interpretation of revision edges and Conjecture 7.1.
+\bibitem{onto} B. Tenneson (research direction), ChatGPT (AI-assisted synthesis), \emph{The Ontonaut: A Theory of Certified Navigation through Mathematical Realities}, nine-island multiarticle and research expedition, edition 001, 5 December 2026, synthesis sections on architectural change, transport and open conjectures.
+\end{thebibliography}
+\section*{Revision record (v2)}
+Internal Atlas review made the finiteness hypothesis for the event set explicit, restricted effectiveness to supplied legal event choices with effective responses, specified the empty initial ledger and finite phase guards, and separated the fifth-event certification from the sixth-event transport. Trace representation does not establish forceability, information access, a meaningful internal change without an interpreter, or a transfer of every older theorem. All four bit cases were rechecked against the fixed guards; the example does not establish ATP-hood, compression or autonomous sensor discovery. No sovereign axiom or historical article is modified. No independent proof-kernel receipt is claimed.
+\end{document}

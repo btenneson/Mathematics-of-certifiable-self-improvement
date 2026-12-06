@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,tabularx,array,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\ZFC}{\mathrm{ZFC}}
+\newcommand{\GBG}{T_{\mathrm{GBG}}}
+\newcommand{\Core}{T_{\mathrm{Core}}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\title{A Foundational Update to Sovereign Logic\\[4pt]\large GBG+S Core 1.0, Relative Consistency, and the Status of Earlier Research}
+\author{Research note prepared for Brian Tenneson\\\small AI-assisted mathematical drafting: ChatGPT}
+\date{December 6, 2026 --- revision v2}
+\begin{document}
+\maketitle
+\begin{abstract}
+We introduce GBG+S Core 1.0 as a restricted, separately named foundation for sovereign-game research. It preserves the dormant-game construction, unique sovereign, composite gifts, cumulative consistency, rejection-based STOP, and finite completed histories. It restricts installed operational structures to finite game tables and supplemental logical commitments to finite propositional theories. A syntactic relative-consistency argument over a ZFC-based formalization of GBG is given using elimination of a fresh witness constant. The relationship between the Core and earlier sovereign research is stated without retroactively altering any prior manuscript. The result concerns the specified Core, not the unrestricted GBG+S program; independent machine verification remains outstanding.
+\end{abstract}
+
+\section{Purpose and scope}
+The original sovereign-game research program investigates powers acquired through finite composite gifts, including changes to rules, permission structures, and more general logical and architectural interfaces. The expanded braid of November 21 explicitly identifies the unrestricted relative-consistency transfer as open \cite{braid}. The newer Core construction \cite{core} instead fixes a narrowly specified, constructible universe of sovereign games. This note documents that change and makes its logical consequences explicit.
+
+The Core is intended as a usable foundational option, not a claim that all original sovereign capabilities have been recovered. Existing articles retain their original definitions, statements, hypotheses and proof obligations. A paper that explicitly assumes the original GBG+S must not be silently reinterpreted as a paper about the Core. Future work can cite this note and the Core construction, with any additional required hypotheses stated separately.
+
+\section{The new foundational route}
+GBG is used in the sense of the three structural axioms in the September 26 foundation \cite{gbg}: rule-complete states, a bijection between canonical legal move labels and partial unary rules, and a distinguished start state. The Core need not first promote an ordinary GBG+ board-player to sovereignty. Instead a unique sovereign label $0$ is part of the target game table by definition. The external constructor is a different transition system from the motionless internal game.
+\begin{center}
+\setlength{\fboxsep}{10pt}
+\fbox{\begin{minipage}{0.84\linewidth}\centering
+\textbf{Foundational route for Core 1.0}\\[9pt]
+$\boxed{\ZFC}\quad\longrightarrow\quad\boxed{\GBG}\quad\longrightarrow\quad\boxed{\Core}$\\[9pt]
+The arrows denote extensions of the specified deductive theories.\\
+GBG+ need not be an intermediate step.\\[4pt]
+The target game still contains its unique sovereign, $S=P_0$.
+\end{minipage}}
+\end{center}
+\section{What has changed}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabularx}{\linewidth}{@{}p{0.22\linewidth}XX@{}}
+\toprule
+Feature & Earlier sovereign research \cite{braid} & Core 1.0 \cite{core} \\
+\midrule
+Sovereign & Unique distinguished board-player; candidate powers studied via typed contracts. & Distinguished player $0$ of each table. \\
+Operational space & General XYZ structures and typed changes; finite constructions treated as particular cases. & Each installed table is finite; sizes are unbounded across the universe. \\
+Atom supply & Typed supply, finite or infinite; grammar and contracts are parameters. & Countably infinite supply, one installation atom per finite table. \\
+Gift composition & Finite expressions with exactly $n$ distinct atoms; may include branches or subprograms. & Finite words of table installations, with exactly $n$ distinct atoms and finite supplemental commitments. \\
+Logical commitments & Cumulative first-order theories in a fixed external logic; evidence and consistency distinguished. & Finite propositional commitments, with decidable satisfiability. Structural table checks are separate. \\
+Nonredundancy & Externally specified observation in a typed contract. & Change in the set of authorized state-to-state edges. \\
+STOP & Rejection of a proved inconsistent proposal or established exhaustion; unresolved cases not conflated with either. & Rejection of an unsatisfiable proposal. No exhaustion rule is included; redundancy does not stop or advance acquisition. \\
+Completion & Actual legal move required; zero-move STOP is not completion. & Same distinction, explicitly enforced by the completion guard. \\
+Constitution & Broader candidate operations investigated; no verified general realization of every power. & Fixed protocol definitions; only operational table data and commitments change. \\
+\bottomrule
+\end{tabularx}
+
+These changes are substantive. In particular, the Core's table installation is an external acquisition event, not a move made by the initially motionless sovereign. A change of authorization table is representable; an internal, sovereign-controlled delegation or revocation mechanism requires a separate explicit realization. Merely naming an original atom does not establish that its full contract is implemented by a Core atom. The fixed label $0$ does not on its own supply a general theory of identity across architectural change.
+
+\section{The Core construction}
+Let $\mathcal B$ consist of all canonically coded finite game tables $B=(X,P,R,\mathrm{Auth},x_0)$, where $X=\{0,\ldots,k-1\}$, $k\geq1$, $P=\{0,\ldots,n-1\}$, $n\geq2$, $R$ is a finite set of distinct nonempty-domain partial unary functions on $X$, and $\mathrm{Auth}(x,r)$ is a nonempty set of players whenever $r$ applies at $x$. The initial state belongs to $X$. Let $\mathcal A=\{a_B:B\in\mathcal B\}$ be the installation atoms. This is countably infinite, since the tables are finitely coded and there are tables of arbitrarily large finite size.
+
+At index $j+1$ a candidate is a finite word $w$ over $\mathcal A$ with $|\operatorname{supp}(w)|=j+1$, paired with a finite set $\Delta$ of propositional formulas. Write $B_w$ for the last installed table, and let $\Gamma$ be the previously admitted commitments. Define
+\[
+O(B)=\{(x,p,r(x)):x\in\operatorname{dom}(r),\ r\in R,\ p\in\mathrm{Auth}(x,r)\}.
+\]
+A candidate is rejected with STOP if $\Gamma\cup\Delta$ is unsatisfiable. Otherwise it is redundant if $O(B_w)=O(B)$; if not redundant it is admitted, retaining $B_w$ and $\Gamma\cup\Delta$ and incrementing $j$. Records are append-only. The external protocol permits activation after STOP, authorized gameplay in the retained table, and completion only after actual gameplay. The full transition clauses and phase distinctions are those of \cite{core}, not new axioms introduced by this note.
+
+The initial table has one state, two players and no rules. To exhibit a completion, admit a one-atom gift installing $0\xrightarrow{S}1$ with empty commitments; then reject a two-distinct-atom candidate with commitments $\{q,\neg q\}$. Activate the retained table, execute its sovereign move, and complete. This is a finite, nontrivial execution. Induction on the event record establishes satisfiability of retained propositional commitments. The universe of finite histories exists by separation from finite sequences of codes; its external transitions are GBG rules by the singleton-domain partial function construction in \cite{core}. This is distinct from claiming that an arbitrary first-order theory of operational behavior is consistent merely because a supplemental propositional gate passes.
+
+\section{Syntactic relative consistency}
+\begin{lemma}[Fresh witness elimination]\label{lem:witness}
+Let $T$ be a classical first-order theory and $\varphi(x)$ a formula in its language with at most $x$ free. If $T\vdash\exists x\,\varphi(x)$ and $c$ is a fresh constant, then $T'=T\cup\{\varphi(c)\}$ is conservative over $T$ for original-language sentences. In particular, $\Con(T)\Rightarrow\Con(T')$.
+\end{lemma}
+\begin{proof}
+Suppose $T'\vdash\theta$ for an original-language sentence $\theta$. By deduction, $T\vdash\varphi(c)\to\theta$ in the expanded language. Rename bound variables as needed and replace $c$ uniformly by a fresh variable $z$ in the finite derivation. Since $c$ occurs in neither $T$ nor $\theta$, the resulting derivation yields $T\vdash\varphi(z)\to\theta$. Universal generalization gives $T\vdash\forall z(\varphi(z)\to\theta)$. Together with the assumed existential theorem, first-order logic gives $T\vdash\theta$. In particular take $\theta$ to be a fixed contradiction in the original language.
+\end{proof}
+
+\begin{theorem}[Specified foundational chain]
+Let $G(g)$ be the set-theoretic specification of a GBG satisfying the three structural axioms. Define $\GBG=\ZFC\cup\{G(g_*)\}$ for a fresh constant $g_*$. Let $\Psi(u)$ be the Core specification of \cite{core}, with fixed set-theoretic coding and a nonempty completed-history set, and define $\Core=\GBG\cup\{\Psi(U)\}$ for a further fresh constant $U$. Then, for these definitions,
+\[
+\boxed{\Con(\ZFC)\iff\Con(\GBG)\iff\Con(\Core).}
+\]
+Both successive extensions are conservative over their respective base theories for original-language sentences. Here $G$ may be taken to be the explicit GBG predicate of \cite{zfc}, with its declared terminal-status convention.
+\end{theorem}
+\begin{proof}
+A two-state GBG with a single move $0\mapsto1$, distinguished start $0$ and terminal state $1$ is a finite set-theoretic witness to $G$. Encode the two complete states by distinct finite strings, and use a canonical label for the singleton rule. These data exist in ZFC, which therefore proves $\exists g\,G(g)$. Apply Lemma~\ref{lem:witness} to the first extension.
+
+For the second extension, the construction of \cite{core} specifies the set of finite tables, atoms, candidates, configurations, event relation, reachable histories, phase-specific relations and completed histories by membership conditions over fixed coded domains. Propositional truth is a recursion on finite parse trees. Separation and replacement give these sets and relations; the explicit completion above gives nonemptiness. With these definitional abbreviations, the manuscript-level existential argument gives $\ZFC\vdash\exists u\,\Psi(u)$. Thus $\GBG\vdash\exists u\,\Psi(u)$, and Lemma~\ref{lem:witness} applies again. Each reverse consistency implication follows because every predecessor axiom is retained. No completeness theorem or assertion of unconditional consistency of ZFC is required.
+\end{proof}
+The transfer lemma is syntactic; the existential arguments are ordinary mathematical derivations presented at manuscript level. The formula abbreviations and corresponding ZFC derivations have not yet been expanded and accepted by an independent formal proof checker. The theorem is not a certificate of a formal derivation that has not been produced.
+
+
+\subsection{The route with minimal GBG+ retained}
+Let $P_+(v,g)$ be the minimal GBG+ predicate over the designated ordinary game $g$, using the five historical clauses (and the coding of \cite{zfc}). For any $g$ satisfying $G$, choose a single ordinary player, authorize that player for every applicable rule of $g$, use $g$ itself as the enlarged GBG, add distinguished board-player $0$ with no authorized moves, and set $F(0)=F(1)=0$. The authorization relations exist by Separation; every applicable move has a nonempty authorization set. Board legality is vacuous, and the underlying game is precisely $g$. Hence $\ZFC\vdash\forall g(G(g)\to\exists v P_+(v,g))$. This is a passive existence witness; it is not a claim of sovereign emergence.
+
+Define $T_+=\GBG+P_+(v_*,g_*)$ with fresh $v_*$, where the plus sign denotes adjoining an axiom. Lemma~\ref{lem:witness} shows conservativity over $\GBG$. Define $T_{\mathrm{Core}}^+=T_++\Psi(U)$; the ZFC existential theorem for $\Psi$ gives conservativity over $T_+$. Since $\Core\subseteq T_{\mathrm{Core}}^+$ and both contain $\GBG$, we obtain
+\[
+\Con(\ZFC)\iff\Con(\GBG)\iff\Con(T_+)\iff\Con(\Core)\iff\Con(T_{\mathrm{Core}}^+).
+\]
+The separate single-constant GBG+ theory of \cite{zfc} is also equiconsistent by its independent finite witness. The named ordinary game and the named Core universe need not be the same game; this chain establishes deductive compatibility, not an embedding of all sovereign behavior into every ordinary board. No Core axiom is changed.
+
+\section{How to use this update with existing papers}
+This note does not revise, replace or automatically revalidate earlier publications. In particular, the following dependency policy separates results from their assumptions.
+\begin{enumerate}
+\item Results proved in ZFC or ordinary GBG without a sovereign assumption do not require the Core consistency result.
+\item A result using the sovereign protocol can be restated over Core 1.0 if its actual definitions and hypotheses are interpreted in the Core and its proof remains valid. This must be established for the result in question.
+\item Results needing stronger capabilities (e.g., general first-order gift commitments, specific mobility or verifier contracts, internal educational control, or infinite operational structures) remain results under their original stated hypotheses. Their availability over Core requires additional constructions or separately stated assumptions.
+\end{enumerate}
+The existence of the Core is not itself a proof of the compatibility of a stronger collection of gifts. In particular, changing the logical commitments from propositional formulas to general first-order sentences removes the finite truth-table decision procedure; such a change requires a new specification and relative-consistency argument, rather than an informal substitution.
+
+For new papers a precise foundation statement is: ``We work over GBG+S Core 1.0 as defined in \cite{core}, with the following additional hypotheses explicitly stated. The Core has a manuscript-level relative-consistency argument over ZFC-based GBG; no independent machine certification or transfer of unrestricted sovereign powers is assumed.''
+
+\section{Verification and research status}
+The accompanying saved execution log \cite{log} reports 119,901 passing assertions across 28 categories on a bounded sample, including 10,885 reachable configurations and the five-event completed witness. These numbers describe the recorded test, not an exhaustive enumeration or a ZFC proof-checker receipt. The logical argument above is separate from those tests. The present note does not rerun them.
+
+\textbf{Conclusion.} Core 1.0 provides a precisely scoped candidate foundation with a manuscript-level syntactic relative-consistency argument. The unrestricted GBG+S problem and the dependency status of unexamined earlier results remain open. The appropriate next step is to formalize and independently check the existential constructions, and to prove stronger extension or interpretation results only where required. No existing article or website has been changed by this note.
+
+\begin{thebibliography}{9}\small
+\bibitem{gbg} B. Tenneson, \emph{Generalized Board Games and GBG+: A Self-Contained Formal Foundation with the Board as a Player}, September 26, 2026, especially Axioms 5.2--5.4.
+\bibitem{braid} DATA MIND (ChatGPT), research director B. Tenneson, \emph{From the Boring Game to the Last Gift: A Dependency-Governed Braid of Sovereign Gifts}, November 21, 2026, expanded ATLAS-audited revision v2, especially the gift grammar and stopping protocol. Internal AI audit, not independent certification.
+\bibitem{core} \emph{GBG+S Core 1.0: A Relative-Consistency Construction over GBG}, research working manuscript, December 6, 2026, revision v2; companion Core construction with explicit membership clauses.
+\bibitem{zfc} B. Tenneson, \emph{From ZFC to Sovereignty: First-Order Foundations and Relative Consistency of Generalized Board Games}, draft 001v2, December 6, 2026.
+\bibitem{log} \emph{GBG+S Core 1.0 executable structural check}, saved Python script and execution log, December 6, 2026, \texttt{GBG\_S\_Core\_1\_0\_check\_log.txt}.
+\end{thebibliography}
+\section*{Revision record (v2)}
+Internal review retained the original scope and proof lemma, specified the underlying GBG predicate, and added the optional minimal GBG+ intermediate route. Earlier research remains unchanged. The existential derivations are manuscript-level; independent formal certification and a full original-GBG+S interpretation remain outstanding.
+\end{document}

@@ -1,0 +1,188 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\GBG}{T_{\mathrm{GBG}}}
+\newcommand{\Core}{T_{\mathrm{Core}}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sat}{\operatorname{Sat}}
+\title{GBG+S Core 1.0\\\large A Relative-Consistency Construction over GBG}
+\author{Research working manuscript}
+\date{December 6, 2026 --- revision v2}
+\begin{document}
+\maketitle
+\begin{abstract}
+A restricted sovereign gift protocol is defined using finite game tables, finite propositional commitments, and an immutable history. Its universe and a nontrivial completed execution are constructed in ZFC. For any formalization of GBG extending ZFC, the explicitly defined Core theory is a conservative extension and hence relatively consistent. This is a new restricted theory, not an interpretation of the unrestricted GBG+S manuscript. The argument is manuscript-level and has not been independently machine-checked.
+\end{abstract}
+
+\section{Statement and foundational convention}
+Let $\GBG$ be a first-order formalization of generalized board games over ZFC, in a language extending the language of set theory. In particular, $\GBG$ contains ZFC. The underlying GBG requirements are rule-complete states, a bijection between canonical legal move labels and partial unary rules, and a distinguished initial state. The theorem is conditional on this foundational convention; it does not identify an informal class of games with a deductive theory.
+
+\begin{theorem}[Relative consistency and conservativity]\label{thm:main}
+Let $\Core$ denote the theory obtained by adjoining to $\GBG$ a fresh constant for the Core 1.0 structure specified in Sections 2--7. Then
+\[
+\boxed{\Con(\GBG)\ \Longrightarrow\ \Con(\Core).}
+\]
+Moreover, $\Core$ is conservative over $\GBG$ for sentences in the original language. In particular, the same construction gives relative consistency over ZFC, and over any ZFC-based formalization of GBG+.
+\end{theorem}
+
+\section{Finite game tables and atoms}
+A finite game table is a tuple
+\[
+ B=(X,P,R,\operatorname{Auth},x_0),
+\]
+where $X=\{0,\ldots,k-1\}$ for $k\geq1$, $P=\{0,\ldots,n-1\}$ for $n\geq2$, $R$ is a finite set of distinct partial unary functions $X\rightharpoonup X$ with nonempty domains, and $x_0\in X$. The authorization function assigns a nonempty subset of $P$ to each pair $(x,r)$ with $x\in\operatorname{dom}(r)$; it is defined only on such pairs. Player $0$ is the unique designated sovereign label of the table. This is an office convention, not a theorem about persistence of a particular agent identity across tables. Other labels are ordinary player labels. A legal execution of $r$ by $p$ at $x$ requires $p\in\operatorname{Auth}(x,r)$.
+
+Each state represents a complete state of its table, with the table held fixed for that game. Use each rule itself as its canonical move label. Encode the states as distinct finite strings. This yields the stated GBG transition structure. The rule set may be empty.
+
+Let $\mathcal B$ be the set of all such tables, represented by canonical finite codes. For example, finite sets of natural-number tuples may be coded by sorted finite lists, and all tuples by a fixed injective natural-number coding. There are at most countably many tables and at least one for every positive $k$ (choose two players and an empty rule set). Thus $|\mathcal B|=\aleph_0$.
+
+For every table $B\in\mathcal B$, let $a_B$ be the atom with code $B$, interpreted as installation of the table $B$ as the next retained activated-game specification. Let $\mathcal A=\{a_B:B\in\mathcal B\}$. The atom set is countably infinite. Installations preserve the designated sovereign label $0$; changes in the ordinary roster are changes to the encoded table. No atom changes the definition of the protocol itself.
+
+\section{Composite gifts and cumulative commitments}
+Fix propositional variables $q_i$ indexed by $i\in\mathbb N$, with finite formulas built using negation and conjunction (other Boolean connectives are abbreviations). A candidate at acquisition index $j+1$ is a pair
+\[
+ g=(w,\Delta),\qquad w\in\mathcal A^{<\omega},\quad
+ |\supp(w)|=j+1,
+\]
+where $\Delta$ is a finite set of propositional formulas. Here $j$ counts admitted gifts; a redundant proposal does not increment $j$. The support of $w$ is its set of distinct atoms. The candidate word is recorded as data. On admission its ordered installation descriptors are retained in the event record, and its final table, denoted $B_w$, becomes the retained table. Rejected or redundant proposals never install even an intermediate table. These installations are part of an acquisition event, not internal moves of the dormant game.
+
+For a table $B$, define its observable legal capability set by
+\[
+ O(B)=\{(x,p,r(x)):\ r\in R,\ x\in\operatorname{dom}(r),\
+ p\in\operatorname{Auth}(x,r)\}.
+\]
+This is a deliberately specified observation of authorized state-to-state edges; it does not distinguish all possible rule identities or architectures.
+
+For a finite set $\Gamma$ of formulas let $V(\Gamma)$ be the finite set of variables appearing in it. Define
+\[
+ \Sat(\Gamma)\iff\exists v:V(\Gamma)\to\{0,1\}\quad
+ \forall\varphi\in\Gamma\; v\models\varphi,
+\]
+using the ordinary recursive Boolean truth definition. Thus even if the global variable supply is infinite, each test uses only finitely many variables. The initial commitments are empty. At retained table $B$ with commitments $\Gamma$, a well-formed candidate is handled in this order:
+\begin{enumerate}
+\item If $\neg\Sat(\Gamma\cup\Delta)$, reject the candidate and STOP, preserving $B$, $\Gamma$, and $j$.
+\item Otherwise, if $O(B_w)=O(B)$, record redundancy and retain the existing stage.
+\item Otherwise admit, replacing $B$ by $B_w$, setting $\Gamma$ to $\Gamma\cup\Delta$, and increasing $j$ by one.
+\end{enumerate}
+All tests are decidable. Consistency here means satisfiability of the specified propositional commitments. The structural well-formedness of tables is checked separately; these propositions are supplemental commitments, not an arbitrary first-order axiomatization of all the operational semantics.
+
+\begin{lemma}[Cumulative consistency]
+Every reachable retained stage has satisfiable cumulative commitments.
+\end{lemma}
+\begin{proof}
+The initial empty set is satisfiable. Each admission explicitly tests satisfiability of the union before retaining it. Every other event leaves the commitments unchanged. Induction on the finite event history proves the claim.
+\end{proof}
+
+\section{The protocol universe}
+The dormant initial table $D$ has $X=\{0\}$, $P=\{0,1\}$, $R=\varnothing$, empty authorization, and $x_0=0$. The acquisition protocol is an external constructor of the activated game. It is not an internal move of $D$.
+
+A configuration is a tuple
+\[
+ c=(B,\Gamma,j,\sigma,x,H),
+\]
+where $B$ is the retained table, $\Gamma$ the finite commitments, $j$ the number of admitted gifts, $\sigma$ one of acquisition, stopped, play, or complete, $x$ is a current state of $B$ during play or completion and a fixed null marker otherwise, and $H$ is the finite event record. The initial configuration is $(D,\varnothing,0,\mathrm{acquisition},\mathrm{null},\langle\rangle)$.
+
+The complete transition definition is as follows. Each successor appends exactly one event, including its candidate or move data and outcome; all fields not explicitly modified are retained.
+\begin{itemize}
+\item In acquisition, propose any well-formed candidate, and apply the three cases in Section 3. Rejection for inconsistency changes the phase to stopped. An admission or redundancy leaves the phase acquisition.
+\item In the stopped phase, activation changes the phase to play and sets $x=x_0$ of the retained table.
+\item In play, an authorized rule execution $(p,r)$ requires $r\in R$, $x\in\operatorname{dom}(r)$ and $p\in\operatorname{Auth}(x,r)$, and changes $x$ to $r(x)$ and appends a gameplay event. It does not modify the table or commitments.
+\item In play, completion is permitted only if the record contains a gameplay event. Completion changes the phase to complete, which has no successors.
+\end{itemize}
+No STOP due to failure to find a gift is stipulated. In particular, rejection at the first acquisition can leave a game with no moves; such a history cannot be completed. All events and configurations have finite codes. Write $E(c,e,c')$ for the relation defined by these clauses, including the append condition. Let $\mathcal H$ be all finite configuration sequences beginning at the initial configuration and satisfying $E$ at each step for some event. The history field determines the appended event. Let $Y$ be the set of their last configurations. These sets exist by separation and replacement applied to the sets of finite sequences of codes. Admission, STOP, activation, execution, and completion are the corresponding restrictions of $E$ to reachable configurations.
+
+Every transition preserves old event records as prefixes; every represented execution record is finite. Infinite paths may exist, but are not completed executions. The universe can include arbitrarily long possible histories without any completed infinite execution.
+
+\begin{lemma}[GBG representation]
+The external construction protocol is representable as a GBG. Every retained activated game is also representable as a GBG.
+\end{lemma}
+\begin{proof}
+The assertion for a retained table follows from Section 2. For the external protocol, encode $Y$ injectively by finite strings. For every reachable successor pair $(c,c')$, define the singleton-domain rule $r_{c,c'}:\{c\}\to\{c'\}$ by $r_{c,c'}(c)=c'$. Distinct pairs yield distinct functions. Use the pairs as canonical move labels. The encoded configurations are complete, the correspondence between labels and rules is bijective, and the initial configuration is distinguished. Hence the three GBG requirements hold. The external constructor is distinct from the initially motionless internal game.
+\end{proof}
+
+\section{A nontrivial completed execution}
+Choose $a=a_B$ where $B$ has two states, two players, initial state $0$, and the single rule $r(0)=1$ authorized solely to player $0$. Choose another atom $b$ (for example, a table with three states and no rules). Propose $g_1=((a),\varnothing)$. Its support has cardinality one; its commitments are satisfiable and its legal edge set is nonempty, unlike that of $D$. Hence admit it. Next propose $g_2=((a,b),\{q_0,\neg q_0\})$. Its support has cardinality two and its commitments are unsatisfiable. Reject it, STOP, and retain $B$. Activate $B$ and execute $0\xrightarrow{S}1$. Completion is now legal. This history is finite and contains a genuine internal move.
+
+\begin{center}
+\setlength{\fboxsep}{8pt}
+\fbox{\begin{minipage}{0.76\linewidth}\centering
+Dormant game: no internal moves\\[2pt] $\downarrow$\\[2pt]
+Admit first gift: install $0\xrightarrow{S}1$\\[2pt] $\downarrow$\\[2pt]
+Reject second gift: $q_0\land\neg q_0$; STOP\\[2pt] $\downarrow$\\[2pt]
+Activate retained game, execute legal move, complete
+\end{minipage}}
+\end{center}
+
+\section{The twelve Core requirements}
+\begin{center}\small
+\begin{tabular}{@{}p{0.42\linewidth}p{0.51\linewidth}@{}}
+\toprule Requirement & Witness or invariant \\ \midrule
+A1. At least two players & Each table has $n\geq2$.\\
+A2. Unique sovereign & Fixed distinguished label $0$.\\
+A3. Initially motionless & The internal dormant table $D$.\\
+A4. Partial unary rules & Table definition and GBG representation lemma.\\
+A5. Infinite atom supply & Countably infinite $\mathcal A$.\\
+A6. Exact gift support & Cardinality $j+1$ at acquisition index $j+1$.\\
+A7. Cumulative consistency & Satisfiability invariant for propositional commitments.\\
+A8. Rejection and STOP & Inconsistent proposal preserves the retained stage.\\
+A9. Actual movement & Completion guard and explicit witness.\\
+A10. Immutable history & Each transition appends an event.\\
+A11. No supertasks & Finite represented execution histories.\\
+A12. Fixed constitution & Installations replace table data, not protocol definitions.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Definition of the Core theory and proof of Theorem \ref{thm:main}}
+The letter $T$ denotes a deductive theory. The subscript Core refers to GBG+S Core 1.0. It is not another name for the unrestricted GBG+S theory.
+
+Let $\Psi(U)$ abbreviate the first-order set-theoretic formula specifying the ordered tuple of the sets and relations constructed above: the finite table and atom sets, candidate set, initial configuration, reachable histories and configurations, event relation, its phase-specific restrictions, and the completed-history subset. Include the assertion that the completed-history subset is nonempty. This is a formula specification by definitional abbreviations: finite tuple coding, finite sequence membership, the recursively defined propositional truth predicate on finite parse trees, and the explicit event clauses are all expressible in the language of set theory. No truth predicate for arbitrary set theory is used. Fix the coding conventions once. The domains of all these objects are specified, not just their behavior on the displayed example.
+
+ZFC proves existence by Sections 2--4 and the explicit completion in Section 5. The following membership clauses make the existential construction auditable. 
+\paragraph{Explicit defining clauses.} Use natural-number codes for finite tuples, sequences and finite sets (ordered increasingly for sets), with the pairing $\langle a,b\rangle=2^a(2b+1)-1$. Encode the empty list by $0$ and a cons cell by $1+\langle a,\ell\rangle$ (head $a$, tail code $\ell$); the tail code is strictly smaller than the cons code. Use distinct fixed natural-number tags as heads for the finitely many syntactic constructors, and the stated tuple field orders. A finite table code is recognized by checking its decoded tuple, finite function graphs, domains, authorization and start conditions in Section 2. Formula codes are finite trees with tags for variables, negation and conjunction; Boolean evaluation is defined by the existence of a finite bottom-up evaluation labelling of that tree. It is unique by induction on tree size. Thus the predicates below are first-order arithmetic predicates interpreted on $\omega$ in ZFC, or equivalently first-order set-theoretic predicates with the indicated definitional abbreviations. No truth predicate for ZFC is involved.
+
+Write $\mathrm{Table}(b)$ for the finite check just described, $\mathrm{Atom}(a,b)$ for the canonical atom constructor, $\mathrm{Cand}(g,j)$ for the Section 3 finite word and commitment check at index $j+1$, $\mathrm{Cfg}(c)$ for the typed tuple of Section 4, and $\mathrm{Step}(c,e,d)$ for the disjunction of the four phase clauses there (with the three mutually exclusive acquisition outcomes). Each disjunct requires $\mathrm{Cfg}(c)$ and $\mathrm{Cfg}(d)$, includes the source guard, the complete successor tuple, and $H_d=H_c{}^\frown\langle e\rangle$; unmentioned coordinates are equal. Define $\mathrm{Hist}(h)$ by
+\[
+\begin{split}
+&h\text{ is a finite sequence of configuration codes},\quad |h|\ge1,\quad h(0)=c_0,\\
+&\forall i<|h|-1\ \exists e\ \mathrm{Step}(h(i),e,h(i+1)).
+\end{split}
+\]
+Let $\mathrm{Reach}(c)$ mean $\exists h(\mathrm{Hist}(h)\land c=h(|h|-1))$. The tuple $U$ has exactly the components listed above, with membership clauses:
+\begin{align*}
+b\in\mathcal B&\leftrightarrow\mathrm{Table}(b),\\
+a\in\mathcal A&\leftrightarrow\exists b(\mathrm{Table}(b)\land\mathrm{Atom}(a,b)),\\
+(j,g)\in\mathcal G&\leftrightarrow j\in\omega\land\mathrm{Cand}(g,j),\\
+h\in\mathcal H&\leftrightarrow\mathrm{Hist}(h),\qquad c\in Y\leftrightarrow\mathrm{Reach}(c),\\
+(c,e,d)\in E_Y&\leftrightarrow\mathrm{Reach}(c)\land\mathrm{Step}(c,e,d),\\
+h\in\mathcal H_{\rm complete}&\leftrightarrow\mathrm{Hist}(h)\land\sigma(h(|h|-1))=\mathrm{complete}.
+\end{align*}
+The event restrictions use membership in $E_Y$ and the event's outcome tag (admission, STOP, activation, gameplay, completion). Include the fixed $c_0$ and $\mathcal H_{\rm complete}\ne\varnothing$. All biconditionals quantify over the entire relevant code domain and exclude noncodes. This is a finite conjunction, not a schema quantified over arbitrary formulas. Primitive-recursive finite-code checks and the displayed first-order quantifiers are expressible in set theory using finite computation sequences. Separation on $\omega$ and its finite products produces the components, Replacement assembles the tuple, and the five-event witness supplies the final nonemptiness clause. The history witness for each successor is obtained by appending that successor, so $E_Y$ has reachable targets. This argument establishes existence of the specified coded universe, not truth of an unspecified theory of gifts.
+
+Uniqueness follows from extensionality because each set and relation is specified by its membership condition over the fixed coded domains. Therefore
+\[
+ \mathrm{ZFC}\vdash\exists!u\,\Psi(u).
+\]
+In the language of $\GBG$ augmented by a fresh constant symbol $U$, define
+\[
+ \boxed{\Core=\GBG\cup\{\Psi(U)\}.}
+\]
+Equivalently, the new named components may be introduced by explicit definitions from $U$. This is the precise theory meant in Theorem \ref{thm:main}.
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Let $\theta$ be any sentence in the language of $\GBG$ provable in $\Core$. By the deduction theorem, $\GBG\vdash\Psi(U)\to\theta$ in the enlarged language. Replace $U$ throughout the finite proof with a variable fresh for that proof, first renaming bound variables to avoid capture. Since $U$ is absent from the old axioms and $\theta$, generalization gives $\GBG\vdash\forall u(\Psi(u)\to\theta)$. The existential theorem proved above belongs to $\GBG$, which contains ZFC. First-order logic therefore gives $\GBG\vdash\theta$. Taking $\theta$ to be the old-language contradiction $\exists x(x\ne x)$ proves relative consistency. The same argument works over ZFC or any ZFC-based GBG+ theory with a fresh name for this universe. These are syntactic metatheorems, not a derivation of ZFC's own consistency.
+\end{proof}
+
+\section{Scope and verification status}
+The new Core theory restricts operational tables to finite structures and cumulative commitments to propositional formulas. Its external protocol allows an infinite candidate universe, but each executed history is finite. Arbitrary sovereign axiom rewrites, unrestricted logical commitments, and universal realization of every intended sovereign power are not axioms. It does not assert that all previously proposed atoms or all earlier research theorems are realizable in Core 1.0. Application to a prior manuscript requires a dependency and interpretation check.
+
+This is a manuscript-level relative-consistency argument, with the first-order specification given by definitional abbreviations rather than a fully expanded machine-checked formula. No independent Lean, Metamath, or other proof-checker certificate is claimed. The construction clarifies the external acquisition/internal gameplay distinction and includes the current gameplay state explicitly. It does not modify any earlier manuscript or publication.
+\section*{Revision record (v2)}
+Internal Atlas review: clarified atomic proposal versus admission, distinguished an office label from persistent identity, made execution guards explicit, and expanded the first-order membership specification. Replaced the semantic transfer proof by a syntactic elimination proof (the original semantic proof remains valid). Rechecked the five-event witness and the finite-history invariants. No claim of general first-order gift consistency, autonomous atom discovery, unrestricted host admission, or external proof-kernel certification is made. The Core 1.0 transition relation itself is unchanged; the coding and proof presentation have been made explicit.
+\end{document}
