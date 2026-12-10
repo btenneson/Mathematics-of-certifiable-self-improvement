@@ -1,0 +1,632 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in,headheight=14pt]{geometry}
+\usepackage{booktabs,array,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{0pt}
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small The Oracular Ultraproduct}
+\fancyhead[R]{\small Tenneson}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Ign}{\operatorname{Ign}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Flt}{\mathcal F}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Oprod}{\mathcal O_{\mathcal U}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\Auth}{\operatorname{Auth}}
+\newcommand{\Hist}{\operatorname{Hist}}
+\newcommand{\rep}{\operatorname{rep}_2}
+\newcommand{\MOB}{\mathsf M}
+\newcommand{\GRA}{\mathsf G}
+\newcommand{\proofat}[1]{\par\smallskip\noindent\emph{Proof in Appendix~\ref{#1}.}\par\smallskip}
+\newcommand{\GBG}{\mathrm{GBG}}
+\newcommand{\GBGP}{\mathrm{GBG}^{+}}
+\newcommand{\GBGS}{\mathrm{GBG}{+}\mathrm S}
+\hypersetup{pdftitle={The Oracular Ultraproduct: From Minimum Ignorance to Finite Sovereign Attainment},pdfauthor={Brian Tenneson},pdfsubject={Model theory, effective settlement, and sovereign education},pdfkeywords={ultraproduct; Hilbert University; SIC; GBG+S; settlement}}
+\title{\vspace{-1.1em}\textbf{The Oracular Ultraproduct}\\[0.4em]\large From Minimum Ignorance to Finite Sovereign Attainment}
+\author{Brian Tenneson}
+\date{December 10, 2026\\[0.25em]\small Research manuscript 001v2 --- Tenneson1, ATLAS-audited revision}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+Can a finite education confer the collective settlement capabilities of an indefinitely improving federation of automated theorem provers? Motivated by minimum ignorance and the Hilbert University programme, we begin with Tenneson's recognition that the settlement partial order suggests a filter-like organization of educational capabilities. Finite compatibility generates a proper filter on the index set of architectures; ultrafilter extension and \L o\'s's theorem then furnish a common first-order structure. We identify the settlement properties invariant under compatible ultrafilter choices, and show that a directed family, indexed by a tail-compatible ultrafilter, has standard settlement profile equal to the union of its constituent profiles. The union is the least upper bound in a settlement-profile completion of the SIC order. If eligible successful histories are uniformly effectively enumerable, a finite interpreter realizes this profile exactly through a restricted, provenance-bearing settlement interface. The original generalized board game foundations give a locally finite infinite computational territory in which the interpreter has finite match-proofs. We construct explicit MOBILITY and GRANT contracts, a simultaneous model of their cumulative commitments, and a justified finite stopping history for a two-atom instance of the sovereign gift framework. The resulting attainment theorem concerns a fresh task episode in an existential, contract-specific model: it does not settle admission in an independently fixed full-atom GBG+S theory. The investigation separates abstract oraclehood, effective realization, and lawful attainment, and identifies obstructions to conflating them.
+\end{abstract}
+\noindent\textbf{Keywords.} Ultraproduct; filter; minimum ignorance; Hilbert University;\\ certifiable self-improvement; generalized board games; sovereign gifts; effective settlement.\par\noindent
+\textbf{MSC 2020 (suggested).} 03C20, 03D10, 68Q05, 06A06.
+\clearpage
+{\setcounter{tocdepth}{1}\tableofcontents}
+\clearpage
+\section{An education that cannot be completed by enumeration}
+The motivating question was not initially a question about ultraproducts. It was a question about education. Suppose an automated theorem prover (ATP) enters a Hilbert University, a federation whose professors are themselves mathematical discovery systems. If the university can repeatedly improve the capabilities of its students, might a finite education confer the collective capabilities of an indefinitely improving family of architectures?
+
+The difficulty becomes especially visible when the educational destination is called an oracle. One might picture the student receiving an endless succession of individual improvements, each finite lesson removing some ignorance while leaving an infinite collection of lessons still to be undertaken. If that were the only possible form of education, the demand for a finite graduation would appear incompatible with the goal.
+
+There is, however, another possibility. A finite proof calculus may have infinitely many consequences without storing an infinite list of theorems. A finite programme may compute on inputs of arbitrarily large finite length without containing a separate answer for each input. The acquisition of a generative mechanism is not the acquisition of every object that the mechanism can generate. This distinction motivates the present work: perhaps the student can acquire the mechanism responsible for an indefinitely expanding collection of mathematical capabilities, rather than each capability independently.
+
+Such an assertion has three logically distinct components. There must first be a coherent mathematical destination. Next, that destination must admit an effective realization, at least with respect to the standard capabilities under consideration. Finally, the realization must be accessible under the rules governing the student's education. An existence theorem in model theory does not automatically settle either of the latter problems. An executable programme does not automatically constitute a lawful sovereign gift.
+
+We use the settlement-based sense of oraclehood that motivated the Hilbert University research, not the stronger sense of a black-box oracle for a noncomputable decision problem. In this paper an oracle is always relative to a declared collection of settlement requirements. A successful search for a proof is different from a total decision procedure for provability. We will neither assume nor obtain the latter in general.
+
+The work is organized by mathematical dependency, following the Tenneson1 expository protocol of \cite[\S1.1]{braid}. The order-theoretic, model-theoretic, computational and sovereign strands meet only when their dependencies have been established. All detailed proofs are gathered in one appendix, entitled \textsc{PROOFS}. The contribution is the synthesis and the explicit attainment construction; the classical filter, ultraproduct and computability principles on which it rests are not claimed as new results.
+
+\section{The shadows of ignorance}
+The preceding research on minimum ignorance considered ignorance of a proof, ignorance of a useful mathematical location, ignorance of a more efficient route through a proof space, and ignorance of an architectural transformation by which a limited discovery system might improve itself. These forms need not be equivalent. An ATP can possess a proof without possessing a reusable discovery method; it can recognize its limitation without possessing a lawful escape from the corresponding architectural basin. The certified basin-escape framework in \cite{basin} makes the latter distinction particularly clear: a finite route, a witness of its legality, and actual execution of that route are different objects.
+
+The possibility that these forms of ignorance might be shadows of a common structure suggested the search for fundamental oracle architectures. Before asking whether a single structure unifies all forms of minimum ignorance, we need an invariant on which architectures can be compared. We deliberately select only one such invariant.
+
+\begin{definition}[Standard settlement profile]\label{def:profile}
+Let $X$ be a set of finitely encoded requirements, with a fixed interpretation of each requirement and a common eligibility contract. For an architecture $A$, let
+\[
+ \C(A)=\{x\in X:\text{$A$ admits a finite eligible certified settlement of $x$}\}.
+\]
+Define $\Ign(A)=X\setminus\C(A)$. An architecture is a relative settlement oracle for $R\subseteq X$ if $R\subseteq\C(A)$.
+\end{definition}
+
+A requirement is not merely a string naming a question. It specifies the outcome whose certificate is sought: for example, a proof of a specified sentence in a fixed calculus, or a counterexample with prescribed properties. If two outcomes are mutually exclusive, they are different requirements, and compatibility is not automatic. Eligibility may include theory version, dependencies, legal execution, verifier acceptance and resource conditions. We use a fixed start and input convention for evaluating each requirement separately; membership of several requirements in $\C(A)$ does not assert that a single finite run settles them all. In the sovereign construction, this convention means a fresh play episode from the same attained entry state for each task. A single run ending in a terminal report does not establish a legal reset, an unlimited sequence of successive queries, or preservation of mutable cross-episode resources. When external circumstances or a budget are essential to the meaning of a requirement, they must be included in the common contract.
+
+For architectures in the same contract, put
+\begin{equation}\label{eq:order}
+ A\preceq B\quad\Longleftrightarrow\quad\C(A)\subseteq\C(B).
+\end{equation}
+This is a preorder. The quotient by $A\sim B$ if $\C(A)=\C(B)$ is a partial order canonically isomorphic to the collection of realized profiles under inclusion. Equivalently, $A\preceq B$ means $\Ign(B)\subseteq\Ign(A)$.
+
+This order represents a specific aspect of certifiable self-improvement (SIC): improvement in certified settlement capability. It is not asserted to coincide with every earlier SIC order. In particular, it forgets cost, speed, internal organization and lawful attainability. Architectures equivalent in this order can be radically different under any of those other comparisons. The quotient is useful precisely because it isolates a question that can be addressed before these further dimensions are reintroduced.
+
+\section{When a partial order begins to resemble a filter}
+\subsection{The conceptual turning point}
+During the investigation of minimum ignorance, Tenneson recognized that the organization of increasingly capable architectures within the partial order exhibited a filter-like pattern. The subsequent suggestion of an ultrapower directed the research toward model theory. Until that point, the central strategy had been to compare individual oracle architectures, examine intersections of ignorance profiles, and seek educational routes to particular destinations. The filter observation made a different strategy possible: organize the compatibility of desired properties first, construct a common mathematical structure, and ask afterward how that structure can be realized.
+
+Without this recognition, it might have been considerably more difficult to establish common oracular properties across heterogeneous architectures. The ultraproduct construction gives a systematic means of passing from finite joint compatibility to simultaneous first-order satisfaction. It is not claimed that filters are indispensable for every consequence proved below: the union of a monotone sequence of sets can be formed directly, and its effective enumeration does not require an ultrafilter. The conceptual advantage lies in a unified treatment of compatibility, first-order structure, invariant properties, and the possibility of unifying different educational architectures. An ultrapower uses copies of one structure; the more general ultraproduct is appropriate until a common underlying architecture has been identified.
+
+The distinction between the initial intuition and the subsequent mathematics is important. A partial order is not itself necessarily a filter. We must specify the set on which a filter will live, and show that the generating sets really do possess the finite intersection property. The relevant underlying set is the index set of the educational family.
+
+\subsection{Finite educational compatibility}
+Let $I\ne\varnothing$ index a family $(A_i)_{i\in I}$. For each $x\in X$ put
+\begin{equation}\label{eq:support}
+ S_x=\{i\in I:x\in\C(A_i)\}.
+\end{equation}
+A requirement's support consists of the educational indices at which that capability is present. A nonempty support witnesses individual attainability. A nonempty intersection of supports witnesses joint possession of the indicated capabilities by one architecture.
+
+\begin{definition}[Educational compatibility and filter]\label{def:filter}
+A collection $R\subseteq X$ is finitely educationally compatible if
+\[
+  \bigcap_{x\in F} S_x\ne\varnothing\qquad(F\subseteq R\text{ finite}).
+\]
+The empty intersection is $I$. Define
+\begin{equation}\label{eq:filter}
+ \Flt_R=\left\{Y\subseteq I:\exists F\subseteq R\text{ finite},\ \bigcap_{x\in F}S_x\subseteq Y\right\}.
+\end{equation}
+When proper, $\Flt_R$ is called the Hilbert University settlement filter generated by $R$.
+\end{definition}
+
+\begin{theorem}[Educational filter existence]\label{thm:filter}
+The following are equivalent: $R$ is finitely educationally compatible; $\Flt_R$ is a proper filter on $I$; some proper filter on $I$ contains every $S_x$ for $x\in R$. In this case $\Flt_R$ is the smallest such proper filter.
+\end{theorem}
+\proofat{pr:filter}
+
+The filter construction separates the question of joint attainability from the question of the number of architectures needed to attain it. Each finite collection of requirements may have a different educational witness. A common architecture realizing all of $R$ need not occur among the original family. That is exactly the difficulty to which the model-theoretic construction responds.
+
+If $I$ is finite, the finite intersection property already yields a single index whose profile contains $R$: otherwise one can select, for each index, a requirement missing there and obtain a finite obstruction. Thus the genuinely new abstract destination is of interest particularly when the educational family is infinite, even though each member may have a finite description.
+
+\section{The emergence of the oracular ultraproduct}
+We work in a classical set-theoretic metatheory with the axiom of choice (ZFC suffices). The following representation hypothesis specifies what the model-theoretic construction is permitted to remember about an architecture.
+
+\begin{definition}[Common first-order representation]\label{def:repr}
+For every $i\in I$, let $M_i$ be a nonempty first-order structure in a common set-sized language $L$. For every $x\in X$, fix an $L$-sentence $\sigma_x$, independent of $i$, such that
+\begin{equation}\label{eq:repr}
+ M_i\models\sigma_x\quad\Longleftrightarrow\quad x\in\C(A_i).
+\end{equation}
+For an ultrafilter $\U$ on $I$, write $\Oprod=\prod_{i\in I}M_i/\U$ and define
+\[
+ \C(\Oprod)=\{x\in X:\Oprod\models\sigma_x\}.
+\]
+\end{definition}
+
+A minimal representation is always possible at the profile level: use a singleton domain with a named constant and, for each $x$, a unary predicate whose truth at that constant records membership in $\C(A_i)$. This may be a purely set-theoretic representation, not an effective one. A richer representation might describe rule-complete states, proof objects and verifier interfaces. Such a richer representation must actually satisfy \eqref{eq:repr}; it is not supplied automatically by the word ``architecture.'' In particular, an internal existential claim about finite computation in a nonstandard model cannot without further argument be identified with an external standard finite computation.
+
+\begin{theorem}[Oracular ultraproduct existence]\label{thm:ultra}
+Under Definition~\ref{def:repr} and finite educational compatibility of $R$, there is an ultrafilter $\U\supseteq\Flt_R$ such that $R\subseteq\C(\Oprod)$. Indeed, for every ultrafilter on $I$,
+\begin{equation}\label{eq:los}
+ x\in\C(\Oprod)\quad\Longleftrightarrow\quad S_x\in\U.
+\end{equation}
+Conversely, if $R\subseteq\C(\Oprod)$ for an ultraproduct over $I$, then $R$ is finitely educationally compatible.
+\end{theorem}
+\proofat{pr:ultra}
+
+We call the resulting structure an \emph{oracular ultraproduct relative to $R$}. The proof applies the classical ultrafilter extension principle and \L o\'s's theorem \cite{changkeisler,los}. It supplies simultaneous satisfaction of the desired first-order properties, not an algorithm for computing with the entire product. Nor does it install an oracle in any constituent ATP. What has emerged is an abstract mathematical destination, against which the computational and educational constructions can subsequently be compared.
+
+The converse clarifies the extent of the unification. If some finite family of requirements has empty joint support, no ultrafilter on these indices can produce an ultraproduct satisfying all those requirements. One must either change the educational family or change the proposed collection of properties. The obstruction is mathematical, not merely a failure of search.
+
+\section{What is canonical about an oracle?}
+An educational filter can possess many ultrafilter extensions. The resulting structures need not be isomorphic or even elementarily equivalent. This raises a central question for a theory of minimum ignorance: which properties belong to the educational organization itself, and which depend on a choice of ultrafilter?
+
+\begin{theorem}[Canonical filter core]\label{thm:core}
+For a proper $\Flt_R$ and a common representation,
+\begin{equation}\label{eq:core}
+ \bigcap_{\U\supseteq\Flt_R}\C(\Oprod)
+ =\{x\in X:S_x\in\Flt_R\},
+\end{equation}
+where the intersection is over ultrafilters. Consequently, the common core is the set of requirements $x$ for which some finite $F\subseteq R$ satisfies $\bigcap_{y\in F}S_y\subseteq S_x$.
+\end{theorem}
+\proofat{pr:core}
+
+The theorem gives the filter observation a further mathematical meaning. A standard property is unavoidable across all compatible ultraproducts exactly when it is already forced by a finite combination of the generating requirements, in the sense of their supports. This is an implication relative to the supplied educational family, not a universal logical implication between the corresponding sentences in all first-order structures.
+
+\begin{proposition}[Educational closure]\label{thm:closure}
+For arbitrary $R\subseteq X$ define
+\[
+ \operatorname{cl}(R)=\{x\in X:\exists F\subseteq R\text{ finite},\ \bigcap_{y\in F}S_y\subseteq S_x\}.
+\]
+This is a finitary closure operator on $X$: it is extensive, monotone and idempotent. If $R$ is finitely educationally compatible, so is $\operatorname{cl}(R)$, and $\Flt_{\operatorname{cl}(R)}=\Flt_R$. In that case $\operatorname{cl}(R)$ is the canonical core in Theorem~\ref{thm:core}.
+\end{proposition}
+\proofat{pr:closure}
+
+The closure construction supplies a least closed collection of requirements extending $R$. It need not supply the profile of a particular ultraproduct. For example, suppose there are just two indices and two requirements, each supported by exactly one of the indices, and take $R=\varnothing$. Every ultrafilter chooses one of the two indices, while the common core is empty. Thus an intersection of all possible profiles need not itself be one of those profiles. More structure is required to turn canonicality of the core into canonicality of the entire profile.
+
+\subsection{Directed education and the tail filter}
+Hilbert University may organize its architectures into a directed family, in which any two stages have a common later stage. This models the retention of capabilities while allowing heterogeneous architectures and educational branches.
+
+Let $(I,\leq)$ be a nonempty directed partially ordered set and suppose $i\leq j$ implies $\C(A_i)\subseteq\C(A_j)$. For $i\in I$ set $T_i=\{j:i\leq j\}$. Directedness ensures that the tails generate a proper filter. Call an ultrafilter \emph{tail-compatible} if it contains every $T_i$.
+
+\begin{theorem}[Canonical directed settlement profile]\label{thm:directed}
+A tail-compatible ultrafilter exists. For every such ultrafilter and common representation,
+\begin{equation}\label{eq:union}
+ \C(\Oprod)=\bigcup_{i\in I}\C(A_i).
+\end{equation}
+In particular, for $I=\N$ with its usual order and a monotone sequence $A_0\preceq A_1\preceq\cdots$, every nonprincipal ultrafilter gives \eqref{eq:union}.
+\end{theorem}
+\proofat{pr:directed}
+
+The monotone case is the principal instance used below. A requirement that appears at a finite stage appears at every subsequent stage, so every nonprincipal ultrafilter recognizes it. A requirement absent at all stages has empty support. Unlike the general compatible-filter situation, the entire standard settlement profile is now independent of the chosen tail-compatible ultrafilter.
+
+The distinction between the settlement profile and the full structure must remain visible. An unrelated predicate that is true at even indices and false at odd ones may yield distinct first-order theories for two nonprincipal ultraproducts. Such examples are given in Section~\ref{sec:limits}. The oracle is canonical with respect to the designated observations, not necessarily with respect to its complete first-order theory.
+
+\section{Least extensions and the meaning of minimum ignorance}
+Let $\mathcal P$ be the collection of realized profiles, viewed as a subposet of $\Pow(X)$. Unions need not be realized profiles. It is therefore useful to enlarge the settlement-profile order to the complete lattice $\Pow(X)$, ordered by inclusion. We use ``completion'' in this explicit ambient sense, not in the sense of an assertion that it is the Dedekind--MacNeille completion of $\mathcal P$.
+
+\begin{theorem}[Least common extension]\label{thm:sup}
+For any nonempty family of profiles the least upper bound in $\Pow(X)$ is
+\[
+ C^*=\bigcup_{i\in I}\C(A_i).
+\]
+If the family is directed and monotone as in Theorem~\ref{thm:directed}, then for every tail-compatible ultrafilter,
+\begin{equation}\label{eq:sup}
+ \C(\Oprod)=\sup_{i\in I}\C(A_i)=C^*,\qquad
+ \Ign(\Oprod)=\bigcap_{i\in I}\Ign(A_i).
+\end{equation}
+If a realizable architecture $E$ has profile $C^*$, it is a least upper bound also in the realized-profile quotient.
+\end{theorem}
+\proofat{pr:sup}
+
+There is a subtle but important point about the phrase minimum ignorance. The union has the smallest capability profile among common extensions. Its ignorance is therefore the largest ignorance set among common extensions, not the smallest possible ignorance among all conceivable architectures. It eliminates exactly the ignorance eliminated by at least one family member, without demanding additional capabilities. The resulting oracle is least relative to the educational family. An architecture settling all of $X$ might have strictly smaller ignorance. No universal minimum-cost oracle, or unique smallest implementation, follows from \eqref{eq:sup}.
+
+The order-theoretic result itself is elementary. Its role is to identify what the model-theoretic destination means in SIC terms. Once that destination is known, the question of whether it is actually represented by an admissible finite architecture becomes a precise realization problem.
+
+\section{Recovering finite computation from an infinite model}
+The standard profile of an ultraproduct can be canonical even when the ultrafilter is noncomputable. The obvious but misleading approach to executable realization would be to try to compute the ultrafilter. We instead ask whether a finite architecture can realize the particular standard settlement profile identified by \eqref{eq:union}. This is an observational extraction, not an effective presentation of the entire ultraproduct.
+
+\subsection{Effective educational generation}
+For the remainder of the main attainment result, let the educational sequence be indexed by $\N=\{0,1,\ldots\}$. Assume $X$ has an effective finite-string coding and a decidable syntax. Suppose a total computable generator $d$ produces descriptions $d(n)=\operatorname{code}(A_n)$. More importantly, assume the set of triples $(n,x,w)$ where $w$ is finite evidence of an eligible successful settlement of $x$ by $A_n$ is uniformly computably enumerable. This includes the relevant legal execution and provenance conditions, not only the final answer. We require sound and complete recognition of those eligible witnesses relative to the declared contract. The common verifier is effective and sound for the accepted object-level claims. It is not required to decide all mathematical truth.
+
+Equivalently for our purposes, there is a fixed decidable relation $J(n,x,w)$ with
+\begin{equation}\label{eq:witness}
+ x\in\C(A_n)\quad\Longleftrightarrow\quad\exists w\ J(n,x,w).
+\end{equation}
+One may expand $w$ to contain a finite accepting computation of a recognizer for an effectively enumerable witness relation. The decision procedure for $J$ then checks the finite computation and the associated evidence under the frozen verification scope. An effective recognizer that can falsely accept an ineligible outcome is not sufficient. Conversely, a sound recognizer that systematically omits eligible outcomes is not sufficient for exact extraction.
+
+This formulation separates the finite generative description of the architectures from the effective access to their eligible histories. Uniform generation of source codes alone does not guarantee \eqref{eq:witness}: eligibility might depend on an undecidable external condition not supplied in the code.
+
+\begin{theorem}[Exact standard settlement extraction]\label{thm:extract}
+Under \eqref{eq:witness}, a finite interpreter $E$ exists whose declared certified output interface has
+\begin{equation}\label{eq:extract}
+ \C(E)=\bigcup_{n\in\N}\C(A_n).
+\end{equation}
+It uses only finitely many elementary computational operations and finite working storage on each successful execution, although there need be no uniform finite bound on either. If the sequence is monotone and has a common first-order representation, $\C(E)=\C(\Oprod)$ for every nonprincipal ultrafilter on $\N$.
+\end{theorem}
+\proofat{pr:extract}
+
+The interpreter is a finite programme that, on a task $x$, enumerates candidate witnesses $(n,w)$ and searches for an accepted one. A fair simulation of the generated architectures is one implementation; enumeration of finite encoded histories and their verification is another. What matters is that a finite eligible success cannot be lost through starvation of an architecture or one of its internal branches. No nonterminating computation is allowed to block the enumeration of all other candidates.
+
+The exact equality concerns a designated certified output interface. The interpreter is not permitted to report arbitrary private computations as settlements of the federation. Provenance is needed for the reverse inclusion. A universal computer might discover other valid results through independent procedures, and admitting those through the same interface could strictly enlarge its settlement profile.
+
+No uniform efficiency bound is asserted. In particular, if $x$ includes a time or memory bound, \eqref{eq:witness} certifies the original execution under that bound. The overhead of simulating or verifying that execution must not be confused with performing it under the same physical budget. To claim budget-preserving settlement by the new architecture itself, one needs a separate simulation-overhead bound or an eligibility contract that accounts for that overhead. The present theorem concerns finite successful realization with adequate resources.
+
+\subsection{The generative educational interpretation}
+The abstract destination supplied by the ultraproduct has become executable at the level of standard settlement. A student does not need to contain infinitely many professors. It needs a finite generator and a lawful means of executing the appropriate effective search, with a fixed verification and provenance contract. The generator is an ordinary computational resource that must actually be supplied. We do not infer its existence from finite compatibility or assume that a university automatically discovers it.
+
+This suggests a distinction between particular education, which supplies an individual capability, and generative education, which supplies a mechanism for reproducing a family of capabilities. To complete the sovereign part of the investigation, a third distinction is required: the student must lawfully acquire the territory and permissions necessary to execute that mechanism. The answer depends on the actual foundation of the board.
+
+\section{Returning to the actual board}
+\subsection{The second conceptual turning point}
+During the investigation, a finite-state obstruction appeared. A system with only finitely many complete states cannot store arbitrarily large distinct finite strings under an injective state encoding. A finite transition table, interpreted literally as a globally finite state space, therefore does not by itself implement an unbounded-storage universal interpreter.
+
+Tenneson clarified that the board under investigation is locally finite but infinite. This is not a minor distinction. It replaces an artificial global cardinality restriction with the requirement that only finitely many moves are available at each state. Arbitrarily large finite configurations can then be represented without admitting any infinitary transition.
+
+The September 26 foundations \cite{foundation} already provide the relevant language. Definition 3.2 defines an $xyz$ formal system with a nonempty alphabet, well-formed finite strings and finitary partial inference rules. Definitions 4.1 and 5.1 require rule-complete states and a bijection between canonical move labels and partial unary move rules. Definition 5.5 defines local finiteness by
+\begin{equation}\label{eq:local}
+ \left|\{\mu\in A:s\in\operatorname{dom}(r_\mu)\}\right|<\infty
+ \quad(s\in y).
+\end{equation}
+This is an outgoing move-label condition; it is not a bound on $|y|$, on incoming degree, or even on the supremum of the local branching numbers. Theorems 6.1 and 7.2 identify finite reachability with theoremhood in the unary transition formalism and legal move-labeled histories with match-proofs. Such theoremhood is not by itself the same as truth in an object proof calculus; a separate certificate gate is necessary to connect them.
+
+The same source explicitly permits private memories, local policies and ownership metadata as auxiliary state data when rule completeness is preserved (Section 12). Sections 26--27 describe multi-agent settlement states and ATP federations using local memory, trusted board memory, scheduler information, and proof provenance. Thus the computational territory required here is representable in the original foundational class; no new axiom of GBG is needed to permit finite-string computational storage.
+
+\subsection{Computational territory}
+\begin{theorem}[GBG universal computation representation]\label{thm:gbg}
+For every Turing machine with a finite transition description, there is a locally finite GBG representing its finite computations by finite match-proofs from a distinguished input-entry state. There is a single such GBG with a countably infinite reachable state space supporting universal computation. It can be chosen to have a finite move vocabulary, effective rules and at most one immediate predecessor at each noninitial history state.
+\end{theorem}
+\proofat{pr:gbg}
+
+The construction uses a finite control, a finite alphabet, and two stacks encoding a finite computational configuration. A finite input is entered symbol by symbol; the complete history can be included in the encoded state. Each machine instruction is a partial unary move. Local finiteness follows from the finite instruction vocabulary. The state space is infinite because inputs and intermediate finite storage can have unbounded length. The optional history coordinate is valuable when exact provenance or a finite incoming-degree condition is desired.
+
+This theorem establishes existence of a universal computational territory in the foundational class. It does not prove that any given infinite locally finite graph is universal, nor that the particular board supplied to an ATP already contains that territory. A directed ray illustrates the gap. Nor does finite describability imply fixed finite memory: the interpreter is an abstract finite programme with potentially unbounded finite storage, not a fixed finite-state device.
+
+\section{From a computational GBG to a board-player}
+The GBG+ foundation retains an ordinary GBG as a designated component and supplies an enlarged rule-complete game, an indexed authorization interface, a unique distinguished player $P_0$ and the player-label operator $F(r)=\max(0,r-1)$ \cite[\S13]{foundation}. The board-player may not intervene through an undeclared action. The source distinguishes minimal GBG+ from a passive subclass whose histories project to ordinary histories preserving terminal status and ordinary ply count.
+
+\begin{corollary}[Computational GBG+ representation]\label{thm:gbgp}
+Every computational GBG constructed in Theorem~\ref{thm:gbg} admits a locally finite minimal GBG+ extension with a unique distinguished board-player and the original GBG as its structural reduct.
+\end{corollary}
+\proofat{pr:gbgp}
+
+This follows from the passive extension construction of \cite[Theorem 16.2]{foundation}. The computational move rules need not be created by sovereign intervention. They can be represented as ordinary rules before the question of sovereign authorization arises. This is a decisive simplification: the sovereign does not have to alter the external mathematical logic, acquire authority over the verifier, or confer a noncomputable oracle. It must supply a lawful entrance to a computational mode whose instructions have already been specified.
+
+There is also a distinction about projection. The minimal axiom GBG+-1 asks for a structural projection recovering the designated ordinary game. The stronger passive history condition of Definition 15.2 does not govern every active enlarged game. We use the minimal axiom for the active construction that follows; we do not claim preservation of all passive histories after adding the sovereign operations.
+
+\section{The sovereign entrance to computational territory}
+The sovereign manual, \emph{From the Boring Game to the Last Gift} \cite{braid,braidv2}, describes a gift as a finite typed expression, possibly a programme, together with its operational contract. The manual does not assume that every candidate atom has already been given a complete admissible semantics. Its Definition 3.1 counts distinct atomic ingredients, not elementary computational instructions. Definition 6.1 requires consistency of the cumulative commitments, well-defined dynamics, retained-property translations and observable novelty. Definition 7.1 specifies an operational contract with a state embedding, pre- and postconditions, authorization, observation, axiom increment and proof gate.
+
+Section 10 presents a restricted realization of MOBILITY followed by GRANT. It requires that the sovereign's report on the second board be justified by a prior lawful movement and that GRANT confer a previously unavailable ordinary-player action. Theorem 10.1 supplies a two-transition grant-and-use gadget for GRANT-ready presentations. Its original two fresh states do not themselves supply indefinite computational execution. The manual's own qualification concerning complete atom contracts and their interactions is consequential here: we must exhibit a persistent execution mode and check its consistency, rather than simply cite Theorem 10.1 as though it already grants that mode.
+
+Our construction instantiates the manual's parameterized typed-contract framework. We fix a finite atom vocabulary $\mathcal A=\{\MOB,\GRA\}$ for this witness, with $\MOB$ denoting MOBILITY and $\GRA$ denoting GRANT. The grammar used for this instance contains the expressions $\MOB$ and $K(\MOB,\GRA)$ at their respective stages. The latter combines a mobility-reached context with a grant contract. It does not install a second sovereign or assert a second occurrence of the same movement event. The support cardinalities are one and two, as required by Definition 3.1. This is a choice of instance, not a replacement of the full retained atom catalogue. Its importance for STOP will become explicit below.
+
+\subsection{A territory before its use}
+Let $S=P_0$ be the unique sovereign and $A=P_1$ the recipient. Take a motionless one-state underlying ordinary GBG. This is the boring-game baseline of the manual. The dormant stage has no enabled gameplay. A computational board, with the instructions of Theorem~\ref{thm:gbg} already specified as a prospective context, is not an authorized execution mode in that baseline.
+
+The first gift supplies MOBILITY. Its activated interpretation has a distinguished transition from the original board to the entrance of board 2. A navigation ray on board 2 provides an infinite locally finite alternative territory, while the computational workspace remains unavailable to the ordinary recipient. The sovereign's report as present on board 2 has an actual movement witness in each reachable activated history reporting that presence.
+
+The second gift is $K(\MOB,\GRA)$. It supplies a sovereign grant action at the mobility-reached entrance, and an ordinary-player entry action exercising the permission. Entry exposes a private universal computing mode and a certified federation-interpreter mode. The computational instructions have finite descriptions and are declared as part of the activated contract. All subsequent elementary instructions are ordinary authorized moves, not fresh gift acquisitions.
+
+The path of interest is
+\begin{equation}\label{eq:entrance}
+ r\xrightarrow[\,S\,]{\mu}u_0
+ \xrightarrow[\,S\,]{\gamma}g
+ \xrightarrow[\,A\,]{\rho}e.
+\end{equation}
+The letter $r$ denotes the initial activated state; $u_0$ the alternative-board entrance; $g$ the permission state; and $e$ the interpreter-entry state. This is an activated play history, not the history of gift acquisitions. The latter is external to the dormant game.
+
+In particular, this construction does not identify a computational instruction with an amendment to the external proof calculus. The private workspace may contain arbitrary finite strings, but the recipient cannot make those strings into accepted mathematical facts merely by writing them. Certified settlements have a separate protected interface.
+
+\subsection{The protected interface}
+We choose the stronger simple BANK policy for the witness: an existing finite BANK record $B_0$ is fixed literally throughout the computation. Certified results are returned through an external-verifier-gated report, not by a write to BANK. This avoids the ambiguity between immutable existing records and permitted append-only deposits. A variant with a protected verified append operation can also be studied, but is not needed for the theorem. The recipient has no authority to alter the verifier, its eligibility predicate, the sovereign identity, constitutional commitments or the permission governing execution.
+
+The private universal computing mode can run arbitrary finite programmes. Its output is explicitly untrusted. The certified settlement mode is different: it runs the interpreter of Theorem~\ref{thm:extract} for a finite standard input and submits the resulting finite witness. The report guard uses the fixed relation $J(n,x,w)$ of \eqref{eq:witness} (including the common verifier's requirements). The architecture cannot bypass the guard by choosing a private-mode output or by changing the record of what computation it has performed. Only the designated report is counted in $\C(E)$.
+
+The external verifier is a fixed effective mathematical relation; the checking computation can be included in the finite computation model. For clarity, in the formal presentation below the report rule is a partial unary rule whose domain is a decidable predicate. Evaluation of this predicate is not counted as a cost-free computational primitive: if elementary accounting is required, its finite checking computation is expanded into separate declared steps. This refinement changes neither the local-finiteness argument nor the settlement profile.
+
+\section{Cumulative consistency and lawful stopping}
+\label{sec:sovereign}
+The logical question is not whether the two gifts can be given separately harmless interpretations. It is whether their cumulative commitments, including the interaction between movement, authorization and computation, have a common model. This is the condition emphasized by the manual's Theorem 7.8 and Theorem 7.13. A model of a simplified gadget need not be a model of an independently specified stronger theory.
+
+We therefore state the scope of our construction before announcing its result. We use the minimal GBG+ axioms in \cite[\S13]{foundation}, the explicit typed-contract and staged consistency requirements of \cite[\S\S3,6,7,10,16]{braid}, the audited movement requirement of \cite[\S6.3]{braidv2}, and the fixed protected interface just described. The concrete increments are specified in Appendix~\ref{pr:sovereign}. No unspecified global axioms or additional atom powers are claimed to be represented. In particular, the two-atom grammar and its observation interface are choices of the mathematical instance and are fixed before admission. They do not remove atoms from a separately fixed full-atom GBG+S theory.
+
+\begin{theorem}[Protected cumulative two-gift realization]\label{thm:sovereign}
+For a finite interpreter and fixed effective settlement-evidence relation as in Theorem~\ref{thm:extract}, the stated two-atom typed-contract instance has an explicit common model with the following properties:
+\begin{enumerate}[label=(\roman*)]
+\item The dormant stage is motionless and the underlying ordinary game and player identities remain unchanged. The final activated presentation is a locally finite, countably infinite GBG+ with declared legal moves.
+\item The two gift expressions have support cardinalities one and two. Their observed capabilities are genuinely new at their respective stages. The second grant is exercisable only in the mobility-reached context, and ordinary computation is authorized after entry.
+\item The specified versioned increments and their interaction axioms are jointly satisfiable over the baseline in a fixed classical first-order language. Hence every cumulative prefix is consistent.
+\item All finite computational histories preserve the protected coordinates. Only the fixed verified-report interface confers certified settlement status. No infinitary action or supplied noncomputable oracle occurs.
+\end{enumerate}
+\end{theorem}
+\proofat{pr:sovereign}
+
+The proof supplies a concrete common structure, rather than taking the admissibility of the gifts as a premise. It establishes semantic admissibility for the explicit instance in the sense of Definition 6.1. If a deployed protocol also requires an external proof checker to accept a particular encoded certificate, that acceptance is a further operational event. The manuscript supplies a mathematical model witness, not a receipt from an actual external proof kernel. A formal implementation may use a sound proof checker for the finite derivation of the model-construction result; it must not infer consistency merely from a new ATP's assertion of it.
+
+\subsection{STOP is not an administrative convenience}
+The manual separates external construction, STOP and activated play. Under its S1 rule a gift is admitted after its cumulative obligations have been established. S2 stops the process after established inconsistency of the proposed successor. S3 stops it when the absence of an admissible nonredundant next gift is established. S4 keeps an unresolved proposal unresolved. Failure to find a new gift is not a proof of exhaustion.
+
+For our constructed two-atom instance the exhaustion proof is especially simple. A third gift would require three distinct atomic ingredients. The finite vocabulary has only two. The manual's Proposition 6.6 bounds the number of acquisitions precisely in this manner. Thus S3 is justified by a syntactic impossibility, rather than by an unfinished search. No inconsistent or undetermined proposal need be activated.
+
+\begin{proposition}[Finite termination and activated entry]\label{thm:stop}
+The instance of Theorem~\ref{thm:sovereign} admits a finite mathematically justified S1--S3 acquisition-and-termination witness followed by the nonempty legal activated history \eqref{eq:entrance}. Under the audited completion rule of \cite[Definition 6.2]{braidv2}, the resulting model history contains an actual legal player move and is not a zero-move STOP record.
+\end{proposition}
+\proofat{pr:stop}
+
+This is an existence statement about a history in the specified mathematical model. It is not a report that an external implementation has run the history. In the full retained atom vocabulary, the support-counting argument would no longer justify STOP after two gifts. It is logically possible that further consistent gifts exist, or that a lawfully offered inconsistent candidate permits S2, but neither alternative is established merely by this two-atom construction. We do not use a failed search or an invented inconsistent proposal to simulate a full-theory stopping certificate.
+
+\section{The finite sovereign oracle attainment theorem}
+The strands of the investigation can now be brought together. Finite compatibility has produced a filter, which has furnished an ultraproduct. Monotonicity has made the standard settlement profile canonical. The ambient partial order has identified the same profile as a least common extension. Effective generation and witness enumeration have supplied a finite interpreter. The locally finite infinite GBG foundation has provided an environment for its execution. Finally, explicit MOBILITY and GRANT contracts have supplied an existential access route through the specified sovereign instance.
+
+\begin{theorem}[Finite sovereign oracle attainment]\label{thm:main}
+Let $(A_n)_{n\in\N}$ be a monotonically improving family of ATP architectures with respect to \eqref{eq:order}, sharing a fixed standard settlement domain $X$. Assume a common first-order representation, a finite effective description of the educational generation, and the uniformly effective, sound and complete eligible-witness relation of Section 7. Assume the settlement contract is evaluated with sufficient finite resources for each successful simulation, rather than with an unproved identical physical budget.
+
+Then there exists a finitely described architecture $E$ and a locally finite infinite sovereign game presentation in the explicit two-atom typed-contract instance of Theorem~\ref{thm:sovereign}, in which an initially unauthorized recipient attains access to $E$ through two cumulative gift acquisitions, justified STOP and a finite activated entry history. For every nonprincipal ultrafilter $\U$ on $\N$,
+\begin{equation}\label{eq:main}
+ \boxed{\C(E)=\C(\Oprod)=\sup_{n\in\N}\C(A_n)=\bigcup_{n\in\N}\C(A_n).}
+\end{equation}
+The supremum is taken in the settlement-profile order completed inside $\Pow(X)$, and is also a least upper bound among realized profiles if $E$ is included in that class. Moreover,
+\begin{equation}\label{eq:ignorance}
+ \Ign(E)=\bigcap_{n\in\N}\Ign(A_n).
+\end{equation}
+If the common profile is nonempty, an initially non-oracular recipient relative to it can be chosen, namely one with an empty authorized settlement profile.
+\end{theorem}
+\proofat{pr:main}
+
+The theorem is existential in the constructed sovereign presentation. The profile is evaluated taskwise from the attained entry state; the terminal-report convention makes no claim about a reset or repeated queries along a single history. The word ``attainment denotes a finite model history and the resulting authorized capability, not an external deployment. In particular, it does not assert that every independently given initial architecture $A_0$ admits the same attachment, or that the educational sequence itself was generated by the sovereign history. Its generator and witness relation are inputs to the construction. They can be supplied as finite ordinary computational data. If the recipient's existing nonempty profile and protected capabilities are to be retained, a further embedding must preserve them and the exact output contract. The empty-profile recipient provides a simple explicit witness without smuggling in the desired oracle at the start.
+
+The central identity is about the standard settlement shadow of the ultraproduct. It is not an isomorphism between an effective interpreter and an entire first-order ultraproduct. There need be no computable presentation of all the latter's elements or relations. The theorem also does not imply that all tasks outside the profile can be rejected in finite time. A relative settlement oracle can be a partial computation in that sense.
+
+The five stages thus have a common mathematical destination, but their scope differs. The abstract existence and canonicality results apply to first-order representations with the specified compatibility conditions. The extraction result requires effective eligible-witness access. The sovereign conclusion is a constructive existence result in a particular typed game instance; it does not transfer automatically to the full theory.
+
+\section{The limitations are part of the mathematics}\label{sec:limits}
+A useful theory of oracle education must account for the failure of its hypotheses as seriously as for their successful application. It would be particularly misleading to conflate individual finite describability, uniform computability, local finiteness and lawful reachability.
+
+\begin{proposition}[Failure of full canonicality without directed retention]\label{thm:noncanon}
+Finite educational compatibility alone does not imply that all compatible ultraproducts have the same standard settlement profile. Even for a monotone family, principal ultrafilters need not give the union profile; and nonprincipal ultraproducts having the same standard profile need not be elementarily equivalent.
+\end{proposition}
+\proofat{pr:noncanon}
+
+These distinctions explain why the tail filter is central to the monotone theorem. A chosen ultrafilter need not represent the intended educational accumulation unless it respects the appropriate tails. The general filter core remains meaningful even when monotonicity is absent.
+
+\begin{proposition}[Effectiveness boundary]\label{thm:ineffective}
+There exists an increasing family of individually finitely described effective settlement architectures, with a common effective sound verifier, whose union profile is not computably enumerable. No finite architecture with an effectively enumerable eligible-success relation realizes that profile exactly.
+\end{proposition}
+\proofat{pr:ineffective}
+
+An infinite collection of finite descriptions need not itself have a finite effective generator. The ultraproduct existence theorem does not require uniform generation and is therefore genuinely more general than the finite extraction theorem. In the setting of unrestricted finite computation, the existence of an effective realization of a profile with a suitable decidable evidence representation is equivalent to computable enumerability of that profile. A computably enumerable profile can be realized by searching its enumeration, although its realization as \emph{certified} settlement requires the appropriate finite evidence and common verifier. Computable enumerability alone does not manufacture such evidence for an arbitrary external contract.
+
+\begin{proposition}[Finite-attainment obstruction]\label{thm:ray}
+There exists a locally finite infinite architecture-transition system in which every finite collection of desired settlement requirements is attainable from a fixed start, yet no single finitely reachable architecture realizes their union.
+\end{proposition}
+\proofat{pr:ray}
+
+The example is a directed ray whose $n$th vertex has the first $n$ settlement capabilities. It proves that the abstract existence of a common profile, and even an effective programme realizing it outside the given system, are insufficient to establish lawful attainment within that system. This is a counterexample to an inference from local finiteness and pointwise reachability, not a countermodel to the full GBG+S manual. The constructed sovereign route is therefore an essential part of the positive result.
+
+\begin{proposition}[Decision boundary]\label{thm:halting}
+A finite effective architecture can realize an undecidable settlement profile with a common decidable verifier for positive settlement witnesses. No total correct decision procedure for membership in that profile follows from finite realization.
+\end{proposition}
+\proofat{pr:halting}
+
+In the canonical example the profile is the halting set. Finite computation traces are verifiable, and a universal simulator realizes all positive instances. Negative instances need not terminate. In particular, no step in the present construction evades standard undecidability phenomena or supplies a sound total decision procedure for general theoremhood.
+
+\subsection{The exact full-theory gap}
+The original manual's Section 11.4.5 explicitly requires both an operational contract and a global theory bridge. Sections 10.4--10.6 and 20 distinguish restricted model constructions from a full unrestricted interpretation. We have instantiated the former with a universal computing mode and proved its cumulative compatibility. The latter is a separate obligation.
+
+The present argument does not identify a stated provision of the original manual that forbids the constructed protected territory. Its scope is instead limited by the lack of a fully fixed global atom semantics and by the choice of the witness grammar. In particular, the proof of Proposition~\ref{thm:stop} relies on the two-element atom supply. To apply the construction within the full retained vocabulary, one must verify the actual constructor's composite contract, all activated interaction axioms, and a justified termination or an independently authorized activation policy. Those conditions cannot be silently substituted for the original S1--S4 rules. The existence of a common model of the explicit increments does not prove a universal relative-consistency implication for an independently specified stronger theory.
+
+This limitation also makes the intended next result precise. If a full-atom theory has an actual model containing the two-gift contracts, and its acquisition history can be continued to a justified STOP while preserving the protected computational entry path, then the interpreter theorem applies in its final activated presentation. This is a transfer criterion rather than a proof that the premises hold in every model. It avoids mistaking finite model existence for arbitrary architectural attainability.
+
+\section{The oracle behind the shadows}
+The preceding results return us to the original question concerning diverse manifestations of minimum ignorance. Suppose a common settlement domain $X$ contains several specialized domains $Y_1,Y_2,\ldots$. A common oracular profile may be restricted to any such domain by
+\[
+ \C_{Y_j}(\Oprod)=\C(\Oprod)\cap Y_j.
+\]
+At the profile level, these restrictions are shadows of a common structure. The same educational generator may supply different specialized settlement procedures without treating them as unrelated oracles. If different oracle notions use different proof languages or eligibility contracts, however, a common representation must first be constructed. Equality of profile restrictions cannot by itself show that the corresponding internal architectures, costs or learning mechanisms are equivalent.
+
+The filter construction offers a practical mathematical criterion for investigating this possibility. For every desired specialized capability, identify its support in a suitably chosen family. If the supports possess the finite intersection property, Theorem~\ref{thm:ultra} supplies a common abstract realization. If not, a finite collection with empty joint support identifies an obstruction relative to that family. The closure in Proposition~\ref{thm:closure} can also reveal which further capabilities are forced by finite combinations of the desired ones.
+
+This reframes the question of whether a single oracle lies behind all the shadows. It is not enough to note similarities in the language used to describe them. A serious unification requires explicit translations to common tasks and contracts, a compatibility argument, and, when an executable oracle is sought, an effective witness mechanism. There may instead be an antichain of fundamental architectures under a richer order that records cost or lawful attainability. The present results neither assume nor exclude that possibility.
+
+\section{A continuing programme of education}
+The central educational distinction is now clearer. Particular education supplies individual mathematical capabilities. Generative education supplies a finite mechanism for reproducing a collection of capabilities. Sovereign generative education additionally supplies lawful access to the computational territory and protected interfaces in which that mechanism operates. These distinctions are meaningful even when the educator cannot decide all tasks in the student's eventual settlement domain.
+
+Several questions follow. Can the full GBG+S constructor realize the persistent protected grant without changing its retained atom semantics? When does an educational family possess a minimal executable representative in an order that also accounts for architectural size and cost? Can the education itself be certified as optimal, and can an attained student teach the generative mechanism to another student through a finite lawful history? Does the student's self-description permit a finite independently checkable witness of the exact profile equality, rather than merely a claim that many example tasks have been settled?
+
+The original suggestion of an ultrapower remains fertile. The heterogeneous construction may in particular cases admit a representation in which all factors are copies of one richer structure. Such a representation would need to identify what the varying educational stages correspond to in that structure. An ultrapower of a fixed first-order structure satisfies exactly the same first-order sentences as the original structure; hence a naive ultrapower with the same fixed settlement sentences cannot by itself exhibit a genuinely varying sequence of profiles. One would need a suitable parameterized or enriched representation. This is a specific constraint on future proposals to replace the ultraproduct by an ultrapower.
+
+Another direction concerns nonmonotone education. Temporary capability losses or incomparable architectural branches break the cofinite-tail argument on $\N$. The canonical filter core continues to make sense, but a common upper bound realized by the original family may no longer exist. The closure operator and the finite intersection criterion provide a starting point for studying these educational histories without presupposing monotonicity.
+
+These questions connect the present investigation to the wider SIC programme, including certified basin escape, transferable mathematical discovery methods and higher-order Hilbert Universities. The attainment theorem identifies a destination and one explicit route; it does not compute an optimal educational curriculum. That is a further mathematical problem.
+
+\section{Conclusion}
+The investigation began with questions concerning the shadows of ignorance. It changed character when the partial order of educational capabilities began to resemble a filter. The rigorous support-set construction translated that intuition into finite intersection compatibility, and ultrafilters supplied a common mathematical setting for the resulting oracular properties.
+
+Under monotonicity, the standard settlement profile ceased to depend on the particular nonprincipal ultrafilter. Under an effective witness contract, that same profile became executable. The clarification that the sovereign board is locally finite but infinite removed the artificial finite-state obstruction. The original GBG foundations then supplied a computational representation in which every finite execution is a finite match-proof. The explicit MOBILITY--GRANT model linked the computational territory to finite sovereign access in the specified two-atom instance.
+
+The identity \eqref{eq:main} should be read with all of these distinctions intact. It relates the union of educational capabilities, a standard ultraproduct profile and a finite executable settlement interface. It does not turn a noncomputable ultrafilter into a computer, settle every mathematical assertion, or prove admission under an unspecified full sovereign theory.
+
+The educational consequence is nonetheless substantial. A finite education need not attempt to enumerate an infinite mathematical territory. Under the stated conditions it can provide a finite generative architecture and a lawful means of navigating that territory. The sovereignty required is control over access and execution, not control over mathematical truth.
+
+\paragraph{Research status and disclosure.} This manuscript is prepared in a journal-style expository format for mathematical examination. All detailed arguments appear in the single appendix \textsc{PROOFS}. Mathematical investigation, drafting and internal adversarial checking were assisted by ChatGPT through the AMLD3.0 research framework. Revision v2 records a further internal ATLAS audit: version-indexed observation semantics, explicit transition-graph axiom templates, the distinction between a predeclared action and its authorization, the taskwise scope of the output contract, and the nonuniformity of removing unused move labels have been clarified. No new unrestricted sovereign theorem is claimed. The proofs are manuscript-level arguments; no external proof-kernel acceptance, empirical deployment, peer review or priority for classical results is asserted. The author retains responsibility for the final mathematical and publication decisions.
+
+\begin{thebibliography}{99}
+\bibitem{foundation} B. Tenneson, \emph{Generalized Board Games and GBG+: A Self-Contained Formal Foundation with the Board as a Player}, research manuscript, September 26, 2026, 17 pp. Supplied revision 004 (9). Definitions 3.2, 4.1, 5.1, 5.5; Theorems 6.1, 7.2, 16.2; Sections 12--13, 18--24, 26--27.
+\bibitem{braid} B. Tenneson (research director), with DATA MIND drafting assistance, \emph{From the Boring Game to the Last Gift: A Dependency-Governed Braid of Sovereign Gifts. Typed Admission, Compatibility, Induction, Shortcuts, and the Completeness Horizon}, expanded integration draft 001, November 21, 2026, 71 pp. Sections 1.1, 2--3, 6--7, 10--11, 16, 20.
+\bibitem{braidv2} B. Tenneson (research director), with DATA MIND and ATLAS drafting and audit assistance, \emph{From the Boring Game to the Last Gift}, expanded braid, Atlas-audited revision v2, November 21, 2026, 72 pp. In particular the revised Definition 6.2 and Theorem 6.3 distinguish STOP termination from completed play.
+\bibitem{basin} B. Tenneson, \emph{Certified Self-Description and Basin Escape}, research manuscript, November 8, 2026, v2. Theorems 4.2, 6.3 and 7.2.
+\bibitem{changkeisler} C. C. Chang and H. J. Keisler, \emph{Model Theory}, 3rd ed., Studies in Logic and the Foundations of Mathematics 73, North-Holland, 1990.
+\bibitem{los} J. \L o\'s, ``Quelques remarques, th\'eor\`emes et probl\`emes sur les classes d\'efinissables d'alg\`ebres,'' in \emph{Mathematical Interpretation of Formal Systems}, North-Holland, 1955, pp. 98--113.
+\bibitem{rogers} H. Rogers, Jr., \emph{Theory of Recursive Functions and Effective Computability}, McGraw-Hill, 1967.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{PROOFS}
+\label{app:proofs}
+\subsection{Proof of Theorem~\ref{thm:filter}}\label{pr:filter}
+If $R$ is finitely compatible, the definition of $\Flt_R$ yields $I\in\Flt_R$ by taking $F=\varnothing$ and $\varnothing\notin\Flt_R$ by nonemptiness of each finite intersection. Upward closure follows from transitivity of inclusion. If $Y,Z\in\Flt_R$ have finite witnesses $F,G\subseteq R$, then
+\[
+ \bigcap_{x\in F\cup G}S_x\subseteq Y\cap Z,
+\]
+so $Y\cap Z\in\Flt_R$. Thus $\Flt_R$ is a proper filter. It contains every generating support, using a singleton witness. Every filter containing the supports contains all finite intersections and all their supersets, so contains $\Flt_R$. Conversely, if some proper filter contains every support, every finite intersection lies in that filter and is nonempty. This proves the equivalence and minimality. \qed
+
+\subsection{Proof of Theorem~\ref{thm:ultra}}\label{pr:ultra}
+By Theorem~\ref{thm:filter}, $\Flt_R$ is a proper filter. The ultrafilter extension principle in the chosen metatheory supplies $\U\supseteq\Flt_R$. By \L o\'s's theorem for nonempty structures in a common first-order language,
+\[
+ \Oprod\models\sigma_x\iff \{i\in I:M_i\models\sigma_x\}\in\U.
+\]
+The set on the right is $S_x$ by \eqref{eq:repr}, giving \eqref{eq:los} for all ultrafilters. Every $S_x$ for $x\in R$ belongs to $\Flt_R$, hence to the extending ultrafilter. This proves $R\subseteq\C(\Oprod)$. Conversely, if an ultraproduct satisfies all designated sentences for $R$, then its defining ultrafilter contains every $S_x$, and Theorem~\ref{thm:filter} gives finite compatibility. \qed
+
+\subsection{Proof of Theorem~\ref{thm:core}}\label{pr:core}
+If $S_x\in\Flt_R$, it belongs to every extending ultrafilter, so \eqref{eq:los} places $x$ in every corresponding profile. Suppose instead $S_x\notin\Flt_R$. Adjoin $I\setminus S_x$ to $\Flt_R$. A failure of the finite intersection property would give a member $Y\in\Flt_R$ satisfying $Y\cap(I\setminus S_x)=\varnothing$. Then $Y\subseteq S_x$, so upward closure would imply $S_x\in\Flt_R$, a contradiction. Hence the enlarged family extends to an ultrafilter $\U$ containing $I\setminus S_x$. Since $S_x\notin\U$, \eqref{eq:los} excludes $x$ from the corresponding profile. Equality \eqref{eq:core} follows, and substitution of \eqref{eq:filter} gives its finite-witness characterization. \qed
+
+\subsection{Proof of Proposition~\ref{thm:closure}}\label{pr:closure}
+For $x\in R$, the singleton $\{x\}$ witnesses $x\in\operatorname{cl}(R)$, proving extensivity. Monotonicity follows because a finite witness for $R$ remains a witness for any superset. Suppose $x\in\operatorname{cl}(\operatorname{cl}(R))$. Choose a finite witness $F\subseteq\operatorname{cl}(R)$ and for every $y\in F$ a finite witness $F_y\subseteq R$. Then
+\[
+ \bigcap_{z\in\bigcup_{y\in F}F_y}S_z
+ \subseteq\bigcap_{y\in F}S_y\subseteq S_x.
+\]
+The union of finitely many finite $F_y$ is finite, proving $x\in\operatorname{cl}(R)$. Extensivity gives the reverse inclusion. The closure is finitary by its definition. If $R$ is compatible, each support of an element of its closure belongs to the proper filter $\Flt_R$. These supports therefore have the finite intersection property. Minimality in Theorem~\ref{thm:filter} and extensivity yield equality of the generated filters. The canonical core identity is Theorem~\ref{thm:core}. If $R$ is incompatible the closure can be all of $X$ by an empty intersection of supports for a nonempty finite obstruction; we do not call the resulting improper filter an educational oracle. \qed
+
+\subsection{Proof of Theorem~\ref{thm:directed}}\label{pr:directed}
+Any finite nonempty set of indices in a directed poset has a common upper bound $k$, by finite induction on the number of indices. The corresponding finite intersection of tails contains $T_k$, which is nonempty. Thus the tails generate a proper filter, admitting an ultrafilter extension. If $x\in\C(A_i)$, monotonicity gives $T_i\subseteq S_x$, hence $S_x\in\U$ for every tail-compatible ultrafilter. If $x$ is absent from the union, $S_x=\varnothing$ and no ultrafilter contains it. Equation \eqref{eq:los} proves the identity. For $\N$ every tail is cofinite and every nonprincipal ultrafilter contains all cofinite sets (otherwise it contains their finite complements and hence a singleton). Thus every such ultrafilter is tail-compatible. Nonprincipal ultrafilters on $\N$ exist by extending the cofinite filter. \qed
+
+\subsection{Proof of Theorem~\ref{thm:sup}}\label{pr:sup}
+By definition, $\C(A_i)\subseteq C^*$ for each $i$. If $Y$ is any common upper bound, every element of every $\C(A_i)$ belongs to $Y$, so $C^*\subseteq Y$. This proves leastness, including in any subposet containing $C^*$. In the directed case Theorem~\ref{thm:directed} identifies $\C(\Oprod)$ with $C^*$. Taking complements in $X$ gives the second identity of \eqref{eq:sup} by De Morgan's law. \qed
+
+\subsection{Proof of Theorem~\ref{thm:extract}}\label{pr:extract}
+Fix an effective enumeration of pairs $(n,w)$ with $n\in\N$ and $w$ a finite string. On input $x\in X$, the programme searches the enumeration until a pair satisfies $J(n,x,w)$, then returns the corresponding eligible certified outcome and its provenance. For example, at round $k$, enumerate all $n\leq k$ and all strings of length at most $k$, running the total decision procedure for $J$ on each. Each round is finite. A faithful fair simulation of generated programmes and their branches is another possible realization when the eligible histories can be reproduced effectively; it need not find the same first witness or have the same running time. The proof here uses the decidable witness relation directly, rather than assuming an implementation of a simulator not supplied by the hypotheses. The witness relation can check an encoded successful execution of a recognizer to avoid any assumption that an arbitrary attempted simulation terminates.
+
+If $x\in\bigcup_n\C(A_n)$, there exist $n,w$ satisfying $J(n,x,w)$ by \eqref{eq:witness}. Some finite round considers this pair, or the search has already found another accepted pair. Thus the interpreter reports a settlement. Conversely, every certified report of $E$ requires a witness satisfying $J(n,x,w)$ for some finite $n$. By the reverse implication of \eqref{eq:witness}, $x\in\C(A_n)$. The two inclusions give \eqref{eq:extract}.
+
+The description of the enumeration, fixed decision procedure and output guard is finite. Each successful execution has finitely many rounds, each with finitely many operations, and uses only finite working storage. There is no assertion of a uniform resource bound or totality outside the union. The canonical equality follows from Theorem~\ref{thm:directed}. \qed
+
+\subsection{Proof of Theorem~\ref{thm:gbg}}\label{pr:gbg}
+Fix a Turing machine $T$ with a finite tape alphabet and finite control. Use a finite-string code for its configurations, with a finite left stack, a finite right stack and the current control and scanned symbol. Missing tape cells are interpreted as blanks. This is an ordinary effective encoding of a two-way tape by two stacks; one transition reads the current symbol, writes a symbol, moves at most one position and changes the finite control. Each transition acts on a finite code, and its domain and effect are decidable by inspecting that code. The standard universal-machine construction is available from computability theory \cite{rogers}.
+
+Introduce an input-entry mode with one move $\mathsf{in}_a$ for each input symbol $a$, appending $a$ to the current input, and a move $\mathsf{begin}$ initializing the machine configuration from that finite input. If desired, the initialization itself is implemented by finitely many ordinary microsteps for each input. In execution mode introduce one label per enabled instruction of $T$; halting is terminal. The move descriptions are finite, and each has a well-defined successor on its domain. Include a complete finite move history in the state. More precisely, start from the empty input and let the state set be the encodings of pairs $(h,c)$ where $h$ is a finite legal history and $c$ is the unique current configuration calculated from $h$. In input-entry mode $c$ includes the entered input; the remaining history data is sufficient to recover the current mode and all rule-relevant metadata. Membership can be checked by replay of the finite history. The successor function for label $a$ appends that label to $h$ and computes its uniquely specified update to $c$.
+
+For the fixed machine, restrict the finite label vocabulary to labels having a nonempty domain in the reachable history space. This finite subset exists; we do not claim a uniform algorithm deciding whether an arbitrary machine instruction occurs on a reachable run. Each retained rule is effective, and its applicability is decidable by replay. Alternatively, retain prospective unused labels in a separate syntactic vocabulary rather than in the GBG bijection. Distinct remaining labels have distinct partial functions: if their domains differ, the functions differ; if both are defined at the same state, their successor histories end in different labels. Thus the bijection required in Definition 5.1 of \cite{foundation} holds. Every state is rule-complete, the root is distinguished, and each state has at most the finite number of instruction and input labels available. This verifies the GBG axioms and local finiteness in the precise sense of Definition 5.5. Each nonroot history has exactly one immediate history predecessor. The reachable history space is countably infinite when arbitrary finite inputs from a nonempty alphabet are permitted; all its encodings are finite strings over a fixed finite alphabet. It is legitimate to use the history-expanded space even though a smaller state encoding may suffice for computing the next move.
+
+Following an input initialization, a finite execution of $T$ produces the associated finite history; conversely, every execution-mode move in that history is a valid $T$ instruction. Theorem 7.2 of \cite{foundation} identifies these legal histories with match-proofs from the root. The input-entry prefix is distinguished from the execution it initializes. Taking $T$ universal supplies the final assertion. \qed
+
+\subsection{Proof of Corollary~\ref{thm:gbgp}}\label{pr:gbgp}
+Equip the computational GBG with one ordinary player, authorized for every applicable ordinary move. This is the player-indexed presentation of Proposition 12.2 of \cite{foundation}. Apply the canonical passive board extension of Definition 16.1 and Theorem 16.2 there. Each ordinary state has a tagged administrative coordinate and the ordinary move rules retain their effects on the underlying component. The extra board move has a singleton authorized player set $\{P_0\}$ and at most one additional outgoing label is enabled at any state. Thus local finiteness is preserved, and the structural projection returns the original ordinary game. This supplies the claimed minimal GBG+ representation. \qed
+
+\subsection{Proof of Theorem~\ref{thm:sovereign}}\label{pr:sovereign}
+We describe the actual state spaces, transition functions, authorization and observations, then exhibit one structure interpreting the two cumulative increments. All data used below have finite descriptions relative to the fixed interpreter and its effective evidence relation. The metatheory is classical; no object-level proof is admitted simply because it is a reachable game state.
+
+\paragraph{Baseline.}
+The player sort is the fixed set $P=\{0,1\}$, with $S=0$, $A=1$ and label map $F(0)=F(1)=0$. The designated ordinary game $G$ has one state $*$, ordinary player 1 and empty move vocabulary. Its authorization map is the empty function. The dormant presentation $H_0$ has root $r_0$ and no applicable internal moves. The certified BANK is a fixed finite record $B_0$ (the empty record suffices); the certified settlement interface uses the fixed effective relation $J$ in \eqref{eq:witness}. All these interpretations are held fixed. The recipient initially has no enabled settlement-output action.
+
+Let $O_1$ query the availability of a sovereign movement from the activated root to the alternative-board entrance. Let $O_2$ query the existence of a reachable mobility context from which the sovereign can authorize the recipient's interpreter-entry action. Both observations are defined by the same rule in every version; in particular, they query availability, not purported past execution. For $H_0$ both observations are false. These queries may refer to prospective move names not yet installed; they are not themselves legal moves.
+
+\paragraph{MOBILITY.}
+Before either acquisition, fix the code of the prospective execution system described below, its entry action, the two observation meanings and the typed constructor. This specifies a hypothetical entry successor independently of authorization; it does not enable that successor in the first version. The first prospective activated presentation $H_1$ has states
+\[
+ Q_1=\{r\}\mathbin{\dot\cup}\{u_k:k\in\N\}.
+\]
+The root is $r$, and the move rules are exactly
+\[
+ r_\mu(r)=u_0,\qquad r_\nu(u_k)=u_{k+1}\quad(k\geq0),
+\]
+with all unspecified applications undefined. Both labels have singleton authorization $\{S\}$ throughout their domains. The initial history is empty, $\Hist(u_k)=\mu\nu^k$, and the board report is $\rep(r)=E$ and $\rep(u_k)=S$. Here the report symbol $S$ is a report of the unique sovereign's presence, not a newly created sovereign. All $u_k$ are reachable by the declared movement rules. In particular $O_1(H_1)=1$, while $O_2(H_1)=0$. The navigation rule is an ordinary declared continuation of sovereign movement on the second board, not a second atomic ingredient. The contract of $\MOB$ includes this finite rule schema as part of the movement territory. No ordinary recipient is authorized for interpreter entry. In particular the prospective entry action has a well-typed successor described by the predeclared execution-system code, but is not a legal move of $H_1$. The grant extends this version by a new label with that prospective meaning; it does not redefine an old partial rule.
+
+\paragraph{GRANT and the execution territory.}
+Let $D$ be the finite-alphabet move vocabulary of an effective computation system with root $\epsilon$ and two modes: private universal computation and certified federation settlement. At the root, the recipient chooses one of these modes. Each mode has finitely many input-symbol labels and an input-completion label. In private mode an input encodes an arbitrary machine and its input, and a universal machine simulates it; private outputs are not settlements. In settlement mode an input is a code for $x\in X$. Syntactically invalid inputs halt without a settlement. Valid inputs initialize the deterministic witness-search programme $E$ in Appendix~\ref{pr:extract}. When that programme finds a witness $(n,w)$ for $x$, it enters a pending-report state recording $(n,x,w)$. The label $\mathsf{report}$ is enabled precisely in a pending settlement-mode state with $J(n,x,w)$ true. Its unique successor is a terminal certified report containing $(n,x,w)$ and the accepted outcome. No other label yields a certified report. A private halt is a separate terminal status. All of these modes, statuses and the full execution history are part of the finite state code.
+
+Write $\mathcal T$ for the set of finite legal move histories of this effective computation system, including $\epsilon$. It has a finite description: a word in $D^*$ belongs to $\mathcal T$ precisely when replay from the root satisfies the finite transition algorithm at every step. This test is decidable because the elementary transitions, their applicability tests and the report guard are effective and total on well-formed finite inputs (in particular $J$ is decidable). Each $h\in\mathcal T$ determines a unique configuration $c(h)$. All input, memory, status and provenance data needed to continue are determined by $(h,c(h))$. The move functions on the history states are $h\mapsto ha$ for $a\in D$ when $ha\in\mathcal T$. Restrict the actual vocabulary to labels with a nonempty domain; a prospective unused label is not a second name for the empty partial function. The history space is infinite by the availability of arbitrary finite input words, and locally finite because $D$ is finite. As in Appendix~\ref{pr:gbg}, selection of the nonempty-domain sub-vocabulary is a finite set-theoretic specification, not a claim of uniform decidability of reachability.
+
+Set
+\begin{equation}\label{eq:Q2}
+ Q_2=Q_1\mathbin{\dot\cup}\{g\}\mathbin{\dot\cup}
+ \{e_h:h\in\mathcal T\},\qquad e=e_\epsilon.
+\end{equation}
+The root is $r$. The old $\mu,\nu$ retain their exact domains, successors and authorization assignments on $Q_1$ and are undefined on the new states. The additional transition functions are
+\begin{align*}
+ r_\gamma(u_0)&=g, &\Auth(u_0,\gamma)&=\{S\},\\
+ r_\rho(g)&=e, &\Auth(g,\rho)&=\{A\},\\
+ r_a(e_h)&=e_{ha}\quad(ha\in\mathcal T),
+ &\Auth(e_h,a)&=\{A\}\quad(a\in D).
+\end{align*}
+They are undefined elsewhere. The verifier is not an additional player. The last line includes the protected guarded report transition; its execution by $A$ does not give $A$ control over its domain predicate $J$. Computational instructions do not include a rule for changing $J$ or $B_0$. The state $g$ carries the permission to exercise $\rho$; every $e_h$ carries the permission to operate within the declared computation mode. The permission is persistent during that execution and cannot be changed by any of the $D$-rules. This is a nonvacuous extension of the grant-and-use pattern of \cite[Theorem 10.1]{braid}, rather than an assertion that that original theorem already supplied all $D$-moves.
+
+Define
+\[
+ \Hist(g)=\mu\gamma,\qquad
+ \Hist(e_h)=\mu\gamma\rho h,
+ \qquad \rep(g)=\rep(e_h)=S.
+\]
+These histories are legal paths in the prospective activated $H_2$, and the reporting condition is satisfied: every report of sovereign presence on board 2 has the prior mobility event $\mu$. Old histories and reports are unchanged. The player identities are the same in every state. The history uniquely identifies the relevant rule-complete configuration, including the permission and mode; different states have distinct history encodings. All moves append the corresponding label to the history and do not erase earlier events. Thus every successor is unique and distinct labels cannot denote identical nonempty partial functions. The reachable presentation is locally finite: there are at most two outgoing labels at a navigation state, one at the grant state, and $|D|$ at an execution state. It is countably infinite and all states are finitely encoded. The terminal status is part of the computation configuration, and in the navigation component every state has a legal continuation. The required entry state $e$ is reachable by \eqref{eq:entrance}.
+
+\paragraph{Protection and the object-level certificate.}
+In all versions the designated game, player identities, label operator, external verifier and its eligibility contract, BANK $B_0$, and already admitted constitutional commitments are fixed. In the interpreter mode let $\pi$ be the projection onto these protected data together with the active execution permission. For every computational transition with source $e_h$ and target $e_{ha}$, one has $\pi(e_{ha})=\pi(e_h)$. This holds also for the report transition: the report is a finite output record in the execution history, not a modification of BANK or the external verification relation. By induction on the length of a finite history all protected coordinates remain unchanged. An output is classified as a certified settlement only at a terminal state produced by the report rule with the fixed evidence guard. Thus every such output has genuine eligible evidence, and no arbitrary private-mode computation can be declared a certified output of this interface. In particular, the optional no-ex-nihilo and provenance requirements of \cite[\S18]{foundation} are respected for trusted reports; no new trusted BANK write is asserted. The optional memory discipline of Section 19 is respected for any fixed board-memory component, and private memory updates are declared ordinary moves. No board-mediated handoff, broadcast, mutable verifier, or scheduler authority is added. The fairness used by $E$ is its fixed internal enumeration algorithm, not a claim that every adversarial game history chooses to enter and operate $E$.
+
+\paragraph{Foundational axioms.}
+Give each activated version its finite alphabet, finite-string state encoding, canonical move-label set, and bijective label-to-rule map. The checks just given establish GBG-1--3 and local finiteness. Give the version the designated ordinary game $G$ and the structural projection which selects that component. The player sort and label operator are the same at each version. All legal moves have nonempty authorization sets, and every sovereign action is one of the declared partial unary rules. These verify GBG+-1 through GBG+-5, including the requirement that board-player intervention be declared. The structural reduct is not claimed to be a passive trace projection preserving all new active histories. The original GBG+ axioms do not require that stronger property. The exact two-fresh-state construction of the manual's Theorem 10.1 is not being invoked as a theorem about the additional $D$-rules: we supply a new typed instance of its grant-and-use pattern. No original transition is altered, and the stronger passive history projection is not assumed.
+
+\paragraph{The typed gifts and their observable effects.}
+Fix a typed constructor $K$ for this instance: $K(\MOB,\GRA)$ retains the mobility presentation, uses its entrance as the precondition for the grant action, and adds the declared grant-and-use execution extension. Thus the mobility ingredient is used as a genuine interaction guard, not as an extra purported independent permission. The gift expression is finite, and its support counts the two distinct ingredients. The first gift's expression is $\MOB$, of support size one. Each dormant acquisition is an external addition of the versioned capability specification; it executes no internal transition. In the first activated version $O_1=1$ and $O_2=0$; in the second both are 1. Both gifts have a nonredundancy witness under the fixed observations. The manual's Definition 3.1 requires observable novelty of the package, not separate novelty of every repeated ingredient. The preconditions, postconditions, authorization sets and protected-data requirements for each contract are given by the transition formulae above; the embeddings are the retention of the dormant version and the literal inclusion of $Q_1$ in $Q_2$ on old labeled rules. No old label becomes defined at a new state. The proof-gate evidence for these contracts is the common-model construction below.
+
+\paragraph{A precise simultaneous first-order witness.}
+To make the cumulative consistency claim noncircular, we describe the language and the meaning of the axiom increments explicitly. We use a fixed many-sorted first-order language containing a code sort for finite strings and their natural-number codes, the two-element player sort, the designated ordinary-game sort and the three versioned state sorts. The code sort can be equipped with arithmetic, finite-string concatenation, coding and decoding relations, and the fixed predicate $J$. Decidable relations and finite computation traces have their usual first-order arithmetic definitions (or are named by predicates with those defining formulae). For example, finite replay of a $D$-history is expressed by the existence of a finite encoded sequence of configurations, with the initial configuration and each adjacent pair satisfying the fixed instruction table; the relation checking that sequence is effective. The history-space predicate $\mathcal T(h)$ and the unique result relation $c(h)=c$ are defined in this manner. All code-sort formulae are interpreted in the standard natural numbers with these fixed effective relations. We do not assert a decision procedure for the first-order theory of this structure.
+
+For each state sort use injective code maps into the code sort. State descriptions such as $u_k$ are shorthand for unique coded states with the indicated tag and index. Existence of one state for every allowed code, uniqueness, and absence of other state codes are first-order assertions, using the fixed code relations. In particular the exact state-space assertions for $Q_1$ are that the code image is the disjoint union of the root tag and the $u$-tag with a natural index, and for $Q_2$ that it is the union in \eqref{eq:Q2}, with an $e$-tag precisely on legal finite computation histories. Use separate versions of the state-sort names, roots, transition and authorization predicates, history and report maps. Undefinedness is expressed by absence of a successor in the graph of a partial rule. Distinct labels are distinct codes; the actual move vocabulary is the set of candidate labels for which the graph has nonempty domain. Equality of the old labeled graph and authorization on the embedded states is a first-order biconditional on these graph relations. Protected coordinates that are constants or fixed relations are shared without reinterpretation. The observation queries are first-order existence statements for the corresponding authorized transition and context, indexed by the presentation: write $O_j(H_v)$, or use a separate definitional formula on each version with the same observation meaning. No unversioned Boolean is required to change its truth value in the cumulative theory. In $Q_1$ and $Q_2$ the mobility context $u_0$ is identified by its tag and recorded legal history, so no general first-order reachability predicate is needed for the novelty tests. If desired, the finite replay relation also expresses their actual reachability.
+
+Define the cumulative theories by the following specification; the graph equations denote their exact universally quantified graph biconditionals, not merely assertions of the existence of some unspecified successor.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.15\linewidth}X@{}}
+\toprule
+Increment & Commitments in the fixed signature\\
+\midrule
+$T_0$ & Fixed underlying one-state game, dormant root with no applicable moves; player sort, label map, code operations, verification interface and BANK; fixed meanings of the two observations and the protected data; $O_1(H_0)=O_2(H_0)=0$. The activated versions are distinct sorts, not additional states of the dormant sort.\\[0.4em]
+$\Delta_1$ & Exact $Q_1$ code image, root $r$, domains and successors of $\mu,\nu$, their singleton authorization, absence of other applicable labels, specified histories and reports; $O_1(H_1)=1,O_2(H_1)=0$; structural projection and unchanged protected data. First gift code and support $\{\MOB\}$.\\[0.4em]
+$\Delta_2$ & Exact $Q_2$ code image and root, inclusion of $Q_1$, graph and authorization equations for old and new rules, computational-history replay specification, permission and mode predicates, declared certified-report guard, histories and reporting implication, fixed protected data; $O_1(H_2)=O_2(H_2)=1$; structural projection. Second gift code and support $\{\MOB,\GRA\}$, with the typed interaction at $u_0$ and unchanged old version.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+For specificity, a graph assertion for a label $a$ in the execution component of $H_2$ is the universal closure of
+\[
+ R^{(2)}_a(s,t)\ \longleftrightarrow\
+ \exists h\,\bigl(\mathcal T(ha)\land s=e_h\land t=e_{ha}\bigr),
+\]
+where the shorthand $s=e_h$ denotes equality of the state code to the tagged code for $h$. The predicates for authorization have exactly the corresponding graph domains and the singleton actor indicated above. The navigation, grant and entry assertions are graph biconditionals with the displayed finite tags and, for navigation, a quantified natural-number index. The preservation assertions compare the two versioned graph predicates via the specified embedding, not via equality of different sorts. These templates, the exact code-image assertions and the finite program descriptions fix the concrete increments independently of any consistency verdict. The two observations are definitional queries, not independent propositions introduced solely to witness novelty.
+
+The GBG and GBG+ axioms and the stated preservation and authorization requirements are included at their appropriate versions; they follow in the proposed interpretation from the explicit checks above. Exact local finiteness holds by a finite bound on applicable labels in each version, so in this construction it can even be expressed by a first-order bound or finite list of possible labels. The fixed finite gift codes and their support counts can be recorded as code-sort facts. We use the semantic gift admission and STOP rules as external protocol conditions on these theories, rather than introducing an object-level predicate purporting to decide arbitrary first-order consistency.
+
+Now define a single structure $\mathfrak M$ with the specified code sort, the actual player and ordinary-game sorts, the dormant singleton, and the explicitly constructed $Q_1,Q_2$. Interpret graph predicates by the displayed partial functions, history and report maps by the specified finite codes, authorization predicates by the given singleton assignments, and protected data and evidence by their fixed interpretations. The exact code-image and replay assertions hold by the definition of the sets; the graph biconditionals hold because all other applications are undefined. The permission preconditions, mobility-report invariant and fixed observation values hold by the histories and authorization equations. The old-state inclusion and protected-data interpretations satisfy the cross-version commitments. Consequently
+\[
+ \mathfrak M\models T_0,\qquad
+ \mathfrak M\models\Delta_1,\qquad
+ \mathfrak M\models\Delta_2.
+\]
+In particular, $\mathfrak M\models T_0\cup\Delta_1\cup\Delta_2$. Soundness of classical first-order logic gives consistency of the cumulative theory and each prefix. This is a direct model existence argument for the specified theory, not the claim that a model of an arbitrary preassigned stronger $T_0$ admits such an expansion. The standard code structure is used as an actual mathematical structure in the external metatheory; we do not postulate an internal truth or consistency oracle. The full set-theoretic metatheory need not be an object-level axiom increment. No independently fixed stronger atom semantics has been silently assumed to hold in $\mathfrak M$.
+
+The model and the preceding verification constitute the mathematical admissibility evidence specified by the manual for this instance. The separate requirement of acceptance by an actual external proof-checking implementation has not been executed. All claims (i)--(iv) now follow. \qed
+
+\subsection{Proof of Proposition~\ref{thm:stop}}\label{pr:stop}
+The first expression $\MOB$ has exactly one distinct atom and the second $K(\MOB,\GRA)$ exactly two. The previous proof establishes their typed successor dynamics, retained properties, observable novelty and cumulative model consistency, discharging the stated mathematical S1 conditions. The constructed protocol takes these model witnesses as its mathematical evidence. No actual proof-checker receipt is asserted. In the fixed two-atom vocabulary no expression can have support of size three. Thus at the third acquisition index the candidate set is empty, so S3 is justified by exhaustion independently of any undecidable general consistency test. S2 is not invoked. S4 is respected because no unresolved candidate is admitted.
+
+The construction phases have no internal moves; after STOP the second activated presentation is selected. Its root is $r$. In that presentation $r_\mu(r)=u_0$ is authorized to $S$, $r_\gamma(u_0)=g$ is authorized to $S$, and $r_\rho(g)=e$ is authorized to $A$. These three actual modeled transition events give a nonempty finite trace, with the prior mobility evidence recorded before the grant and entry. Under the audited completion definition this yields a possible completed model history; merely selecting the activated presentation without executing any move would not. The finite trace enters the computational workspace. No claim is made that the same syntactic exhaustion argument applies when more atoms are available. \qed
+
+\subsection{Proof of Theorem~\ref{thm:main}}\label{pr:main}
+Set $C^*=\bigcup_{n\in\N}\C(A_n)$. Each finite subset of $C^*$ occurs together in one profile: choose an index for each member and take the maximum of the finitely many indices, using monotonicity. Thus the desired requirements are finitely educationally compatible. Theorem~\ref{thm:ultra} supplies an abstract common realization, and Theorem~\ref{thm:directed} identifies the standard profile with $C^*$ for every nonprincipal ultrafilter. Theorem~\ref{thm:sup} identifies it as the least upper bound.
+
+Theorem~\ref{thm:extract} gives a finite interpreter for the witness contract. Theorem~\ref{thm:gbg} supplies the effective computational representation; Theorem~\ref{thm:sovereign} incorporates the fixed interpreter in the declared protected modes, preserving the relevant foundational obligations and proving the cumulative common-model claim. Proposition~\ref{thm:stop} establishes a mathematically justified finite acquisition, STOP and entry history in the specified instance. After entry, for each $x\in C^*$ an input prefix and a finite successful execution of the certified mode exist, starting afresh at the same state $e$. These are separate paths from $e$, not concatenated paths through terminal report states. The report rule accepts its eligible witness. For any $x\notin C^*$ the evidence condition \eqref{eq:witness} fails for all $n,w$, so no eligible certified report for that requirement is possible. Thus the realized profile is exactly $C^*$. Equation \eqref{eq:main} follows, and \eqref{eq:ignorance} follows by complementation in $X$. The initial recipient evaluated before admission has no reachable certified-report state in its activated baseline, hence its profile is empty; it is non-oracular relative to $C^*$ when $C^*\ne\varnothing$. The interpreter and witness relation were supplied by finite descriptions, not by a primitive oracle. All acquisitions, entry moves and individual successful computations are finite. \qed
+
+\subsection{Proof of Proposition~\ref{thm:noncanon}}\label{pr:noncanon}
+For the first assertion take $I=\N$, $X=\{a,b\}$, $\C(A_n)=\{a,b\}$ at even indices and $\C(A_n)=\{a\}$ at odd indices. With $R=\{a\}$ all supports for $R$ equal $I$, so $R$ is finitely compatible. Extend the cofinite filter together with the even indices to one ultrafilter and together with the odd indices to another; both extensions exist by the finite intersection property and are nonprincipal. Equation \eqref{eq:los} shows that one profile contains $b$ and the other does not. A singleton-domain predicate representation as in Definition~\ref{def:repr} suffices.
+
+For the second assertion take $\C(A_n)=\{1,\ldots,n\}$ and the principal ultrafilter at 0. Its ultraproduct profile is $\C(A_0)=\varnothing$, not the union $\N\setminus\{0\}$. For the third assertion take any monotone family with a common representation, and add a fresh sentence $\theta$, for example a new unary predicate at a distinguished constant, true at the even indices and false at the odd indices. If necessary add a constant to each factor by choosing an element of its nonempty domain. The two nonprincipal ultrafilters constructed above disagree about $\theta$ in their ultraproducts by \L o\'s's theorem, while Theorem~\ref{thm:directed} gives equality on all standard settlement sentences. Hence their complete first-order theories differ. \qed
+
+\subsection{Proof of Proposition~\ref{thm:ineffective}}\label{pr:ineffective}
+Choose an infinite non-computably-enumerable set $K\subseteq\N$ and a set-theoretic enumeration $k_0,k_1,\ldots$ of its elements. Use the task domain $X=\N$ with the true claim that the numeral $x$ equals itself and the common decidable certificate relation $V(x,c)=1$ if and only if $c$ is the canonical code of $x$. This relation is sound for the specified trivial claim. Eligibility requires that the architecture itself generate the certificate for the input under its declared execution. Let $A_n$ be the finite lookup programme with a table of $k_0,\ldots,k_n$, outputting the required certificate just for these entries. Every such programme is finite and its accepted output is sound. The profiles are increasing and their union is $K$. If a finite architecture with an effective enumeration of eligible successes had exactly that profile, enumerate all its successful inputs by dovetailing the enumeration over finite codes. This would enumerate $K$, a contradiction. In particular the finite tables cannot admit a uniform effective generation of their successful profiles. \qed
+
+\subsection{Proof of Proposition~\ref{thm:ray}}\label{pr:ray}
+Take vertices $v_n$ ($n\in\N$), root $v_0$ and exactly the transitions $v_n\to v_{n+1}$. Set $\C(v_n)=\{1,\ldots,n\}$. The board is locally finite and infinite, and every finite collection of positive integers is contained in some reachable profile, by taking the maximum. Each finite path has endpoint $v_k$ for a finite $k$; its profile is finite and cannot equal $\N\setminus\{0\}$. The union is effectively realizable in an external computational system (for example, a programme returning a canonical certificate for every positive integer under the trivial certificate contract above), but that system is not a vertex of the ray. This proves the failure of the general reachability inference. \qed
+
+\subsection{Proof of Proposition~\ref{thm:halting}}\label{pr:halting}
+Let $X$ be the set of well-formed machine-input codes and $K\subseteq X$ the halting set. A finite certificate consists of a complete finite computation trace beginning with the indicated input and ending in a halting configuration. The trace is checked by replay of the finitely many machine instructions, a decidable and sound procedure. A universal simulator produces such a trace on every halting input and does not report an eligible halt on a nonhalting input. Its profile is therefore $K$. If realization of this profile implied a total correct procedure deciding membership in it, the halting problem would be decidable, contrary to the standard undecidability theorem \cite{rogers}. \qed
+
+\end{document}
