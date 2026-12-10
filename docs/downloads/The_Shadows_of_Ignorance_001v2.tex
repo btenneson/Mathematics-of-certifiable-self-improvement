@@ -1,0 +1,403 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.88in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,tabularx,enumitem,xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193B52}
+\definecolor{light}{HTML}{EDF4F7}
+\definecolor{accent}{HTML}{18766B}
+\pagestyle{fancy}\fancyhf{}\lhead{\small The Shadows of Ignorance}\rhead{\small Research expedition 001}\cfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{3em}
+\setlist{itemsep=2pt,topsep=3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\A}{\mathcal A}
+\newcommand{\X}{\mathcal X}
+\newcommand{\K}{\mathcal K}
+\newcommand{\I}{\mathcal I}
+\newcommand{\N}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\src}[1]{\textsf{[#1]}}
+\newcommand{\YES}{\textcolor{accent}{Y}}
+\newcommand{\NO}[1]{\textsf{#1}}
+\tikzset{nodebox/.style={draw=ink,fill=light,rounded corners=3pt,align=center,inner sep=6pt,font=\small},arr/.style={-{Stealth[length=2.5mm]},thick,draw=accent}}
+\hypersetup{pdftitle={The Shadows of Ignorance -- audited revision v2},pdfauthor={Brian Tenneson}}
+\begin{document}
+\begin{center}
+{\small\scshape AMLD 3.0 / Research Expedition 001}\par\vspace{8pt}
+{\LARGE\bfseries\color{ink} The Shadows of Ignorance}\par\vspace{6pt}
+{\large The Theoremgraph of Minimum Ignorance and the Mathematical Foundations of AMLD 4.0}\par\vspace{10pt}
+Brian Tenneson --- research direction and originating concepts\par
+AI-assisted mathematical development and internal Atlas-style review\par
+December 2026 \quad $\vert$ \quad Research manuscript 001, audited revision v2
+\end{center}
+\textbf{Abstract.} We examine whether the diverse notions of ignorance in the supplied oracle corpus are shadows of a common mathematical concept. We distinguish set-valued missing knowledge, weighted and density minima, independent total settlement, information-fiber ambiguity, statistical estimation, budgeted competence, and warranted reflection. On a fixed profile contract, least ignorance is equivalent to minimizing every strictly positive summable weighting; the implication order is determined with counterexamples. On a finite independent binary-coordinate model we prove exact equality, up to a known scale, of weighted missing-coordinate ignorance, expected fiber ambiguity, conditional entropy and optimal squared-error risk. For arbitrary finite deterministic observations, refinement is equivalent to simultaneous optimality relative to all binary query tests against the compared observation. These are genuine bridges, not just a tuple of definitions. We show where they break: loss-specific minima can conflict even for one query, individually optimal shadows can be incompatible, and attainable extrema need not be recognizable or reachable. A typed graph and qualification-complex construction connect the results to finite education and the nine upper-tier AMLD functions. We recommend a self-aware, domain-relative settlement oracle with full-support operational ignorance as the first AMLD 4.0 engine, retaining separate specialist objectives. A universal common parent of all original oracle notions and an integrated native GBG+S realization remain open.
+
+\textbf{Evidence and limits.} Source: the supplied \texttt{oracle math 12-4-2026(3).zip} and AMLD 3.0 bootstrap plus HOSP 001 module. There are 58 PDF entries (758 total pages); SHA-256 deduplication yields 44 distinct PDFs, one empty, and 551 pages across the 43 nonempty distinct PDFs. All nonempty distinct files were text-extracted and keyword-screened. Selected principal definitions and proofs were inspected closely; the accompanying inventory and page-index preserve the screening scope. This is not a guarantee that every semantic variant in 551 pages has been captured or a line-by-line audit of the entire archive. Source IDs refer to the exact filenames and hashes in the inventory; page numbers below are physical PDF pages. The graph is complete for the explicitly frozen core predicates and stated regimes, not for every possible cross-contract interpretation. No outside models, paid services, independent verifier, deployment, BANK mutation, or sovereign admission was used. All new proofs are conventional written arguments. Computational checks are finite, local, and not formal proof certificates. Overall integrated settlement disposition: U. The v2 audit uses the supplied PDF and LaTeX only; source-archive verification remains outside its evidence scope.
+\clearpage
+\tableofcontents
+\clearpage
+\section{Pass 1: Omnicartographer --- source and definition register}
+\subsection{Frozen scope and the distinction between three graphs}
+Let a contract specify the comparison class $\A$, object and query types, admissible evidence, access and initialization, legal operations, resource accounting, and whether knowledge means a present ledger, an eventual run, or an independent budgeted query. The class is nonempty unless explicitly analyzing infeasibility. An object-level verifier and metawarrant checker are distinct. For all uses of a set of true propositions, soundness is relative to the declared semantics.
+
+There are three different structures: (a) the \emph{implication graph} on qualifications, with arrows proved under a fixed hypothesis regime; (b) the \emph{shadow graph} on representations, with arrows encoding factorization or certificate transport; and (c) the \emph{education graph} of lawful reachable configurations, with charged transitions. An implication is not an installation; a representation map is not a proof of reachability. A theorem's support DAG, with proof premises as vertices, is a further distinct object. We use ``theoremgraph'' for (a), annotated by proof dependencies and bridges.
+
+\subsection{Principal definitions, transcribed and typed}
+\small
+\begin{longtable}{@{}p{0.16\linewidth}p{0.50\linewidth}p{0.28\linewidth}@{}}
+\toprule Family & Definition / contract & Source and physical page \\\midrule\endhead
+Epistemic & $I(A)=T\setminus K(A)$, with $K(A)$ the actual accepted knowledge under the frozen access convention. Oracle iff $\nexists B:I(B)\subsetneq I(A)$. Least oracle iff $I(A)\subseteq I(B)$ for all $B\in\A$. & \src{16}, Def. 2.1, pp. 2--3; \src{15,17} earlier/parallel editions; \src{06} p.1; \src{08} Def.2.1 p.2; \src{34} Def.2.1 p.4; \src{44} Def.1 p.2.\\
+Current vs eventual & $K_t$ accessible at a finite tick; eventual $K=\bigcup_tK_t$ under the stated run; $K^*=\bigcup_{A\in\A}K(A)$, $I^*=T\setminus K^*$. Least iff $K(A)=K^*$. In \src{11} current profile is primary. & \src{11} Def.1.1 p.2, Def.2.1 p.3, Prop.5.1 p.6; \src{44} pp.1--2; \src{16} pp.2--3.\\
+Measured & $m(I_t)$ for a probability measure, with permanent retention giving $m(I_{t+1})=m(I_t)-m(G_t)$. Zero need not mean empty without full support on countable atoms. & \src{11}, Thm.2.2 p.3, Cor.7.2 p.8.\\
+Weighted / density & $J_w(P)=\sum_{q_i\in I(P)} w_i$, $w_i>0$, $\sum_iw_i<\infty$; $D_w(P,O)=\sum_iw_i|\one_{K(P)}(q_i)-\one_{K(O)}(q_i)|$. Density $J(P)=\limsup_m |I(P)\cap\{q_0,\ldots,q_{m-1}\}|/m$. & \src{44}, pp.2--4, Prop.1, Thm.2, Cor.2; \src{35}, p.3 (strict inclusion-monotone scores).\\
+Bounded profile & $K_{\le b}(A)$: valid output obtainable under budget $b$ and a specified run/reset contract; $\widehat K(A)=\{(\phi,b):\phi\in K_{\le b}(A)\}$. These labels encode attainability, not necessarily asserted truths. & \src{16}, Sec.7 p.8; \src{13,38}, Def.1.1 p.3.\\
+Settlement & $O_D(C)$: on every input in $D$, independently terminates with an appropriate correct accepted certificate under frozen query initialization; all admissible branches under specified policy if nondeterministic. No uniform deadline required. & \src{32}, Def.1.2 p.2; \src{21}, Def.2.1 p.2; \src{35}, Def.2.1 p.3; \src{10}, Def.2.2 p.2.\\
+Operational score & $I(C)=d+\sum_{n\ge1}2^{-n}\one_{\neg\mathrm{CanSettle}(C,x_n)}$, $d\ge0$. Domain enumeration and settlement contract fixed. The source parity example attains $d$; general scores need not. & \src{10}, pp.5--6; \src{32}, pp.4--5.\\
+Additional epistemic deficit & $I_h(C)=I(C)+\sum_{j=1}^h\lambda_j(1-z_j(C))$ for accessible environmental records $z_j\in\{0,1\}$, $\lambda_j>0$. & \src{10}, Prop.6.1 pp.6--7.\\
+Self-awareness & $\mathrm{SAO}_D=O_D\land K_CO_D$; $\mathrm{MSAO}_D=O_D\land I(C)=\delta^*\land K_CO_D\land K_C(I(C)=\delta^*)$. Here $K_C$ means accessible sound accepted warrant authenticated to the subject. The source assumes an attained minimum for this goal. & \src{32}, Def.1.2 p.2; \src{10}, Def.2.2 p.2; \src{14}, pp.4,6 distinguishes competence and reflection.\\
+Specialization & $b_i=\inf_{C\in\A_i}I_i(C)$, $d_i=\inf_{M\in\A}I_i(\pi_iM)$, $I(M)=\sum_iw_iI_i(\pi_iM)$, $w_i>0$. Independent classes and common-domain projections frozen. & \src{35}, Def.1.1 p.1, Thm.1.2 pp.1--2.\\
+Observation / ambiguity & $C_o(w)=\{v:o(v)=o(w)\}$, $I_i(o)=\sum_{w\in W}\mu(w)(|q_i[C_o(w)]|-1)$, $\mu(w)>0$. Finite world and query families; certificate and identity separate. & \src{35}, Def.7.1 and Thm.7.2 p.10; \src{39}, Def.3.1 and Thms.3.2--3.5 pp.2--3; \src{41}, Thm.7.2 p.13.\\
+Functional / stunted & A functional oracle realizes correct specification $F:D\to Y$; a restricted interface realizes a declared restriction or coarsening. Strict stunting: source determines output but not conversely on a specified candidate family. & \src{39}, Def.2.1 p.2; \src{35}, Def.2.1 p.3 requires certified autonomous execution for effective settlement.\\
+Estimator & Ideal conditional mean minimizes squared error; not defined as the same predicate as extremal oracle. We formalize the finite estimator bridge below rather than attribute it to an unrecovered donor. & \src{11}, p.2 explicitly distinguishes estimator ignorance (citing earlier HU work).\\
+Cartography & $H_G(\phi)=\inf_{\pi}C(\pi)$ over valid settlement routes; navigation regret $N_{A,G}-N_{\Omega,G}$. Correct information is not the act of settlement. Omnicartographer gives nearest admissible geodesic/direction when defined. & \src{02}, pp.3--4; \src{04}, corrected handoff version pp.3--4; \src{05}, Defs.3.1--3.2 pp.3--4.\\
+Completion / promotion & $H(K)=K$ for handoff-complete; $P(K)\le K$ for every allowed $P$ for promotion-complete (combined closure fixed point). These are operation-relative. & \src{05}, Defs.16.2,17.1 pp.13--14.\\
+Omni query/action & All queries in $Q$ receive specified correct certified answers, and every declared admissibly realizable $x\rightsquigarrow y$ can be realized or directed. & \src{05}, Def.20.8 p.28; Prop.20.9 p.28; \src{41}, Sec.10.\\
+Role / guidance & Ideal role map $O_{\rm role}:\phi\mapsto\{P,R,I,C,U\}$ under frozen semantics. Resource, strategy, certificate interfaces distinct; labels not certificates. & \src{20}, Def.4.1 and Sec.5 p.5; \src{30} corresponding version; \src{31}, Def.5.2 p.6.\\
+Hyperfinite & $K_i^{\le r}\phi$ warranted at resource $r$; $\mathrm{Omni}(H)=\bigwedge_{n\le H,\,T\vdash\phi_n}{}^*K_i^{\le H}\phi_n$ in stipulated internal encoding; $O_i(H)=\max_{n\le H,T\vdash\phi_n}{}^*c_i(\phi_n)$ when defined. $O_H:F_H\to\{P,R,I,C,U\}$ ideal role oracle. & \src{13,38}, Defs.1.1,3.1,4.1,7.1 pp.3--6. Nonstandard idealization, not a machine resource.\\
+Truth source / testimony & Ideal halting answer $H(e)$; admission $\mathrm{Adm}^{\tau}_t(\phi)=\mathrm{Cert}_t(\phi)\lor(\mathrm{Att}_t(\phi,O_T)\land\mathrm{Trusted}_{\tau}(O_T,\phi))$. Authenticated source and relay are not formal proof. & \src{26}, Def.2.4 p.3; \src{28}, p.2; \src{01,29}, pp.2--4; \src{27}, p.6.\\
+Education / autonomy & ESS: executable self-directed educational control, independent readiness/diagnosis and correction; terminal leastness iff coverage of $K^*$; fair run is eventual coverage, not finite current attainment. & \src{11}, Thm.6.1 pp.6--7, Cor.7.1 and Thm.7.4 p.8, Thm.9.1 pp.9--10; \src{21}, Thm.3.1 p.3.\\
+Joint qualification & $F(J)$ minimum charged legal finite history cost satisfying $J$; $\mathcal Q_B=\{J:F(J)\le B\}$. Full-information attainment horizon $h_G$, warrant horizon $h_E$, common adaptive worst-case cost $D(C)$. & \src{34}, Def.5.1 p.9 and Def.6.1 p.11.\\
+\bottomrule
+\end{longtable}
+\normalsize
+The table is a typed transcription, not a new definition replacing any source. The term ``minimum'' may denote a least set, a minimal set, an attained scalar infimum, a fixed point, a complete query interface, or a qualification with a warrant. The source authors explicitly warn against identifying these. The complete inventory includes historical drafts, duplicate files, corrected editions, and attestations that do not introduce a new minimum-ignorance criterion. See Appendix A for the coverage map. The HOSP module calls knowledge lights binary accepted certificates and explicitly separates them from physical/synthetic signal light and dark equality-only search (\S3); this is not a license to identify darkness with every ignorance metric.
+\section{Pass 2: Settlement --- the set-theoretic core}
+Freeze a countable truth or typed obligation universe $T=\{q_0,q_1,\ldots\}$ (finite versions are permitted), a nonempty class $\A$, and the same profile for each member. All results here apply to any admissible family $\mathcal F=\{I(A):A\in\A\}\subseteq\mathcal P(T)$. Each arrow is a universally quantified implication about one member of one such class. Minima mean attained minima, not infima alone.
+
+\begin{definition}[Core qualifications]
+For $I\in\mathcal F$, write $Z$ for $I=\varnothing$; $L$ for $I\subseteq J$ for every $J\in\mathcal F$; $M$ for no $J\in\mathcal F$ properly contained in $I$; $W_w$ for $J_w(I)\le J_w(J)$ for all $J\in\mathcal F$ with a fixed strictly positive summable weight $w$; $U_w$ for this inequality for every such weighting. For a countably infinite fixed enumeration, $D$ means minimization of the upper asymptotic density $\overline d(I)$. In this section $D$ is a density predicate, not the settlement-domain symbol used later.
+\end{definition}
+\begin{theorem}[Universal weighting bridge]\label{th:weight}
+$Z\Rightarrow L\Leftrightarrow U_w\Rightarrow W_w\Rightarrow M$, and $L\Rightarrow D$ for countably infinite $T$. On a countably infinite universe, no further implication among $Z,L,W_w,M,D$ holds in the general regime (the counterexamples for $W_w$ can be made for any fixed positive summable weight). Finite universes can have additional implications for particular weight systems or cardinalities. A least profile minimizes every inclusion-monotone scalar ignorance functional, whether or not strictly monotone.
+\end{theorem}
+\begin{proof}
+The empty set is least. A least set is contained in every competing set, so all monotone scores are minimized, including upper density and positive weighted sums. Conversely if $I\not\subseteq J$ for some $J$, choose $q_k\in I\setminus J$ and strictly positive summable weights with $w_k>\sum_{i\ne k}w_i$ (rescale if desired). Then $J_w(I)>J_w(J)$, contradicting universal optimality. Proper containment strictly lowers a positive weighted sum, hence $W_w$ implies $M$. The counterexamples below establish the remaining claims.
+\end{proof}
+
+\textbf{Counterexample register (infinite $T$, all sets explicit).} Let weights be $w_i=2^{-(i+1)}$ for the displayed examples. A subject is the first set listed except where specified. All examples can be realized as restricted effective certificate-output programs on a computably enumerated family of simple tautologies; for each listed computable ignorance set enumerate its complement with checked certificates. These are not changes to the actual AMLD class.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule ID & Admissible ignorance sets & Properties and failed implications\\\midrule
+C1 & $\{\{q_0\}\}$ & $L,W_w,M,D$ true; $Z$ false. Nonzero least ignorance.\\
+C2 & $\{\{q_1\},\{q_0\}\}$ & $W_w,M,D$ true; $L,Z$ false. The other member is minimal but not weighted-minimum.\\
+C3 & $\{\{q_i:i\ge2\},\{q_0\}\}$ & Tail is $W_w,M$ but not $D$ or $L$; singleton is $D,M$ but not $W_w$.\\
+C4 & $\{\{q_0\},\varnothing\}$ & Singleton is $D$ but not $M,W_w,L,Z$.\\
+C5 & $\{\{q_i:i\ge n\}:n\in\N\}$ & No $L,M,W_w,Z$ attained, despite weighted infimum zero; every member minimizes density 1.\\
+\bottomrule\end{tabularx}
+\end{center}
+For arbitrary positive summable weights on infinite $T$, choose a sufficiently late tail not containing a fixed $q_k$ whose weight exceeds the entire tail mass; this gives the reversal in C3. For C2 with arbitrary positive summable weights on an infinite universe, fix $k$ and choose $j\ne k$ with $w_j<w_k$ (summability implies $w_j\to0$). The family $\{\{q_j\},\{q_k\}\}$ has incomparable members; the cheaper is a weighted minimum but not least, while the dearer is minimal but not a weighted minimum. For a finite universe equal weights may create ties; the complete negative ledger is asserted for the infinite regime only. Density of finite sets is zero and of a cofinite set is one.
+
+\subsection{Complete pairwise ledger for the core}
+Rows imply columns. Y means theorem; an ID means a concrete counterexample to that implication. $U_w$ is identified with $L$, not counted twice. The density column applies only to infinite enumerations; fixed finite cases instead use positive or weakly monotone scalar measures. C3's subject switches when indicated; C2's other member refutes $M\Rightarrow W_w$.
+\begin{center}
+\begin{tabular}{c|ccccc}\toprule & Z & L & $W_w$ & M & D\\\midrule
+Z & Y&Y&Y&Y&Y\\
+L & C1&Y&Y&Y&Y\\
+$W_w$ & C1&C2&Y&Y&C3\\
+M & C1&C2&C2&Y&C3\\
+D & C1&C4&C4&C4&Y\\\bottomrule\end{tabular}
+\end{center}
+\begin{theorem}[Directedness and realized ceilings]\label{th:direct}
+If knowledge profiles are upward-directed (equivalently ignorance sets downward-directed within $\mathcal F$), then $M\Leftrightarrow L\Leftrightarrow U_w\Leftrightarrow W_w$. A least profile exists iff $\bigcap_{J\in\mathcal F}J\in\mathcal F$. If $\varnothing\in\mathcal F$, every least profile is empty. In a directed class, $Z$ is still strictly stronger than $L$ without that last assumption.
+\end{theorem}
+\begin{proof}For minimal $I$ and any $J$, directedness supplies $J'\in\mathcal F$ contained in $I\cap J$. Minimality forces $J'=I$, hence $I\subseteq J$. The rest follows by Theorem~\ref{th:weight} and the intersection characterization. C1 and C5 are directed.\end{proof}
+This recovers \src{16}, Thm.3.1. Its Baire equivalence (Thm.4.1, p.4) has the additional countable-union and positive-information topology hypotheses. In that regime, each positive-membership basic set for an attainable truth is dense by directedness. A countable intersection of these is precisely the greatest profile, if present. Without it the space is a union of closed nowhere dense omissions; with it every nonempty open contains that profile. Hence Baire, nonmeagerness of the space in itself, and existence of a greatest profile coincide. This is an \emph{existence} theorem about a profile space, not a claim that each individual ignorance set is topologically small. Product-closed directed profile families attain their union (Thm.4.2); an unattained limit is not an admissible machine.
+
+\begin{theorem}[Convergence is not attainment]\label{th:conv}
+For positive summable $w$, weighted symmetric-difference distance tends to zero iff membership converges pointwise. If the comparison oracle has greatest knowledge, $J_w(P_n)-J_w(O)=D_w(P_n,O)$. Neither convergence implies finite attainment nor equal scalar score implies profile equality in general.
+\end{theorem}
+\begin{proof}Each differing coordinate costs its positive weight, so convergence of distance forces eventual agreement there. Conversely choose a finite prefix with arbitrarily small remaining mass and use simultaneous eventual agreement on that finite prefix. For greatest knowledge, the ignorance differences have one sign and the stated identity follows. C5 gives nonattainment. For equal weighted sums use equal weights on two distinct atoms with singleton ignorance sets. Density zero can leave a permanently missing atom (C4).\end{proof}
+This is the repair in \src{44}, Thm.2 and Cor.2, not a new priority claim. The new emphasis is its position in the theoremgraph. $K_{\le b}$ and eventual $K$ are also different: equal eventual output can have arbitrarily delayed discovery, so eventual extremality does not imply budget extremality. With a fixed cost contract whose attainable outputs are monotone in the nonnegative integer budget (unused budget may be left unspent), let $h_A(q)$ be the least budget admitting the output (infinity if none). Then $\widehat K(A)\supseteq\widehat K(B)$ iff $h_A(q)\le h_B(q)$ for every $q$. This follows by threshold membership; if a positive cost is only an unattained infimum, retain the actual attainability relation instead. Cost dominance implies eventual coverage dominance only when eventual coverage equals the union of these budgeted experiments. The converse fails by delayed output.
+\section{Pass 3: Theoremgraph --- typed implication DAGs}
+\subsection{Core and regime changes}
+\begin{center}
+\begin{tikzpicture}[node distance=11mm and 17mm]
+\node[nodebox] (z) {Z: zero ignorance};
+\node[nodebox,below=of z] (l) {L = $U_w$: least set\\all positive weights};
+\node[nodebox,below left=of l] (w) {$W_w$: one positive\\weighted minimum};
+\node[nodebox,below right=of l] (d) {D: minimum density};
+\node[nodebox,below=of w] (m) {M: inclusion-minimal};
+\draw[arr] (z)--(l);\draw[arr] (l)--(w);\draw[arr] (w)--(m);\draw[arr] (l)--(d);
+\end{tikzpicture}
+\end{center}
+All displayed edges follow from Theorem~\ref{th:weight}; the graph is its transitive reduction. Under downward-directedness, contract $M,W_w,L$ into one vertex by Theorem~\ref{th:direct}; $Z$ points to that vertex, which points to $D$. If a zero member exists, all $Z,L,W_w,M$ are equivalent even without directedness (a nonempty set has the zero member as strict improvement). Density can still be minimal with a sparse nonempty set. These graphs are not merged across different classes or different time conventions.
+
+\subsection{Settlement and recognition ledger}\label{sec:rec}
+Return to a frozen query domain $D$, and let $O=O_D(C)$; $N$ means attaining the specified numerical ignorance minimum (even if positive). Let $K_O$ and $K_N$ denote accessible authenticated sound warrants of those facts; $MO=O\land N$, $MS=O\land N\land K_O\land K_N$. With factivity, $K_O$ is SAO and $MS=K_O\land K_N$. The $3\times3$ status space (false, true without warrant, true with warrant) per qualification gives the following complete logical implication ledger. This is an abstract factive qualification model, not a proof that every cell is reachable in a given architecture.
+\begin{center}\small
+\begin{tabular}{c|cccccc}\toprule & O & N & $K_O$ & $K_N$ & MO & MS\\\midrule
+O & Y&--&--&--&--&--\\
+N & --&Y&--&--&--&--\\
+$K_O$ & Y&--&Y&--&--&--\\
+$K_N$ & --&Y&--&Y&--&--\\
+MO & Y&Y&--&--&Y&--\\
+MS & Y&Y&Y&Y&Y&Y\\\bottomrule\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[node distance=10mm and 10mm]
+\node[nodebox] (ms) {MS: warranted minimum-ignorance oracle};
+\node[nodebox,below left=of ms] (ko) {$K_O$ (SAO)};
+\node[nodebox,below=of ms] (mo) {MO: $O\land N$};
+\node[nodebox,below right=of ms] (kn) {$K_N$};
+\node[nodebox,below=15mm of ko] (o) {O: total settlement};
+\node[nodebox,below=15mm of kn] (n) {N: minimum score};
+\draw[arr] (ms)--(ko);\draw[arr] (ms)--(mo);\draw[arr] (ms)--(kn);\draw[arr] (ko)--(o);\draw[arr] (mo)--(o);\draw[arr] (mo)--(n);\draw[arr] (kn)--(n);
+\end{tikzpicture}
+\end{center}
+The edges are definitional or factive, not necessitation. To refute any unmarked arrow in the abstract ledger choose the two truth/warrant coordinates independently with the row true and column false. Concrete designs use a correct total finite-domain solver or one omitting an input, an independent fixed record-based ignorance functional (zero iff the record is present), and optional correctly bound warrants of true qualifications under a sound typed checker. Finite tables and independent record slots realize the logical patterns in a restricted comparison class with an attained score zero; omit a warrant without removing the capability. No false warrant is used. More restrictive actual architectures can eliminate cells. Source \src{10}, Prop.6.1 supplies an explicit operational-plus-record example of $O$ without $N$; \src{21}, Prop.2.2 separates attainment from recognition.
+
+\begin{theorem}[Pure operational bridge]\label{th:op}
+Fix a duplicate-free enumeration of $D$, a single authorized uniform initialized procedure for each learner, and let $\mathrm{CanSettle}(C,q)$ mean that this procedure terminates with a correct accepted settlement for that input, with the stipulated branch quantifier. Put $J_{op}(C)=d+\sum_iw_i\one_{\neg\mathrm{CanSettle}(C,q_i)}$, where $d$ is fixed and $w_i>0$ summable. Then $O_D(C)\Leftrightarrow J_{op}(C)=d$. If at least one admissible total solver exists, $N\Leftrightarrow O_D$ for this score. Without such existence, a minimum may be positive and non-oracular.
+\end{theorem}
+\begin{proof}Every summand is nonnegative and each missing query contributes a strictly positive term. The common procedure quantifier is essential. The lower bound $d$ is attained precisely by total settlement, so existence identifies the minimum with $d$. A class consisting of a single partial solver gives the last counterexample.\end{proof}
+Under this regime the recognition graph contracts $O,N,MO$. $K_O$ and $K_N$ need not contract unless the authorized metaverifier accepts the bridge in both directions and the learner can retrieve the transported warrant bound to the same configuration. Even logically equivalent statements need not be equally accessible. The source \src{10} pp.5--7 demonstrates how extra independent record flags can break the converse from $O$ to $N$ while keeping all scores nonnegative.
+
+\subsection{Further edges and cross-type disposition}
+\small
+\begin{longtable}{@{}p{0.28\linewidth}p{0.41\linewidth}p{0.25\linewidth}@{}}\toprule From / to & Edge or barrier & Evidence\\\midrule\endhead
+Least eventual knowledge / settlement & No general implication either way: a proof enumerator can know all certifiable truths eventually but lack a total answer contract for negative inputs; a solver may have no persistent accessible ledger. Equivalent only if same typed query and knowledge labels, uniform executable equivalence of the two membership tests, and attainable full coverage. & \src{16}, Thm.5.1 and Cor.5.2; Theorem~\ref{th:op}.\\
+Full bounded profile / eventual profile & Budget-by-budget dominance implies eventual dominance under union semantics, not converse. A uniform finite bound implies per-input termination; the converse fails on unrestricted infinite domains (e.g. input-dependent delays). & Threshold argument, \S2.\\
+Functional oracle / settlement & Total certified autonomous functional answer implementation implies settlement on the same contract. Bare correct function or external service does not. Settlement on $D$ gives the corresponding answer specification if accepted answers are single-valued (otherwise a selection). & \src{39} Def.2.1; \src{35} Prop.2.2.\\
+Omni query/action / functional & First conjunct supplies the certified query interface. Reverse fails if a required admissible transition is inaccessible to the oracle/director. Neither adds sovereignty. & \src{05} Def.20.8.\\
+Role/resource/strategy / certificate & No generic implication. A correct role bit can coexist with absent proof generator; certificate output alone need not optimize resource or strategy questions. Typed effective reductions can create particular bridges. & \src{20} Sec.5; \src{31} cost comparisons.\\
+Handoff or promotion fixed point / least & Greatest profile is fixed under admissible inflationary operations. Reverse false: identity operation fixes every profile, including a nonmaximal one. Reverse holds if every strictly improvable profile has some strict authorized promotion and if directedness gives leastness. & \src{05} Defs.16.2,17.1; proof by definition.\\
+Trusted testimony / proof & Admission contains proof but may strictly exceed it. Proof need not have source attestation. Correct halting source cannot be replaced by finite blind relay. & \src{26} Def.2.4; \src{28}, \src{27}.\\
+Hyperfinite ideal / ordinary oracle & No inference from unlimited horizon to finite standard uniform execution; a finite proxy can return U. No ordinary algorithm for arbitrary true arithmetic/halting queries. & \src{13,38}, Secs.2--7; \S7 below.\\
+Recognition / reflection & Second-epoch $K_{t+1}K_t\sigma$ is factive for a historical $K_t\sigma$; current $K_{t+1}\sigma$ needs retention, identity and preservation. First-level warrant need not generate reflective receipt. & Verifier Certificate 002v2 (separate preceding manuscript); \src{32} criteria 5--6.\\
+Educational autonomy / extremum & A curriculum controller may know how to teach yet lack unrelated answers. An optimal solver may lack ability to teach. Finite exact transfer requires an executable compatible curriculum. & \src{11}, \src{21}, \src{32}.\\
+Cartography / information & Better guidance may reduce navigation regret; it does not change intrinsic cost if the legal geometry is fixed. Knowing a shortest route is not executing it. & \src{02}, Principle 2.2 p.4.\\
+All other mixed-family pairs & No unconditional arrow entered: types differ (state, program, observation, risk, action, history, ideal resource). A typed common contract and a proof are required; missing bridges explicitly U rather than claimed independent. & Cross-contract open ledger.\\
+\bottomrule\end{longtable}\normalsize
+These are multiple typed DAGs rather than a single unqualified ordering of words. A common parent could supply further bridges. The next pass produces such bridges in a concrete model.
+\section{Pass 4: Umbranaut --- a genuine common parent}
+\subsection{The shadow algebra of possible worlds}
+Let $W$ be a nonempty finite set, $\mu$ a full-support probability, $q_i:W\to Y_i$ a finite family of target queries, and $o:W\to Z$ an admissible deterministic observation. Put $C_o(w)=o^{-1}(o(w))$ and $R_o=\{(u,v):o(u)=o(v)\}$. Use $o\preceq p$ when $R_p\subseteq R_o$, i.e. $p$ refines $o$. This is the finite partition algebra of \src{39}, Thms.3.2--3.5. Equal kernels are the same information shadow, although their execution costs and code may differ. Let $Q_J=(q_i)_{i\in J}$.
+
+\begin{theorem}[Canonical joint shadow and reconstruction]\label{th:fiber}
+A query $q$ is determined by $o$ on all worlds iff $q$ is constant on each fiber, iff $q=f\circ o$ on the image. The joint query profile $Q_J$ is the coarsest sufficient observation for all $J$; it gives the smallest image cardinality among unrestricted sufficient observations. It recovers the source precisely when $Q_J$ is injective. For a family of coordinate subsets covering $J$, the joint profile embeds in the product of local profiles; only jointly realizable tuples occur. The meet of two partitions is the quotient by the equivalence closure of their union; their join has kernel the intersection of kernels (in the information order).
+\end{theorem}
+\begin{proof}A function of equal inputs must give equal outputs. Conversely define the return map on each observed value using any representative; constancy makes it well defined. Apply this to the product profile: any sufficient observation maps onto $Q_J[W]$, proving cardinal minimality and refinement. Two source points have the same local profiles iff they agree on their union of indices. The meet and join follow from the universal property of equivalence closure and intersection.\end{proof}
+For finite explicitly given tables the decoding and checks terminate by enumeration. On effective infinite images, set-theoretic factorization need not provide computable decoding; for a general shadow, acceptance and authentication require additional evidence. The result recovers \src{35}, Thms.7.2,7.4; \src{39}, Thms.3.2--3.5; \src{41}, Thm.7.2. It also gives a meaningful common parent: the least joint sufficient quotient, with a universal factorization property, not arbitrary concatenation of independently selected models.
+
+\subsection{A new exact common-ignorance witness}
+\begin{theorem}[Independent-coordinate shadow equivalence]\label{th:cube}
+Let $W=\{0,1\}^n$ with the uniform distribution and queries $q_i(w)=w_i$. Let admissible observations be coordinate projections $o_S(w)=w|_S$ for $S\subseteq[n]$ in a fixed nonempty family. Define $J_S=[n]\setminus S$, positive weights $\lambda_i$, and
+\begin{align*}
+L(S)&=\sum_{i\in J_S}\lambda_i,\\
+A(S)&=\sum_i\lambda_i\,\mathbb E[|q_i[C_{o_S}(w)]|-1],\\
+E(S)&=\sum_i\lambda_i\inf_g\mathbb E[(q_i(w)-g(o_S(w)))^2],\\
+H(S)&=\sum_i\lambda_i H_2(q_i\mid o_S).
+\end{align*}
+Here $g$ ranges over all real-valued functions of the observed coordinates, and $H_2$ is Shannon conditional entropy in bits. Then
+\[\boxed{L(S)=A(S)=4E(S)=H(S).}\]
+Moreover $J_S\subseteq J_{S'}$ iff $o_S$ refines $o_{S'}$. Thus the set inclusion order and all four scalar minimizer sets are transported exactly under this model; minimization of every positive weighting is equivalent to a greatest observed coordinate set.
+\end{theorem}
+\begin{proof}For $i\in S$, $q_i$ is fixed on the fiber: ambiguity, conditional variance, conditional entropy and missing-coordinate indicator are zero. For $i\notin S$, each fiber contains both bit values equally often, so ambiguity is one and conditional entropy one bit. Given the observation, the conditional squared loss is $\frac12g^2+\frac12(1-g)^2=(g-\frac12)^2+\frac14$, minimized at $g=\frac12$. Thus the four coordinate contributions agree after scaling. Independence also makes refinement equivalent to coordinate containment: if $i\in S'\setminus S$, two worlds agreeing on $S$ differ on $i$, so refinement fails. Apply Theorem~\ref{th:weight} to the missing sets.\end{proof}
+\textbf{Interpretation.} Ignorance can indeed have different mathematical manifestations of precisely the same underlying deficiency. This restricted theorem supplies a concrete answer to the research director's intuition. It does not identify epistemic knowledge of an arbitrary ATP with observation of independent bits. In a finite authenticated table model we may take the uniform capability to recover a coordinate as the declared obligation, and check the decoder and observation receipt. For infinite independent binary products, the same coordinate-wise proof works with finite coordinate observations and summable weights; each expectation is defined in the ordinary product probability model, with no infinite observation operation. An infinite-coordinate observation need not be executable. No claim of originality relative to all mathematics is made: the equality combines elementary variance, entropy and partition facts in this oracle framework.
+
+\begin{theorem}[Universal loss comparison characterizes refinement]\label{th:refine}
+For two deterministic observations $o,p$ on finite $W$ with full-support probability, these are equivalent: (i) $p$ refines $o$; (ii) for every binary target $q:W\to\{0,1\}$, the optimal squared-error risk from $p$ is at most that from $o$; (iii) for every such binary target its expected fiber ambiguity from $p$ is at most that from $o$. Hence an admissible observation is greatest in refinement iff it minimizes risk for every binary target, equivalently ambiguity for every binary target, among the same admissible observations.
+\end{theorem}
+\begin{proof}Refinement permits simulation of every decoder based on $o$, so risk cannot increase. Its fibers are subsets, so ambiguity cannot increase. If refinement fails, choose $u,v$ with $p(u)=p(v)$ but $o(u)\ne o(v)$; let $q$ be the indicator of the $o$-fiber containing $u$. It is exactly determined by $o$, so both scores are zero. Under $p$ its fiber contains both labels with positive probability, yielding positive conditional variance and positive ambiguity. Both universal inequalities fail. The last equivalence follows by comparing with each admissible $o$.\end{proof}
+This is a finite deterministic, universal-query analogue of Theorem~\ref{th:weight}. It is stronger than the assertion that one particular loss decreases after refinement. Greatest information can have positive irreducible risk if full resolution is inadmissible; actual world recovery is a separate predicate.
+\subsection{Information component of the DAG and counterexamples}
+For a fixed real-valued query $q$ on a finite world set and fixed full-support probability law, write $F$ for full world reconstruction (injective observation), $Q$ for exact determination of $q$, $A_0$ for zero expected fiber ambiguity, $E_0$ for zero optimal squared error (real-valued $q$), $A_*$ and $E_*$ for respective attained minima. Let $R$ mean greatest admissible refinement. $Q=A_0=E_0$ by fiber constancy and positive support. Let $R$ also include its equivalent ``all binary query risks'' and ``all binary query ambiguities'' qualifications from Theorem~\ref{th:refine}. The all-query interpretation of $F$ is distinct from a single $Q$.
+\begin{center}
+\begin{tikzpicture}[node distance=12mm and 13mm]
+\node[nodebox] (f) {F: full reconstruction};
+\node[nodebox,below left=of f] (q) {Q = $A_0$ = $E_0$\\exact fixed query};
+\node[nodebox,below right=of f] (r) {R: greatest refinement\\all binary losses};
+\node[nodebox,below left=of q,xshift=10mm] (a) {$A_*$: ambiguity min};
+\node[nodebox,right=22mm of a] (e) {$E_*$: squared-risk min};
+\draw[arr] (f)--(q);\draw[arr] (f)--(r);\draw[arr] (q)--(a);\draw[arr] (q)--(e);\draw[arr] (r)--(a);\draw[arr] (r)--(e);
+\end{tikzpicture}
+\end{center}
+$R$ minimizes ambiguity for any fixed finite query by fiber monotonicity and any real-query risk by decoder simulation. Complete pairwise ledger for these five merged nodes: the graph's reflexive/transitive closure contains precisely the general implications. Counterexamples for all others are as follows. On two binary coordinates with target the first, let the only admissible observation be constant: $R,A_*,E_*$ hold, but $Q,F$ fail. Let the admissible observations instead be each single coordinate; the first-coordinate observation has $Q,A_*,E_*$ but neither $F$ nor $R$. To separate the two scalar minima, use the following seven-world construction. The distribution is uniform and the target vector is $(0,0,0,0,1,1,1)$. Admissible partitions are
+\begin{align*}
+p&=\{\{1,2,3,4,5\},\{6,7\}\},\\
+r&=\{\{1,2,5,6\},\{3,4\},\{7\}\}.
+\end{align*}
+For binary queries, expected ambiguity equals mass of mixed fibers. Thus $A(p)=5/7>A(r)=4/7$, but $E(p)=4/35<E(r)=1/7$. Here $r$ minimizes ambiguity and $p$ minimizes squared risk. Neither is greatest, exact, or injective. These examples refute all missing arrows; if $q$ separates every world, $Q$ and $F$ contract; if an exact observation is admissible, $Q,A_*,E_*$ contract for that query. No such contraction is valid for arbitrary restricted observations.
+
+\textbf{Correlated shadows and failure of the cube identity.} If $W=\{00,11\}$, observing the first bit also determines the second, although the second coordinate was not explicitly retained. More dramatically on $W=\{0,1\}^2$, the parity query is unknown from either single-coordinate observation but determined by their join. Thus a union of the individual sets of determined queries can be strictly smaller than the set determined by the fusion. The full partition lattice can be nondistributive (\src{39}, Prop.3.4). A weighted score need not distinguish two partitions with different missing queries. Information alone does not certify a program's competence, its identity, or its legal access.
+\section{Pass 5: Architect --- simultaneous minima and the price of shadows}
+\subsection{Order-theoretic versus scalar integration}
+Let $T=\bigsqcup_{i\in J}T_i$ be a disjoint tagged union and $I_i(M)=I(M)\cap T_i$. Use a fixed parent class $\A$ on which every projection is defined. The internal specialist classes are its projected images; external specialist classes may be larger. Tags avoid the accidental identification of a role answer with a certificate or a grade.
+\begin{theorem}[Tagged leastness and cofinality]\label{th:tag}
+A parent is least by global set inclusion iff each of its projections is least in the corresponding internal class. If each projection is inclusion-minimal internally, the parent is globally inclusion-minimal, but not conversely. Suppose external classes contain the internal images. An internally least projection is externally least if the internal image is downward cofinal in the external ignorance order: for every external ignorance set $J_i$ there is an internal set contained in $J_i$. If an internally least projection exists, that cofinality is also necessary for it to be externally least.
+\end{theorem}
+\begin{proof}For a disjoint tagged union, inclusion is equivalent to inclusion of every coordinate. Thus each global comparison is a conjunction of the coordinate comparisons. If a global improvement is strict, at least one coordinate improves strictly, contradicting its minimality. For the converse failure let the available knowledge vectors be $(\{a\},\{b\})$, $(\{a,a'\},\varnothing)$ and $(\varnothing,\{b,b'\})$. The first is globally maximal but neither component is maximal. For external leastness, an internally least set is contained in the chosen internal set and hence in each external set. Conversely, an externally least internal set is itself a witness to downward cofinality for every external competitor.\end{proof}
+This gives an exact criterion for transporting least ignorance across disjoint obligation projections. The external criterion is substantive: a narrow role may implement a method impossible to extract from the parent. It is not enough to prove global optimality in the parent's smaller class. In a general overlapping query family one can use disjoint copies with a checked agreement relation; overlap can impose consistency conditions that a mere product loses.
+
+\begin{theorem}[Two gaps and attainment, with a countable extension]\label{th:gaps}
+For nonempty parent class $\A$ and nonnegative losses $I_i$ on independent classes $\A_i$, with admissible projections $\pi_i$, let $b_i=\inf_{\A_i}I_i$, $d_i=\inf_{\A}I_i\circ\pi_i$, and $d=\inf_{\A}\sum_iw_iI_i(\pi_iM)$. For finite $J$, finite-valued losses and $w_i>0$,
+\[
+\underbrace{d-\sum_iw_ib_i}_{\Delta_{ext}}=
+\underbrace{d-\sum_iw_id_i}_{\Delta_{int}}+\sum_iw_i(d_i-b_i).
+\]
+All terms are nonnegative. If $d$ is attained, zero external gap iff a parent simultaneously attains all independent minima; then every global minimizer does. Without attainment, zero gap gives simultaneous arbitrary approximation in the weighted sum, not a graduate. For countably many coordinates the identity and attained-zero conclusion still hold provided $\sum_iw_i\sup_{M\in\A} I_i(\pi_iM)<\infty$ and all $b_i$ are finite. In that countable regime, zero external gap is equivalent to the following finite approximation property: for every finite $F$ and $\epsilon>0$, some parent has $I_i(\pi_iM)-b_i<\epsilon$ for all $i\in F$.
+\end{theorem}
+\begin{proof}Every $d_i\ge b_i$; subtract the appropriate coordinate lower bound from the sum. Taking infima and adding/subtracting $\sum_iw_id_i$ proves the identity. If the minimum is attained, a sum of nonnegative terms vanishes iff every positively weighted term vanishes. For zero gap choose a parent with total excess below $\epsilon\min_{i\in F}w_i$ for nonempty finite $F$. Conversely, choose a finite set with uniformly small weighted tail (the assumed domination bounds all excesses). Make its finite excess sum arbitrarily small using finite approximation. This proves zero gap.\end{proof}
+The finite theorem is \src{35}, Thm.1.2; the countable summable-tail formulation is a synthesis here. Without uniform tail control, pointwise finite approximation alone does not imply a small weighted sum (moving spikes may carry constant total excess). For instance, on parents $M_n$ let the only nonzero loss be $I_n(M_n)=1/w_n$, with each independent minimum zero. Every finite set of coordinates can be simultaneously zero by choosing $n$ outside it, yet the weighted sum is always one.
+
+\textbf{Three mechanisms.} Available score pairs $(0,4)$ and $(1,1)$, with unit weights, have $d=2$, $\sum d_i=1$, hence internal gap 1; if the second independent class attains 0, external gap 2. For $(1/n,1/n)$ with $n\ge1$, both gaps vanish but no minimum is attained. These are the mechanisms isolated by \src{35}, Example 1.3 and Cor.1.4. An independent minimum may itself be an unattained infimum: then no projection can attain it.
+
+\begin{theorem}[Exact common-parent criterion]\label{th:inter}
+For arbitrary index family $J$ (no summation required), let $B_i=\{M\in\A:I_i(\pi_iM)=b_i\}$, with $b_i$ the independent infimum. A simultaneous minimum parent exists iff $\bigcap_i B_i\ne\varnothing$. If $\A$ is compact and each $B_i$ is closed, finite intersection feasibility suffices. For effective finite $\A$ with decidable predicates $M\in B_i$ and finitely many $i$, the intersection is computable; for an arbitrary infinite effectively represented family, no such conclusion follows.
+\end{theorem}
+\begin{proof}The intersection is exactly the required predicate; compactness is the closed-set finite intersection property. In the finite case exhaust the parent list and test the predicates. Counterexample to dropping compactness: $\A=\N$, $B_i=\{n:n\ge i\}$. Every finite subset is feasible and the full intersection is empty. These are zero sets of binary losses with attainable independent minima.\end{proof}
+This criterion by itself is tautological; its value comes from explicit models where the sets $B_i$ are recognizable or characterized by a shared kernel. It is not a proof that all nine role minima exist or have a common parent.
+
+\subsection{Budgeted qualifications as an executable compatibility model}
+Fix a finite requirement index set $J$, a finite complete legal history space up to budget $B$, and correct checked terminal satisfaction sets $P(h)\subseteq J$. Its feasible requirement complex is
+\[\mathcal Q_B=\{F\subseteq J:\exists h\;[c(h)\le B\land F\subseteq P(h)]\}.\]
+Maximal faces are exactly the maximal attained profiles; a greatest profile exists iff the union of all faces is itself feasible. A requirement is impossible within the budget iff it contains a minimal nonface. Proof: each feasible face is contained in an attained profile; maximality forces equality; every nonface contains an inclusion-minimal one by finiteness. This recovers \src{34}, Thm.5.2 (pp.9--10). It is not a simplicial complex of native powers, but of satisfied requirements.
+
+An exact finite decision procedure, with a finite explicit complete state graph of positive integer edge costs and decidable terminal satisfaction determined by the state (augment the state with relevant history when necessary), searches every reachable state at charged cost at most $B$, records satisfied obligations, and calculates maximal faces and minimal nonfaces. The initial state is included, with empty history allowed for the mathematical reachability problem. A claimed completed GBG+S game must separately include an actual legal move. If zero-cost edges exist, use complete finite-state closure or a separately bounded complete history contract. If input-dependent actions or nondeterministic adversarial outcomes matter, compute policies rather than choose successful paths; see Pass 6. The cost to establish a target property is not the cost to establish its warrant, and neither is the cost of an adaptive policy under partial observation (\src{34}, Def.6.1 and Thm.6.2).
+
+\textbf{Complementarity example.} On a finite persistent Horn territory let $p$ be given, and let independent permitted actions $p\to a$ and $p\to b$ cost one each. The checked rule $a\land b\to t$ has zero additional charge in this toy tariff. At budget one, $\{a\}$ and $\{b\}$ can each be attained but their union cannot. At budget two both can be attained and $t$ follows. Thus an oracle for one budget does not automatically remain maximal under a larger budget. Shared prerequisites can instead reduce joint cost: a single charged action producing a prerequisite for both roles enables both at one unit. This is a concrete relationship between missing obligations and the geometry of their acquisition. Source \src{34}, Thm.4.1 (pp.7--8), develops a broader representation theorem for persistent additive cost functions; the example does not assume every actual legal AMLD territory has this structure.
+
+\subsection{Why a general common parent remains open}
+The finite binary-coordinate theorem provides a common parent with genuinely transported orders and optimality. The partition theorem provides a universal sufficient quotient for jointly represented queries. Neither implies that a finite program containing all specialist procedures can be installed, that the optimal procedures are computable, that the individual minima are attained, or that the common code is substantively shared rather than a dispatcher.
+
+For the original nine inhabitants, require a parent with a specified finite effective code, actually executable extraction maps, a common kernel used nontrivially in at least two distinct roles, independent execution without hidden parent calls, checked original-context evidence, and attainment of each independent frozen objective. This is the strong monolithic oracle problem of \src{35}, Conj.11.2 p.16. A union of disjoint tagged obligations is a bookkeeping parent; it is not a solution to this conjecture. The exact gap, cofinality, and minimal-nonface tests supply ways of refuting proposed realizations, as well as routes toward constructing them.
+\section{Pass 6: Professor and Professor of Professors --- educational movement}
+\subsection{Implication and reachability are different categories}
+Given a complete learner state $x$, define a typed qualification predicate $G(x)$ and a directed legal graph with costs, accessible evidence and permissions included in state. An implication $G\Rightarrow H$ says the same state satisfying $G$ satisfies $H$. A curriculum $x\rightsquigarrow y$ with $H(y)$ is a different assertion about actual transitions. A teacher must deliver a reusable, independently executable competence, not merely an answer or a score. These obligations agree with the supplied AMLD bootstrap, Stack II and III contracts, and HOSP target class 06 (algorithm), 11 (optimum), 13 (definition), 21 (equivalence).
+
+\begin{theorem}[Finite educational reachability]\label{th:edu}
+For a finite explicit complete deterministic legal state graph and a decidable goal predicate $G$, a finite curriculum exists from $x$ iff some $G$ state is reachable. Positive path certificates start at $x$, follow checked legal edges and end in $G$; a set containing $x$, closed under every legal outgoing edge and disjoint from $G$, certifies absence. With nonnegative rational edge costs, shortest path gives the minimum cost whenever reachable. Under finite adverse choices, common legal actions $a$ and a positive integer tariff $c(a)$, the guaranteed budget-$b$ winning region obeys
+\[ W_b=G\cup\{x:\exists a\text{ enabled at }x,\ c(a)\le b,\ \mathrm{Succ}(x,a)\ne\varnothing,\ \mathrm{Succ}(x,a)\subseteq W_{b-c(a)}\}.\]
+Use $W_0=G$. For partial observations, suppose the initial compatible belief is known, observations are given by a fixed finite observation map, actions and their tariffs are known, and the policy must be able to stop with a guaranteed goal. Use nonempty compatible beliefs $S$ instead of states, with goal $S\subseteq G$. Require common legality and nonempty successors for each $x\in S$; for each possible next observation $z$, the successor belief is $\bigl(\bigcup_{x\in S}\mathrm{Succ}(x,a)\bigr)\cap o^{-1}(z)$. Every nonempty such belief must be winning at the residual budget. These computations are finite for finite state, action, observation and budget sets.
+\end{theorem}
+\begin{proof}Graph exploration enumerates all reachable states, and its complement certificate follows by closure under every legal outgoing edge. For the budget recurrence, induction on $b$: a successful policy is terminal at a goal or chooses a legal first action and must succeed on every possible successor within the residual budget. Conversely choose the witnessing action and attach the finitely many successor policies. For the belief version, the policy must choose the same first action throughout the current belief. Its next information state is the intersection of the union of possible successors with the actual observation cell, not the whole cell. Induction on the residual budget gives necessity and sufficiency of the stated test, with termination permitted only when all compatible states satisfy the goal.\end{proof}
+No general decidability of legal gift admission or reachability in an arbitrary effective infinite host follows. A finite frontier cut is not an impossibility proof for the entire host unless closed under all relevant legal successors. The recurrence is related to \src{10}, Thm.11.1, and \src{34}, Thm.6.2; it respects the bootstrap's lower-stack bypass and original-context return requirements.
+
+\begin{theorem}[Finite competence can remove infinite ignorance]\label{th:infinite}
+Under the pure operational contract of Theorem~\ref{th:op}, suppose a finite lawful curriculum installs an executable uniform total certified solver for the entire countable domain, with an authenticated proof of its installed correctness. Then it reaches $O_D$ and the pure operational minimum in finitely many educational operations, even if initially infinitely many inputs are unsettled. If, instead, each permitted lesson removes only finitely many previously unsettled inputs and the initial missing set is infinite, no finite sequence reaches $O_D$. The latter conclusion holds even if some lessons destroy old competence.
+\end{theorem}
+\begin{proof}For a total solver every indicator in the ignorance sum vanishes; the proof is uniform and finite and does not individually enumerate the infinite domain. In the other case the set of initially missing inputs that become settleable at any of finitely many steps is contained in the finite union of finite new-capability sets. Hence infinitely many initially missing inputs remain missing.\end{proof}
+The positive case assumes actual installation and its correctness, not merely existence of a method. In \src{32}, Thm.3.1, the seven sufficient criteria provide a concrete more detailed construction: finite cover by executable total Blueprints; compatible transfer; total correct routing; natural-valued effective rank descent preserving oraclehood; finite sound global warrants; authenticated accessible reflective internalization preserving qualifications; finite lawful scheduling with adequate resources and no early STOP. The proof is finite composition followed by strictly descending natural rank and preservation. Neither general existence of a curriculum nor its native sovereign implementation follows. The separate construction in \src{10}, Thm.10.1, uses a restricted historical B11 trade with substantial compatibility assumptions; it does not certify the present AMLD engine.
+
+For current finite ledgers, the retention/union theorem of \src{11}, Thm.6.1 and Cor.7.1, yields finite attainment if the envelope is finite and acquisition is fair and persistent. It does not identify the union over infinite time with a finite state. A finitely described algorithm with infinite per-input competence is a different profile. In particular a finite certificate of total correctness can establish coverage without a ledger containing every individual answer. This is the exact place where education of infinite ignorance is possible without a supertask.
+
+\subsection{A finite shared-kernel witness, not all nine roles}
+Take a finite typed directed proof graph with unit edge costs and a fixed original-context certificate checker that checks each edge. With explicit complete graph data and an authenticated state label, one breadth-first traversal supplies reachability, shortest route cost, a witness path, and a closed reachable cut for negative reachability. A copied kernel plus finite adapters can answer (i) the path query, (ii) a horizon query, (iii) a checked projection-query defined by a prerequisite-closed subgraph, provided paths and cuts return soundly. This gives actual shared computations rather than disjoint lookup tables; optimality follows from breadth layers, and negative witnesses from closure. All results require the stated finite domain and scope. It is a mathematical prototype related to \src{35}, Secs.3--5, and \src{41}, Theorem 1.2. It is not an actual installed system, not a full Omnicartographer, and not a teacher-producing oracle. To extract an autonomous solver, copy every needed executable dependency, including the return map; \src{35}, Prop.2.2 proves that total encoding, parent settlement and total certificate return compose. Nothing in that proof guarantees independent optimum or lower cost.
+
+\subsection{The nine upper-tier functions: proposed shadow contracts}
+\small
+\begin{longtable}{@{}p{0.19\linewidth}p{0.37\linewidth}p{0.37\linewidth}@{}}\toprule Interface & Candidate ignorance obligation & Transfer or obstruction to check\\\midrule\endhead
+Omnicartographer & Missing checked reachability, horizon, map and path answers for fixed territories. & Complete finite graph + BFS or shortest-path witnesses; partial frontier cannot certify exact global distance.\\
+Professor & Missing transferable curricula for declared eligible students and tasks. & Finite education graph, policy witnesses and independent examination; a returned answer is not teaching.\\
+Omni-Oneironaut & Missing candidate-generation or exploration obligations under a frozen finite rubric. & Copied-world enumeration and checked return; hypothetical possibilities do not certify native realizability.\\
+Reflective ATP & Missing accessible sound warrants of identity, capabilities and limits. & Typed metaverifier, receipt reflection, authenticated state binding; external correctness is not self-knowledge.\\
+Architect & Missing feasible certified revision methods or optimal policies in a fixed revision family. & Complete finite transition search; general improvement recognition can be undecidable; authorization separate.\\
+Ontonaut & Missing checked pointed realm, legal bridge, and original-context transport answers. & Compose matching typed bridges; hidden worlds or noncomputable canonical addresses can obstruct discovery.\\
+Umbranaut & Missing sufficient shadow maps, return certificates and admissibility decisions. & Fiber criterion, information loss, Horn quotient and lifting; a projection alone may be irreversible.\\
+Shadow-Oracle & Missing independently settleable inputs on a fixed restricted domain. & Pure operational bridge; no external parent help; no assertion of global oraclehood.\\
+Professor of Professors & Missing curricula that produce independently competent teachers. & Second-order transfer and new-task teaching examination; successful student solver alone gives no teacher competence.\\
+\bottomrule\end{longtable}\normalsize
+These are proposals for domains and typed evidence, not replacements for the original roles in the bootstrap. All five Stack I investigations (proof, refutation, dependence, independence, consistency) remain the settlement gate's research inputs, with Player Zero coordinating fourteen specialists. Only the verifier can accept a mathematical certificate; neither a higher tier nor an oracle may self-approve or change BANK. Tensor TISO-3 is an uncalibrated scheduling surrogate here, not a truth or ignorance measure; no calibrated score, timing advantage, or parallel speedup was measured. The HOSP knowledge-light metaphor is justified only for actual accepted scoped receipts, not for an ideal signal.
+
+\subsection{Which oracle should AMLD 4.0 first seek?}
+The investigation recommends a narrow, precisely specified initial engine rather than a universal minimum over all manifestations. Fix $D$ (e.g. all canonical finite propositional CNFs), a sound total object-level certificate semantics, a single uniform settlement policy, and a frozen admissible architecture class. Minimize the full-support operational ignorance score of Theorem~\ref{th:op}; require $O_D$ explicitly even if no total admissible architecture is known. Require accessible bound metawarrants for $O_D$ and the attained minimum, as in MSAO, and a separate second-epoch receipt-reflection goal of Verifier Certificate 002. The prospective first oracle is domain-relative; it is not a classical halting oracle or an all-mathematics decision procedure.
+
+\begin{center}
+\fcolorbox{ink}{light}{\parbox{0.90\linewidth}{\centering\textbf{Proposed AMLD 4.0 qualification}\par\smallskip
+AMLD 3.0 + a verifier-gated, self-aware minimum-operational-ignorance settlement engine\par\smallskip
+$O_D(C)\land J_{op}(C)=d\land K_CO_D\land K_C(J_{op}(C)=d)$\par\smallskip
+with a separately checked receipt-reflection goal, autonomous scoped adapters, and no new sovereign or verifier authority.}}
+\end{center}
+The new engine is a shared candidate-producing service, not an extra sovereign or an automatic approval mechanism. Separate role losses remain as independent specialist optimization tasks. Before claiming a generative oracular federation, prove cofinality or zero external gap for the appropriate projection family, actual attainment, finite extraction and receipt preservation. Where the theoremgraph displays a strict implication, do not replace the stronger qualification by its weaker shadow. This recommendation is consistent with the previously frozen certificate objective, not an assertion that the actual DATA MIND executable has graduated.
+\section{Pass 7: Atlas --- adversarial audit, negative results and priorities}
+\subsection{Computability obstructions}
+\begin{theorem}[Recognition is not computation of an answer]\label{th:halt}
+On any fixed nonempty effectively represented domain with a known total certified solver, there is no general total procedure that, given arbitrary finite candidate program descriptions, decides whether each is a total independent settlement oracle. For a fixed domain $D=\N$ with a known total certified solver (or a domain with a computable unbounded natural-valued input rank), no computably enumerable sound warrant system for unrestricted program codes can certify every true such totality assertion. The second conclusion is not asserted for finite domains.
+\end{theorem}
+\begin{proof}Given a program $P$ and input $z$, construct a candidate that, on every query, first simulates $P(z)$ until it halts, then runs the known total certified solver. It is total iff $P(z)$ halts. A decision procedure would decide the halting problem. For the second claim, use a variant on domain $\N$ that on input $n$ runs $P(z)$ for $n$ steps, diverges if a halt was observed, otherwise returns the known answer with its certificate. Totality is equivalent to $P(z)$ never halting. For a domain with computable unbounded input rank, use that rank in place of $n$. An effective sound proof enumeration accepting a warrant for every true totality claim in this subclass would enumerate nonhalting cases by dovetailing checks on the explicit program codes. Halting is already enumerable; both enumerations would decide halting, contradiction. A restricted program grammar with checked termination may avoid this obstruction but cannot cover all arbitrary codes. On a finite effectively listed domain with decidable certificate acceptance and deterministic execution, successful settlement on every input is instead semidecidable: dovetail the finitely many runs and accept once all have produced correct accepted certificates. Their finite traces give a complete positive warrant scheme for this restricted case, even though totality remains undecidable as a yes/no test.\end{proof}
+This argument complements \src{35}, Thm.11.1 p.15, \src{16}, Thms.6.1--6.3, and \src{21}, Props.4.1--4.3. The fixed-verifier enumerator can be a least eventual-knowledge oracle without remarkable speed; the unrestricted classical oracle contract is stronger in a different type, not a better ordinary machine on the same resources. Likewise, a source truth bit or authenticated receipt does not convert an unproved statement into an independently checked proof (\src{26}, Def.2.4). No method here bypasses these barriers by calling an ideal map or nonstandard resource a physical program.
+
+\subsection{A stronger obstruction to unifying every score}
+The exact bridge in Theorem~\ref{th:cube} relies on a rectangular independent product, coordinate observations, and fixed weights. The seven-world reversal shows that a common observation underlying two losses is insufficient to make their minimizers coincide. There cannot be a single scalar $J$ whose minimizers equal both ambiguity and squared-error minimizers for \emph{every} admissible observation family and finite world contract: apply it to the two-observation family in Pass 4, whose unique minimizers are different. This refutes an unrestricted common-minimizer principle, not the more modest Common Ignorance Conjecture. A common parent may permit multiple incompatible losses, and the graph can describe exactly how they differ.
+
+\subsection{Actual finite checks}
+A local Python script enumerated all 255 nonempty families of subsets of a three-label universe (1024 subject/family combinations) with positive weights $4/7,2/7,1/7$. It verified the four-node finite profile implication order and found witnesses for each missing ordered pair. It enumerated 877 partitions of seven labeled worlds, compared all 384126 unordered partition pairs on the fixed binary target, and found the strict ambiguity/risk reversal displayed above using exact rational arithmetic. It also enumerated the nine abstract factive status patterns and recovered precisely the recognition implications in \S\ref{sec:rec}. These are finite consistency tests of the stated abstract models. They do not certify the infinite theorems, source articles, or runtime. An initial search over six balanced worlds found no strict reversal; that failed search did not prove nonexistence and was superseded by the seven-world witness. The original expedition reports a supplemental package with script and outputs; it was not among the two files supplied for this revision. The v2 audit independently repeats the finite checks: 1,024 profile cases, nine warrant patterns, 877 partitions and 384,126 unordered partition pairs, including 1,416 strict loss reversals. The three displayed DAGs also pass closure and transitive-reduction checks. No performance timing or independent verifier receipt was recorded.
+
+\subsection{Atlas objections and repairs}
+\small
+\begin{longtable}{@{}p{0.31\linewidth}p{0.62\linewidth}@{}}\toprule Challenge & Disposition\\\midrule\endhead
+Conflating minimal and minimum & Resolved in frozen set core: Theorems~\ref{th:weight},\ref{th:direct}, explicit countermodels. A minimum for every positive weight is least, not just minimal.\\
+Cycles in a purported DAG & Resolved by contracting proven mutual implications only within the same hypothesis regime. A differently indexed score or time convention is not merged by name.\\
+Arbitrary weighting falsely universal & Fixed-weight optimum is weaker. The universal result quantifies over all positive summable weights, not one convenient weighting. Density zero and empty are different.\\
+Oraclehood by changing the comparison class & Classes frozen separately; if the independent best role is outside the parent's image, the realization gap records it. A singleton class can trivialize extremality, so meaningful comparator selection is essential.\\
+Common parent as a tuple & Restricted genuine order/loss transport in Theorems~\ref{th:cube},\ref{th:refine}; canonical sufficient quotient in Theorem~\ref{th:fiber}. General integrated shared-kernel existence U.\\
+Infimum mistaken for attainment & Distinguish zero gap, finite approximation, realized min, and finite reachable state. Uniform tail and compactness hypotheses explicit.\\
+Knowledge versus witness & Factivity only. Logical equivalence does not give warrant transport without typed checker, access, authenticated identity and preservation. No self-validating certificate.\\
+All nine upper roles derived from settlement & Not established. Table is proposed scope, not a theorem of extraction. Generic role/certificate bridges require executable reductions and return.\\
+No supertasks & Infinite sums, unions and products are mathematical objects; finite educational history and per-query termination are distinct. Nonstandard unlimited horizon is not a resource available to the implementation.\\
+Completeness of corpus audit & 43 nonempty distinct PDFs screened; selected passages reconstructed. The attached inventory and automatic excerpts disclose coverage. Exhaustive semantic extraction and independent line-by-line proof audit of all variants remain U.\\
+Native GBG+S / actual release & Not established or authorized. Preserve unique sovereign, cumulative consistency, BANK, STOP, activation and actual legal movement; actual evidence and legal history outstanding.\\
+\bottomrule\end{longtable}\normalsize
+\subsection{Disposition and research priorities}
+\textbf{Established within stated abstract contracts:} the core implication classification; universal positive weighting bridge; directedness collapse; finite independent-coordinate equivalence; universal-query refinement criterion; strict reversal of two loss minima; tagged leastness and cofinality; simultaneous-minimum criterion and summable-tail extension; finite reachability/education criteria; undecidability barriers. Some are inherited or elementary reconstructions, and no historical novelty priority is claimed.
+
+\textbf{Open:} (1) reconstruct and audit additional source-specific definitions not captured by the candidate index; (2) establish actual warrant-preserving bridges among resource, operational and reflective profiles for a frozen executable; (3) define meaningful independent classes and measurable objectives for all nine upper roles; (4) prove or refute common-parent feasibility using checked extraction, joint horizons and minimal nonfaces; (5) verify executable refinement, noncircular metawarrants, and native GBG+S realization for the first engine. The complete integrated conjecture remains U under the inherited P/R/D/I/C/U discipline. There is no independent verifier, no external consistency receipt, no claim of formal BANK entry, no measured resource optimization and no publication action. The expedition stops at the seventh pass.
+
+\textbf{Conclusion.} The name ``ignorance'' can legitimately describe different shadows of a common structure, but the common structure should not be confused with a common minimizer. In the first rigorous model we can recover multiple ignorance measures exactly; in a broader model we can recover the underlying information order by testing every binary query. These suggest that AMLD 4.0 should use an explicitly scoped first oracle with a verified operational and reflective qualification, then discover which additional oracular shadows can be transported, independently educated or necessarily separated. A negative theorem forcing a federation instead of a monolithic oracle would be a successful result of the programme.
+\subsection*{Atlas v2: independent internal re-audit of the supplied manuscript}
+The PDF and matching LaTeX were supplied for this revision. The audit reviewed the stated proofs, implication ledgers, counterexamples and conditional qualifications; the original archive, bootstraps and supplements were not supplied, so their quotations, edition mapping and external proof dependencies were not independently revalidated. This is a new internal review, not an independent formal verifier receipt.
+\begin{enumerate}[leftmargin=*]
+\item Mathematical repair: the fixed-weight counterexample now uses summability to select two unequal positive weights on an infinite universe. The full negative implication ledger is scoped to that regime. The finite-budget threshold argument now states monotonicity explicitly.
+\item Mathematical repair: the non-enumerability of complete sound totality warrants now has an infinite-domain hypothesis; the finite-domain positive-warrant exception is stated separately. Undecidability of the yes/no decision remains valid on every nonempty domain under the original unrestricted-program assumptions.
+\item Contract repair: the closed-set impossibility certificate must contain the initial state; paths must begin there and end at a goal. The partial-observation recurrence uses the actual compatible successor belief, common legal actions and a guaranteed terminal goal. The finite qualification-complex algorithm now explicitly requires finite requirements, complete finite state data and state-determined checked satisfaction.
+\item Re-audit: the finite implication and loss-reversal checks are repeated using exact arithmetic; the graph closure is checked against the claimed edges. All original seven passes and the open integrated conjecture are retained. No source-dependent claim is upgraded in evidence level. No known remaining internal counterexample to the repaired stated theorems was found in this review; this is not a guarantee of error-free mathematics.
+\end{enumerate}
+\appendix
+\section{Archive coverage and source edition map}
+The original expedition reports a companion CSV mapping each ID below to every exact archive member, SHA-256 and physical page count; that CSV and the donor archive were not supplied with the v2 manuscript. Duplicate bytes share IDs; zero-page files are excluded from mathematical conclusions. The automatic passage register gives the relevant extracted lines with page boundaries. Older or parallel editions are retained rather than silently treated as current. The following map accounts for all 44 distinct IDs; it records the principal subject found in screening and the adopted treatment, not certification that the variants differ only cosmetically.
+\small
+\begin{longtable}{@{}p{0.14\linewidth}p{0.47\linewidth}p{0.32\linewidth}@{}}\toprule IDs & Article family / coverage & Treatment\\\midrule\endhead
+01,29 & Oracle-Attested Mathematical Knowledge (regenerated and 0.1) & Source truth vs evidence, pp.2--4.\\
+02,03,04 & Oracle Cartography and Conjecture Settlement (three versions) & Geometry vs navigation, pp.3--4; corrected handoff version 04.\\
+05,33 & Oracle and Omnicartographer Theory / Article 001 & Correct information, specialized cartography, fixed points, domain-relative Omni; 05 pp.3--4,13--15,28.\\
+06 & Picard's Path to Oraclehood & Extremal profile, p.1; conditional acquisition, pp.2--3.\\
+07,08 & Sovereign--Oracle Compatibility, original and v2 & Office vs property; v2 Def.2.1 p.2, reachability and union pp.4--5,9.\\
+09,10 & Sovereign University Self-Aware Oracle Graduation, original and v2 & Settlement and MSAO; v2 extra record deficits pp.5--7, restricted native host pp.11--13.\\
+11,12 & The Autodidactic Oracle, v2 and original & Current knowledge, retention, eventual and finite coverage; 11 pp.2--3,6--10.\\
+13,38 & Hyperfinite Oracles of DATA MIND 3.2 (distinct nonempty editions) & Resource and ideal hyperfinite notions pp.3--6.\\
+14 & The Minimally Self-Aware Oracle & Certified switching and recognition independence, pp.2,4,6.\\
+15,16,17 & What Makes an Oracle? (two v2 files and original) & Main set-profile definition, topology, recognition, budgeted extension; 16 pp.2--8.\\
+18 & AMLD Oracle Cartography full conversation transcript & Historical research context, not an independent theorem source.\\
+19 & ATLAS oracle attestation A/B reaudit & Audit note, not proof-gate authority.\\
+20,30 & DATA MIND 3.2 Dreamer/Four Oracle synthesis & Four interfaces, p.5.\\
+21 & Direct Educational Oracle Emergence v2 & Domain-relative settlement, p.2; transfer and barriers pp.3--5.\\
+22,32 & Finite Coalition Oracle Graduation original and v2 & 32 Def.1.2 p.2; seven criteria pp.2--3; Thm.3.1 p.3.\\
+23,24 & Completion C Epistemic Conservation original and repaired & Audit retention and future congruence; not oraclehood by itself.\\
+25,26 & FDWC A original and repaired & Typed evidence calculus; 26 Def.2.4 p.3.\\
+27,28 & FDWC epistemic boundary and repaired B & Deactivated source, finite observations and noncomputability; separate truth from testimony.\\
+31 & Dreamer Oracles and Geometry of Settlement Extended Synthesis & Role configurations, cost and interaction; pp.5--7.\\
+34 & The Geometry of Oracular Qualification (Oracle Research Expedition 001) & Four contracts p.4, cooperation pp.7--8, complex pp.9--10, warranted and adaptive horizons p.11.\\
+35,36 & The Shadows of an Oracle v2 and original & 35 principal specialization, two gaps, sufficiency, extraction and conjecture; pp.1--3,10--11,15--16.\\
+37 & Two archive entries with identical empty PDF bytes & Zero pages; excluded.\\
+39,40 & The Oracle Behind the Shadows v2 and original & 39 pp.2--4 refinement, fusion, reconstruction, knowledge join.\\
+41,42 & The Umbranaut v2 and original & 41 pp.4--5 typed navigation roles, p.13 fiber obstruction.\\
+43 & AMLD 3.0 Tensor Geometry of Shadow Oracles & Typed realm/transport and authority; not deployed.\\
+44 & AMLD+0 Oracle Convergence Conjectures 1 and 2 Prime & pp.1--4 profile, density and full-support distance.\\
+\bottomrule\end{longtable}\normalsize
+Additional supplied inputs: \texttt{AMLD\_3\_0\_Bootstrap(9).md}, especially sections 1--6 and inherited verifier rules;\par \texttt{AMLD\_3\_0\_Hilbert\_Oracle\_Module(1).md}, especially sections 1--4 and 6--9. Verifier Certificate 002v2 is an earlier conversation manuscript referenced only to preserve the intended reflective target; it is not counted among the 58 archive entries.
+\section{Reproduction and evidence contract}
+The original expedition reports a supplement containing the source inventory CSV, candidate passage text, Python checks, JSON results, and a README. These items were not provided as part of the v2 audit input. The candidate index is mechanically extracted from the original PDFs, with typography and linebreak limitations; use the supplied PDF editions as authoritative. The finite checks use Python's standard library, exact fractions and exhaustive finite loops. The original archive is not republished or modified. The manuscript is conventional mathematical exposition, not an executable proof object. For future formalization, freeze each graph vertex as a typed formula, each edge as an explicitly scoped proof, and each nonedge as a checked witness in the stated countermodel class. Verify implication closure and contraction before declaring a transitive reduction; for cross-contract edges supply the domain/evidence translation and its original-context return proof.
+\end{document}
