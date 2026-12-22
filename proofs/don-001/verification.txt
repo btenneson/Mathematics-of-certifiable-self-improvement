@@ -1,0 +1,6 @@
+Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)
+'DON.every_world' depends on axioms: [propext, Quot.sound]
+'DON.distributed_minimum' depends on axioms: [propext, Quot.sound]
+'DON.unbounded_ignorance' depends on axioms: [propext, Quot.sound]
+'DON.certified' depends on axioms: [propext, Quot.sound]
+'DON.sound' depends on axioms: [propext]

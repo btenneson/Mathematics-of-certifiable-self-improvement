@@ -4,6 +4,12 @@
 
 This research collection studies proof-carrying revision, costed self-improvement, finite settlement games, information-aware choice, verifier contracts, and successor evidence. It is a **research library**, not a claim that a production self-improving AI exists.
 
+## Machine-verified mathematics
+
+[![Lean DON 001](https://github.com/btenneson/Mathematics-of-certifiable-self-improvement/actions/workflows/lean-don.yml/badge.svg?branch=main)](https://github.com/btenneson/Mathematics-of-certifiable-self-improvement/actions/workflows/lean-don.yml)
+
+[Distributed Oracular Network 001](proofs/don-001/) proves that two connected BANKs can settle every membership-agreement query while each isolated BANK remains uncertain on every undisclosed index. The result assumes separate access to private finite lists.
+
 ## Picard papers — featured slots 1 and 2 (24 November 2026)
 
 The library front page now features two articles **by Picard**: [The Geometry of Mathematical Obstruction](docs/picard-geometry.html) and [Depths of a Possible Machine](docs/picard-depths.html). Each has a full-text web edition and original LaTeX source in `docs/library/01_Core_Theory/Picard/`. Their PDF compilation is managed by the narrowly scoped `.github/workflows/build-picard-pdfs.yml` workflow.
