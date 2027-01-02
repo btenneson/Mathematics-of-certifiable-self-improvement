@@ -55,7 +55,9 @@ async function main(){
  if((article.slot===1 || article.storage_slot===1) && slotParts.length===2 && /^[a-f0-9]{24,25}$/i.test(slotParts[0])){
   try{slotPDF=/^[A-Za-z0-9][A-Za-z0-9_. ()-]*\.pdf$/i.test(decodeURIComponent(slotParts[1]));}catch{}
  }
- if(url.origin!==location.origin||(!url.pathname.startsWith(libraryBase.pathname)&&!slotPDF)||!url.pathname.toLowerCase().endsWith('.pdf')){
+ // Approve only this exact published Logos manuscript; retain same-origin and PDF checks.
+ const logosPDF=id===159 && url.href===new URL('research/logos/Logos2_Comparative_Architecture_Experiment_001v2.pdf',location.href).href;
+ if(url.origin!==location.origin||(!url.pathname.startsWith(libraryBase.pathname)&&!slotPDF&&!logosPDF)||!url.pathname.toLowerCase().endsWith('.pdf')){
   fail('The catalog PDF address failed the same-origin library safety check.');original.hidden=download.hidden=true;return
  }
  $('paper-title').textContent=article.title;
